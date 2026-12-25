@@ -1,0 +1,31 @@
+PolyForm Noncommercial License 1.0.0
+
+Required Notice: Copyright (c) 2026 Mahdi Parcham Azad
+
+The source code of Remath Lab is licensed under the PolyForm Noncommercial
+License 1.0.0. That covers:
+
+  - the program logic in assets/js/ and in the pages' inline scripts, and the
+    styling in assets/css/ and 404.html (teaching text that the scripts write
+    onto the pages is covered by LICENSE-CONTENT);
+  - scripts/ and .github/.
+
+The full terms are at this address, and they are the licence:
+
+  https://polyformproject.org/licenses/noncommercial/1.0.0
+
+In short (the full terms decide):
+
+  - You may use, study, change and share the code for any noncommercial
+    purpose, including personal study, teaching and research.
+  - You may not use it for a commercial purpose. That includes selling it
+    and bundling it into a paid product or service.
+  - If you pass on the code, pass on these terms or the address above, and
+    keep the "Required Notice" line.
+  - The code comes as is, with no warranty.
+
+For commercial use, ask Mahdi Parcham Azad for separate permission first.
+
+The teaching content (the pages' text and figures, the exercises, and the
+documentation) is licensed separately under CC BY-NC 4.0; see
+LICENSE-CONTENT.

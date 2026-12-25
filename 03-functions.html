@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Functions and graphs: inputs and outputs, slope as a rate per one, zero crossings, tables, fixed points and inverse functions. With an interactive function plotter and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Functions &amp; graphs | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/03-functions">
+  <meta property="og:title" content="Functions &amp; graphs | Remath Lab">
+  <meta property="og:description" content="Functions and graphs: inputs and outputs, slope as a rate per one, zero crossings, tables, fixed points and inverse functions. With an interactive function plotter and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/03-functions">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m03.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you already read a slope as a rate per one, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Rules that turn numbers into numbers</h2>
+        <span class="secwhy">About six minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 01 gave you a line and motions on it, and module 02 filled the gaps between the integers. This module adds the idea that the rest of the course is built from: a <strong>function</strong>, a rule that turns each number into exactly one number.</p>
+
+        <p>Write it <span class="num">f(x)</span>: the input is <span class="num">x</span>, the rule is <span class="num">f</span>, the output is <span class="num">f(x)</span>. The same input always gives the same output. You have already used one: with the jump size fixed, module 01's playground took your position <span class="num">x</span> and returned your new position.</p>
+
+        <div class="example">
+          <p class="example-title">Example: one rule, three inputs</p>
+          <p>Let <span class="num">f(x) = 2x + 3</span>. Then <span class="num">f(5) = <span data-calc="2*5 + 3"></span></span>, &nbsp;
+             <span class="num">f(0) = <span data-calc="2*0 + 3"></span></span> (the starting height), &nbsp;
+             <span class="num">f(−4) = <span data-calc="2*(-4) + 3"></span></span>.</p>
+        </div>
+
+        <p>The <strong>graph</strong> shows the whole rule at once. Every pair <span class="num">(x, f(x))</span> is a point. Plot them all, and the height of the curve at any <span class="num">x</span> is the output.</p>
+
+        <p>The simplest useful function is the straight line, <span class="num">f(x) = mx + b</span>. It has two dials: <span class="num">b</span> is where it starts (the height at <span class="num">x = 0</span>), and <span class="num">m</span> is the <strong>slope</strong>, module 02's rate per one, drawn. "Fifteen pages per minute" was a unit rate. A line that climbs <span class="num">6</span> across <span class="num">3</span> has one as well: <span class="num">6 ÷ 3 = <span data-calc="6 / 3"></span></span>, two up for every one across.</p>
+
+        <div class="example">
+          <p class="example-title">Example: slope and the zero crossing</p>
+          <p>Let <span class="num">f(x) = 2x − 6</span>. The slope is <span class="num">2</span>: one across, two up. Where does it cross zero? Solve <span class="num">0 = 2x − 6</span>: <span class="num">x = <span data-calc="6 / 2"></span></span>, and indeed <span class="num">f(3) = <span data-calc="2*3 - 6"></span></span>. A crossing is an input whose output is zero.</p>
+        </div>
+
+        <p>Not every function accepts every number. The inputs a function takes are its <strong>domain</strong>; the outputs it can reach are its <strong>range</strong>. A line accepts every input and, unless it is level, reaches every output; the square accepts every input but only reaches <span class="num">0</span> and above. The hump in the playground below is drawn only on <span class="num">[0, 1]</span>, because that is its domain.</p>
+
+        <p>The rest of the course depends on one move: <strong>feed the output back in</strong>. In <span class="num">x<sub>n+1</sub> = f(x<sub>n</sub>)</span>, next year's balance is this year's put through a rule, and today's population is yesterday's put through another. The first question to ask is where such a rule holds still. That happens wherever <span class="num">f(x) = x</span>, at a <em>fixed point</em>, ringed on the playground's diagonal. Module 05 repeats a rule step by step. Every single step is predictable, but module 12 shows that the long run may not be.</p>
+
+        <p>The <strong>inverse function</strong> undoes a function. It is written <span class="num">f<sup>−1</sup></span>, which is a label and not a power. Where <span class="num">f</span> takes <span class="num">x</span> to <span class="num">y</span>, <span class="num">f<sup>−1</sup></span> takes <span class="num">y</span> back to <span class="num">x</span>. Module 04 uses one important pair, the exponential and its inverse, the logarithm. The logarithm answers questions such as "how many doublings to reach a billion?"</p>
+
+        <p>Not every graph is straight. <span class="num">f(x) = x²</span> is a curve that gets steeper as it climbs, so its rate depends on where you are. Module 12 uses a different curve, <span class="num">f(x) = r·x(1 − x)</span>, an upside-down hump on <span class="num">[0, 1]</span>. Turn its dial far enough and it becomes chaotic. The reason is called <em>stretch and fold</em>: the hump stretches distances apart, then folds them back into range, over and over. You can try the hump in the playground below, nine modules early.</p>
+
+        <p>In the playground below, drag the input and watch the output follow, or slide the slope and watch the line turn.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the order of two functions matters</summary>
+          <div class="deeper-body">
+            <p>Take <span class="num">f(x) = 2x</span> and <span class="num">g(x) = x + 1</span>. Put <span class="num">3</span> through <span class="num">g</span> first, then <span class="num">f</span>: <span class="num">f(g(3)) = <span data-calc="2*(3+1)"></span></span>. The other order: <span class="num">g(f(3)) = <span data-calc="(2*3)+1"></span></span>. The same two functions give different outputs, so composition is not commutative.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the vertical line test</summary>
+          <div class="deeper-body">
+            <p>A function gives one output for each input, so a vertical line can cross its graph at most once. The parabola <span class="num">y = x²</span> passes this test as a function of <span class="num">x</span>. The circle <span class="num">x² + y² = 1</span> fails it: most inputs on the circle have two heights.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: finding a line's rule from its graph</summary>
+          <div class="deeper-body">
+            <p>Two readings are enough to rebuild a line. The height at <span class="num">x = 0</span> is <span class="num">b</span>, and the climb per one step across is <span class="num">m</span>. The table exercises do the same from three outputs, without a picture.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The function plotter</h2>
+        <span class="secwhy">Drag the input, slide the dials, and watch the line turn</span>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage">
+          <canvas id="fn-canvas" aria-label="Function grapher: a curve showing the function's output at every input, with a draggable input point and its traced output."></canvas>
+          <p class="stage-caption">Drag the input dot along the x-axis, and the vertical line climbs to the output. The dashed diagonal is <span class="num">y = x</span>: where the curve crosses it, the output equals the input. That is a <em>fixed point</em>, ringed. Slide the slope and intercept to move the line, or switch rules to see the square and the hump. The dashed steps mark the slope: one across, <span class="num">m</span> up.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">input <span class="num" data-unitless="true">x</span></span><span class="num" id="rd-x"></span></div>
+          <div class="mix-read"><span class="mix-k">output <span class="num" data-unitless="true">f(x)</span></span><span class="num" id="rd-fx"></span></div>
+          <div class="mix-read"><span class="mix-k">rule</span><span class="num" id="rd-rule"></span></div>
+          <div class="mix-read"><span class="mix-k">slope · per one across</span><span class="num" id="rd-m"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Grapher controls">
+          <div class="ctl">
+            <span class="ctl-label" id="fn-rule-label">Rule</span>
+            <div class="opseg" role="group" aria-labelledby="fn-rule-label">
+              <button type="button" data-fn="line" aria-pressed="true" aria-label="Linear rule"><span class="num">mx + b</span></button>
+              <button type="button" data-fn="square" aria-pressed="false" aria-label="Square rule"><span class="num">x²/4</span></button>
+              <button type="button" data-fn="abs" aria-pressed="false" aria-label="Absolute value rule"><span class="num">|x|</span></button>
+              <button type="button" data-fn="hump" aria-pressed="false" aria-label="Logistic hump rule"><span class="num">rx(1−x)</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="fn-m">Slope <span class="num" data-unitless="true">m</span>: <span id="fn-m-val" class="num">1.5</span></label>
+            <input type="range" id="fn-m" min="-3" max="3" step="0.5" value="1.5">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="fn-b">Start <span class="num" data-unitless="true">b</span>: <span id="fn-b-val" class="num">2</span></label>
+            <input type="range" id="fn-b" min="-3" max="3" step="0.5" value="2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Eight practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answers can be expressions: <span class="num">6/3</span>, <span class="num">2(3+1)</span> and <span class="num">-4</span> all work.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

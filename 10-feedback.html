@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Feedback and epidemics: reinforcing and balancing loops, the SIR model, the basic reproduction number, herd immunity, final size, and the chance that one case takes off. With an interactive lab and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Feedback &amp; epidemics | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/10-feedback">
+  <meta property="og:title" content="Feedback &amp; epidemics | Remath Lab">
+  <meta property="og:description" content="Feedback and epidemics: reinforcing and balancing loops, the SIR model, the basic reproduction number, herd immunity, final size, and the chance that one case takes off. With an interactive lab and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/10-feedback">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m10.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you already know how to divide one rate by another, turn a share into a percentage, find the doubling time from a continuous growth rate, multiply a rate by a probability, and scale a number by a share of a population, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Loops and outbreaks</h2>
+        <span class="secwhy">About fourteen minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 04 (exponentials &amp; logarithms) watched a quantity grow in proportion to itself, and module 09 (rates of change) measured rates at an instant. Both described a loop: the more there is, the more is added. This module names the kinds of loop, then follows the loops of an epidemic, which grows until too few people are left who can still catch it.</p>
+
+        <h3>Feedback: a direction, not a verdict</h3>
+
+        <p>A system feeds back when what it produces comes back around as input. <strong>Reinforcing feedback</strong> pushes the next change the same way as the last: the more there is, the more is added. <strong>Balancing feedback</strong> pushes against the last change: the further the system sits from its set point, the harder it is pushed back. These are often called positive and negative feedback. The words name the direction of the push, never whether the outcome is good or bad: compound interest is reinforcing and welcome, and so is the loop by which what you already know makes new things easier to learn, while a panic in which each withdrawal provokes the next is reinforcing and ruinous. A thermostat's loop is balancing and welcome. And balancing does not mean calm.</p>
+
+        <div class="example" data-delayed-loop="true">
+          <p class="example-title">Example: a balancing loop that acts late</p>
+          <p>A chiller fights a room that is <span class="num">8 °C</span> above its set temperature. Each step it removes <span class="num" data-unitless="true">0.5</span> times the error it measured <strong>two steps earlier</strong>. It is a balancing loop, and it is late:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-loop-rows="true">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th class="r">Error</th>
+                  <th>Step</th>
+                  <th class="r">Error</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-loop-row="0">
+                  <td><span class="num" data-unitless="true">0</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 0, 8)" data-calc-digits="4" data-loop-cell="0"></span> °C</td>
+                  <td><span class="num" data-unitless="true">7</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 7, 8)" data-calc-digits="4" data-loop-cell="7"></span> °C</td>
+                </tr>
+                <tr data-loop-row="1">
+                  <td><span class="num" data-unitless="true">1</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 1, 8)" data-calc-digits="4" data-loop-cell="1"></span> °C</td>
+                  <td><span class="num" data-unitless="true">8</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 8, 8)" data-calc-digits="4" data-loop-cell="8"></span> °C</td>
+                </tr>
+                <tr data-loop-row="2">
+                  <td><span class="num" data-unitless="true">2</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 2, 8)" data-calc-digits="4" data-loop-cell="2"></span> °C</td>
+                  <td><span class="num" data-unitless="true">9</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 9, 8)" data-calc-digits="4" data-loop-cell="9"></span> °C</td>
+                </tr>
+                <tr data-loop-row="3">
+                  <td><span class="num" data-unitless="true">3</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 3, 8)" data-calc-digits="4" data-loop-cell="3"></span> °C</td>
+                  <td><span class="num" data-unitless="true">10</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 10, 8)" data-calc-digits="4" data-loop-cell="10"></span> °C</td>
+                </tr>
+                <tr data-loop-row="4">
+                  <td><span class="num" data-unitless="true">4</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 4, 8)" data-calc-digits="4" data-loop-cell="4"></span> °C</td>
+                  <td><span class="num" data-unitless="true">11</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 11, 8)" data-calc-digits="4" data-loop-cell="11"></span> °C</td>
+                </tr>
+                <tr data-loop-row="5">
+                  <td><span class="num" data-unitless="true">5</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 5, 8)" data-calc-digits="4" data-loop-cell="5"></span> °C</td>
+                  <td><span class="num" data-unitless="true">12</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 12, 8)" data-calc-digits="4" data-loop-cell="12"></span> °C</td>
+                </tr>
+                <tr data-loop-row="6">
+                  <td><span class="num" data-unitless="true">6</span></td>
+                  <td class="r"><span data-calc="fbStep(0.5, 2, 6, 8)" data-calc-digits="4" data-loop-cell="6"></span> °C</td>
+                  <td></td>
+                  <td class="r"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The loop pushes the error down to nothing by step <span class="num" data-unitless="true">4</span>, but by then it has already ordered two more steps of cooling, measured while the room was still too warm. It crosses the set point at step <span class="num" data-unitless="true">5</span>, reaches <span data-calc="abs(fbStep(0.5, 2, 6, 8))" data-calc-digits="4"></span> °C too cold at step <span class="num" data-unitless="true">6</span>, and swings back to <span data-calc="fbStep(0.5, 2, 12, 8)" data-calc-digits="4"></span> °C too warm. With no delay the same loop would close the gap without ever crossing the set point; with more gain and a longer delay the swings stop dying out. So “positive feedback explodes, negative feedback settles” says too much: reinforcing feedback amplifies and balancing feedback opposes, and a balancing loop with a delay can overshoot and oscillate.</p>
+        </div>
+
+        <h3>An epidemic in three groups</h3>
+
+        <p>The simplest model of an outbreak splits a population of <span class="num">N</span> people into three groups: <strong>S</strong>, the people <em>susceptible</em>; <strong>I</strong>, those <em>infectious</em> and passing it on; and <strong>R</strong>, those <em>removed</em>: recovered, and here assumed immune. People pass from S to I to R and never back:</p>
+
+        <p><span class="num">dS/dt = −β S I ÷ N</span>&ensp;&ensp;<span class="num">dI/dt = β S I ÷ N − γ I</span>&ensp;&ensp;<span class="num">dR/dt = γ I</span></p>
+
+        <p>Here <span class="num">β</span> is the rate at which one infectious person passes the infection on while everyone is susceptible, so <span class="num">β S ÷ N</span> while only the share <span class="num">S ÷ N</span> is susceptible; and <span class="num">γ</span> is the rate at which an infectious person recovers, <span class="num">γ = 1 ÷</span> the infectious period. The first term, <span class="num">β S I ÷ N</span>, is a reinforcing loop: the more people are infectious, the more infections there are. The second, <span class="num">−γ I</span>, drains it, and so does the shrinking pool of susceptible people, a balancing loop that tightens as the outbreak goes on.</p>
+
+        <div class="example">
+          <p class="example-title">What the model assumes</p>
+          <ul>
+            <li><strong>Everyone mixes alike.</strong> An infectious person's contacts are a fair sample of the whole population: no neighbourhoods, no households, no workplaces of their own.</li>
+            <li><strong>The population is closed.</strong> While the outbreak runs, nobody arrives, leaves, is born or dies of anything else.</li>
+            <li><strong>Recovery is for good.</strong> Everyone who recovers is immune from then on.</li>
+            <li><strong>The rates are constant.</strong> A fixed mean infectious period, and a recovery rate that does not depend on how long someone has been ill.</li>
+          </ul>
+          <p>It is a teaching model, not a forecast, and not medical advice.</p>
+        </div>
+
+        <p>Divide the first rate by the second and you have the <strong>basic reproduction number</strong>, <span class="num">R₀ = β ÷ γ</span>: how many people one infectious person would pass it to if everyone were susceptible. Right now, with only the share <span class="num">S ÷ N</span> still susceptible, one infectious person passes it on to <span class="num">Rₜ = R₀ × S ÷ N</span>, the <strong>effective reproduction number</strong>. The number infected grows only while <span class="num">Rₜ</span> is above <span class="num" data-unitless="true">1</span>, that is, while each infection causes more than one further infection.</p>
+
+        <h3>Two curves, two peaks</h3>
+
+        <p>Two curves describe an outbreak, and they are easy to confuse. One is the <strong>number of people infectious at a given moment</strong>. The other is the <strong>number of new infections each day</strong>. They peak at different times. The number infectious stops growing exactly where new infections balance recoveries, <span class="num">β S I ÷ N = γ I</span>, which is where <span class="num">S ÷ N = 1 ÷ R₀</span>. The new infections per day, <span class="num">β S I ÷ N</span>, are falling by then: they depend on <span class="num">S</span> as well as on <span class="num">I</span>, and <span class="num">S</span> has been falling all along.</p>
+
+        <div class="example" data-peaks="true">
+          <p class="example-title">Example: where each of the two curves peaks</p>
+          <p>An invented infection with a <span class="num">7-day</span> infectious period (<span class="num">γ = 1 ÷ 7 per day</span>) arrives as one case in <span class="num">100000 people</span>. <span class="num">β</span> is set so that <span class="num">R₀ = β ÷ γ</span> takes each value in turn:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-peaks-rows="true">
+              <thead>
+                <tr>
+                  <th><span class="num">R₀</span></th>
+                  <th class="r">Number infectious:<br>peaks on</th>
+                  <th class="r">Share still susceptible<br>then, as simulated</th>
+                  <th class="r">Same share<br>from <span class="num">1 ÷ R₀</span></th>
+                  <th class="r">New infections per day:<br>peak on</th>
+                  <th class="r">Share still susceptible<br>then, as simulated</th>
+                  <th class="r">Time between<br>the two peaks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-peaks-row="2">
+                  <td><span class="num" data-unitless="true">2</span></td>
+                  <td class="r"><span data-calc="sirPeakDay(2)" data-calc-digits="3" data-peaks-cell="peakDay" data-r0="2"></span> days</td>
+                  <td class="r"><span data-calc="sirRunPeakS(2)*100" data-calc-digits="4" data-peaks-cell="peakS" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="100/2" data-calc-digits="4" data-peaks-cell="rule" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="sirIncPeakDay(2)" data-calc-digits="3" data-peaks-cell="incDay" data-r0="2"></span> days</td>
+                  <td class="r"><span data-calc="sirRunIncPeakS(2)*100" data-calc-digits="4" data-peaks-cell="incS" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="sirPeakDay(2) - sirIncPeakDay(2)" data-calc-digits="3" data-peaks-cell="earlier" data-r0="2"></span> days</td>
+                </tr>
+                <tr data-peaks-row="3">
+                  <td><span class="num" data-unitless="true">3</span></td>
+                  <td class="r"><span data-calc="sirPeakDay(3)" data-calc-digits="3" data-peaks-cell="peakDay" data-r0="3"></span> days</td>
+                  <td class="r"><span data-calc="sirRunPeakS(3)*100" data-calc-digits="4" data-peaks-cell="peakS" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="100/3" data-calc-digits="4" data-peaks-cell="rule" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="sirIncPeakDay(3)" data-calc-digits="3" data-peaks-cell="incDay" data-r0="3"></span> days</td>
+                  <td class="r"><span data-calc="sirRunIncPeakS(3)*100" data-calc-digits="4" data-peaks-cell="incS" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="sirPeakDay(3) - sirIncPeakDay(3)" data-calc-digits="3" data-peaks-cell="earlier" data-r0="3"></span> days</td>
+                </tr>
+                <tr data-peaks-row="4">
+                  <td><span class="num" data-unitless="true">4</span></td>
+                  <td class="r"><span data-calc="sirPeakDay(4)" data-calc-digits="3" data-peaks-cell="peakDay" data-r0="4"></span> days</td>
+                  <td class="r"><span data-calc="sirRunPeakS(4)*100" data-calc-digits="4" data-peaks-cell="peakS" data-r0="4"></span>%</td>
+                  <td class="r"><span data-calc="100/4" data-calc-digits="4" data-peaks-cell="rule" data-r0="4"></span>%</td>
+                  <td class="r"><span data-calc="sirIncPeakDay(4)" data-calc-digits="3" data-peaks-cell="incDay" data-r0="4"></span> days</td>
+                  <td class="r"><span data-calc="sirRunIncPeakS(4)*100" data-calc-digits="4" data-peaks-cell="incS" data-r0="4"></span>%</td>
+                  <td class="r"><span data-calc="sirPeakDay(4) - sirIncPeakDay(4)" data-calc-digits="3" data-peaks-cell="earlier" data-r0="4"></span> days</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>So for <span class="num" data-unitless="true">R₀ = 2</span> the new infections per day peak while about <span data-calc="sirRunIncPeakS(2)*100" data-calc-digits="2"></span>% of the population is still susceptible, not <span data-calc="100/2" data-calc-digits="2"></span>%, which is where the number infectious peaks. The lab keeps the two curves apart for this reason, and names each peak separately.</p>
+        </div>
+
+        <h3>The herd-immunity threshold is not the end of the outbreak</h3>
+
+        <p>Once <span class="num">S ÷ N</span> has fallen to <span class="num">1 ÷ R₀</span>, a <em>fresh</em> outbreak could no longer take off: each case would cause exactly one further infection. So the share that must be immune to prevent an outbreak is the <strong>herd-immunity threshold</strong>, <span class="num">1 − 1 ÷ R₀</span>. It is not the share that ends up infected. An outbreak already running has, at that moment, more infectious people than at any time before, and each of them has an infectious period still to run. It sweeps on past the threshold, and only then dies out.</p>
+
+        <p>The share ever infected when it is over is the <strong>final size</strong> of the outbreak. A conservation law of the model (a deeper box below) says it is the number <span class="num">z</span> that solves <span class="num">z = 1 − e^(−R₀ z)</span>.</p>
+
+        <div class="example" data-final="true">
+          <p class="example-title">Example: the threshold against the final size</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-final-rows="true">
+              <thead>
+                <tr>
+                  <th><span class="num">R₀</span></th>
+                  <th class="r">Herd-immunity threshold:<br><span class="num">1 − 1 ÷ R₀</span></th>
+                  <th class="r">Final size,<br>from the equation</th>
+                  <th class="r">Final size,<br>as simulated</th>
+                  <th class="r">The outbreak runs<br>past the threshold by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-final-row="1.5">
+                  <td><span class="num" data-unitless="true">1.5</span></td>
+                  <td class="r"><span data-calc="(1 - 1/1.5)*100" data-calc-digits="4" data-final-cell="threshold" data-r0="1.5"></span>%</td>
+                  <td class="r"><span data-calc="sirFinal(1.5)*100" data-calc-digits="4" data-final-cell="equation" data-r0="1.5"></span>%</td>
+                  <td class="r"><span data-calc="sirRunFinal(1.5)*100" data-calc-digits="4" data-final-cell="simulated" data-r0="1.5"></span>%</td>
+                  <td class="r"><span data-calc="(sirFinal(1.5) - (1 - 1/1.5))*100" data-calc-digits="4" data-final-cell="overshoot" data-r0="1.5"></span>%</td>
+                </tr>
+                <tr data-final-row="2">
+                  <td><span class="num" data-unitless="true">2</span></td>
+                  <td class="r"><span data-calc="(1 - 1/2)*100" data-calc-digits="4" data-final-cell="threshold" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="sirFinal(2)*100" data-calc-digits="4" data-final-cell="equation" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="sirRunFinal(2)*100" data-calc-digits="4" data-final-cell="simulated" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="(sirFinal(2) - (1 - 1/2))*100" data-calc-digits="4" data-final-cell="overshoot" data-r0="2"></span>%</td>
+                </tr>
+                <tr data-final-row="3">
+                  <td><span class="num" data-unitless="true">3</span></td>
+                  <td class="r"><span data-calc="(1 - 1/3)*100" data-calc-digits="4" data-final-cell="threshold" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="sirFinal(3)*100" data-calc-digits="4" data-final-cell="equation" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="sirRunFinal(3)*100" data-calc-digits="4" data-final-cell="simulated" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="(sirFinal(3) - (1 - 1/3))*100" data-calc-digits="4" data-final-cell="overshoot" data-r0="3"></span>%</td>
+                </tr>
+                <tr data-final-row="4">
+                  <td><span class="num" data-unitless="true">4</span></td>
+                  <td class="r"><span data-calc="(1 - 1/4)*100" data-calc-digits="4" data-final-cell="threshold" data-r0="4"></span>%</td>
+                  <td class="r"><span data-calc="sirFinal(4)*100" data-calc-digits="4" data-final-cell="equation" data-r0="4"></span>%</td>
+                  <td class="r"><span data-calc="sirRunFinal(4)*100" data-calc-digits="4" data-final-cell="simulated" data-r0="4"></span>%</td>
+                  <td class="r"><span data-calc="(sirFinal(4) - (1 - 1/4))*100" data-calc-digits="4" data-final-cell="overshoot" data-r0="4"></span>%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For <span class="num" data-unitless="true">R₀ = 2</span> the threshold is <span data-calc="(1 - 1/2)*100" data-calc-digits="4"></span>%, but <span data-calc="sirFinal(2)*100" data-calc-digits="4"></span>% of the population are infected in the end; for <span class="num" data-unitless="true">R₀ = 3</span> it is <span data-calc="(1 - 1/3)*100" data-calc-digits="4"></span>% against <span data-calc="sirFinal(3)*100" data-calc-digits="4"></span>%. The simulation agrees with the equation in every row, and the two numbers answer different questions: how many must be immune to keep an outbreak from starting, and how many are infected before one that has started is over.</p>
+        </div>
+
+        <h3>How fast, at the start</h3>
+
+        <p>While nearly everyone is still susceptible, <span class="num" data-unitless="true">S ÷ N ≈ 1</span> and <span class="num">dI/dt ≈ (β − γ) I</span>: the number infectious grows in proportion to itself, at the rate <span class="num">β − γ</span>. So it doubles every <span class="num">ln 2 ÷ (β − γ)</span>, not <span class="num">ln 2 ÷ β</span>, because people recover while it spreads. With <span class="num">β = 0.4 per day</span> and a <span class="num">7-day</span> infectious period, <span class="num">γ = 1 ÷ 7 per day</span>, that is every <span data-calc="sirDoubling(0.4, 1/7)" data-calc-digits="4"></span> days, not every <span data-calc="ln(2)/0.4" data-calc-digits="4"></span> days. Once many people have had it, <span class="num">S ÷ N</span> has fallen and the doubling slows down for good.</p>
+
+        <h3>R₀ is a number about a place, not only a germ</h3>
+
+        <p><span class="num">R₀ = β ÷ γ</span> depends on how often people meet, how closely and for how long, and on how long a person stays infectious. So it differs between a city and a sparsely settled coast, between one season and the next, and before and after people change their habits. It is not a fixed property of an infection. Every infection named in this module is invented; a number for a real one would need its setting and a source. Nor is <span class="num">R₀</span> the same number as <span class="num">Rₜ</span>: the first describes the start, when everyone is susceptible, and the second describes now.</p>
+
+        <h3>It starts like a logistic curve, but is not one</h3>
+
+        <p>Without recovery, <span class="num" data-unitless="true">γ = 0</span>, the model is called SI. For the share <span class="num">i</span> that is infectious, <span class="num">di/dt = β i (1 − i)</span>: the rate of growth is proportional both to how many are infected and to the room left, which is exactly the logistic curve of module 09. The curve of the SIR model only starts out like it. The room left is the people not yet infected, as in SI, but people are also leaving the infectious group, so the curve turns round and comes back down. So the SI curve is logistic and the SIR curve is not.</p>
+
+        <div class="example" data-si="true">
+          <p class="example-title">Example: the SI model against the logistic curve</p>
+          <p>Take <span class="num">β = 0.3 per day</span> and a start of <span class="num" data-unitless="true">1%</span> infectious. The SI model, simulated step by step, and the formula for the logistic curve with the same start, <span class="num">i = 1 ÷ (1 + 99 × e^(−0.3 t))</span>, agree to far better than one part in ten billion:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-si-rows="true">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th class="r">SI model, simulated:<br>share infectious</th>
+                  <th class="r">Logistic curve:<br><span class="num">1 ÷ (1 + 99 e^(−0.3 t))</span></th>
+                  <th class="r">Difference,<br>parts in ten billion</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-si-row="10">
+                  <td><span class="num">10 days</span></td>
+                  <td class="r"><span data-calc="siRunAt(0.3, 0.01, 10)*100" data-calc-digits="6" data-si-cell="run" data-day="10"></span>%</td>
+                  <td class="r"><span data-calc="siFormulaAt(0.3, 0.01, 10)*100" data-calc-digits="6" data-si-cell="formula" data-day="10"></span>%</td>
+                  <td class="r"><span data-calc="abs(siRunAt(0.3, 0.01, 10) - siFormulaAt(0.3, 0.01, 10))*10^10" data-calc-digits="2" data-count="true" data-si-cell="diff" data-day="10"></span></td>
+                </tr>
+                <tr data-si-row="20">
+                  <td><span class="num">20 days</span></td>
+                  <td class="r"><span data-calc="siRunAt(0.3, 0.01, 20)*100" data-calc-digits="6" data-si-cell="run" data-day="20"></span>%</td>
+                  <td class="r"><span data-calc="siFormulaAt(0.3, 0.01, 20)*100" data-calc-digits="6" data-si-cell="formula" data-day="20"></span>%</td>
+                  <td class="r"><span data-calc="abs(siRunAt(0.3, 0.01, 20) - siFormulaAt(0.3, 0.01, 20))*10^10" data-calc-digits="2" data-count="true" data-si-cell="diff" data-day="20"></span></td>
+                </tr>
+                <tr data-si-row="30">
+                  <td><span class="num">30 days</span></td>
+                  <td class="r"><span data-calc="siRunAt(0.3, 0.01, 30)*100" data-calc-digits="6" data-si-cell="run" data-day="30"></span>%</td>
+                  <td class="r"><span data-calc="siFormulaAt(0.3, 0.01, 30)*100" data-calc-digits="6" data-si-cell="formula" data-day="30"></span>%</td>
+                  <td class="r"><span data-calc="abs(siRunAt(0.3, 0.01, 30) - siFormulaAt(0.3, 0.01, 30))*10^10" data-calc-digits="2" data-count="true" data-si-cell="diff" data-day="30"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Give the same infection a <span class="num">7-day</span> infectious period instead, which makes it the SIR model, and no logistic curve fits: it would have to rise to the same peak and come down again, which a logistic curve never does. The lab draws a logistic curve over the SIR curve so that the parting of the two can be seen.</p>
+        </div>
+
+        <h3>Does one case take off? Chance decides</h3>
+
+        <p>The equations above are smooth and certain: with <span class="num">R₀</span> above <span class="num" data-unitless="true">1</span>, the outbreak always grows. In the world, chance decides whether a new outbreak dies out or takes off. One case may pass the infection to nobody, because that person meets few people or recovers at once, and then the outbreak is over. To see which happens, run the model as a game of chance. Each infectious person passes the infection on at rate <span class="num">β</span> and recovers at rate <span class="num">γ</span>, with the waiting time to each event drawn at random. That assumes <em>exponentially distributed infectious periods</em>: many are short, a few are long, and the mean is <span class="num">1 ÷ γ</span>.</p>
+
+        <p>With that assumption the early outbreak is a chain of cases that must either die out or carry on for good. The chance that a single case grows into a major outbreak is <span class="num">1 − 1 ÷ R₀</span> when <span class="num">R₀</span> is above <span class="num" data-unitless="true">1</span>, and nothing at or below it (a deeper box says why).</p>
+
+        <div class="example" data-chance="true">
+          <p class="example-title">Example: one case, four thousand times</p>
+          <p>Start from one case in a town of <span class="num">100000 people</span>, with a <span class="num">7-day</span> mean infectious period, and count a run as having reached take-off once <span class="num" data-unitless="true">40</span> people are infectious at once:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-chance-rows="true">
+              <thead>
+                <tr>
+                  <th><span class="num">R₀</span></th>
+                  <th class="r">Share of <span class="num" data-unitless="true">4000</span> runs<br>that reached take-off</th>
+                  <th class="r">Chance of reaching <span class="num" data-unitless="true">40</span> infectious<br>before dying out, from one case</th>
+                  <th class="r"><span class="num">1 − 1 ÷ R₀</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-chance-row="0.9">
+                  <td><span class="num" data-unitless="true">0.9</span></td>
+                  <td class="r"><span data-calc="outbreakShare(0.9, 4000, 1)*100" data-calc-digits="2" data-chance-cell="simulated" data-r0="0.9"></span>%</td>
+                  <td class="r"><span data-calc="outbreakTheory(0.9)*100" data-calc-digits="2" data-chance-cell="reach" data-r0="0.9"></span>%</td>
+                  <td class="r"><span data-calc="outbreakLimit(0.9)*100" data-calc-digits="2" data-chance-cell="limit" data-r0="0.9"></span>%</td>
+                </tr>
+                <tr data-chance-row="1">
+                  <td><span class="num" data-unitless="true">1</span></td>
+                  <td class="r"><span data-calc="outbreakShare(1, 4000, 1)*100" data-calc-digits="2" data-chance-cell="simulated" data-r0="1"></span>%</td>
+                  <td class="r"><span data-calc="outbreakTheory(1)*100" data-calc-digits="2" data-chance-cell="reach" data-r0="1"></span>%</td>
+                  <td class="r"><span data-calc="outbreakLimit(1)*100" data-calc-digits="2" data-chance-cell="limit" data-r0="1"></span>%</td>
+                </tr>
+                <tr data-chance-row="1.5">
+                  <td><span class="num" data-unitless="true">1.5</span></td>
+                  <td class="r"><span data-calc="outbreakShare(1.5, 4000, 1)*100" data-calc-digits="2" data-chance-cell="simulated" data-r0="1.5"></span>%</td>
+                  <td class="r"><span data-calc="outbreakTheory(1.5)*100" data-calc-digits="2" data-chance-cell="reach" data-r0="1.5"></span>%</td>
+                  <td class="r"><span data-calc="outbreakLimit(1.5)*100" data-calc-digits="2" data-chance-cell="limit" data-r0="1.5"></span>%</td>
+                </tr>
+                <tr data-chance-row="2">
+                  <td><span class="num" data-unitless="true">2</span></td>
+                  <td class="r"><span data-calc="outbreakShare(2, 4000, 1)*100" data-calc-digits="2" data-chance-cell="simulated" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="outbreakTheory(2)*100" data-calc-digits="2" data-chance-cell="reach" data-r0="2"></span>%</td>
+                  <td class="r"><span data-calc="outbreakLimit(2)*100" data-calc-digits="2" data-chance-cell="limit" data-r0="2"></span>%</td>
+                </tr>
+                <tr data-chance-row="3">
+                  <td><span class="num" data-unitless="true">3</span></td>
+                  <td class="r"><span data-calc="outbreakShare(3, 4000, 1)*100" data-calc-digits="2" data-chance-cell="simulated" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="outbreakTheory(3)*100" data-calc-digits="2" data-chance-cell="reach" data-r0="3"></span>%</td>
+                  <td class="r"><span data-calc="outbreakLimit(3)*100" data-calc-digits="2" data-chance-cell="limit" data-r0="3"></span>%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>About <span data-calc="outbreakLimit(1.5)*100" data-calc-digits="2"></span>% of runs for <span class="num" data-unitless="true">R₀ = 1.5</span>, one in two for <span class="num" data-unitless="true">R₀ = 2</span> and two in three for <span class="num" data-unitless="true">R₀ = 3</span>: the share that reaches take-off settles near the rule <span class="num">1 − 1 ÷ R₀</span>. The rule gives nothing at or below <span class="num" data-unitless="true">1</span>, yet the chance of reaching <span class="num" data-unitless="true">40</span> infectious before dying out is not quite nothing: about one run in <span data-calc="1/outbreakTheory(1)" data-calc-digits="3" data-count="true"></span> at <span class="num" data-unitless="true">R₀ = 1</span>, and <span data-calc="outbreakTheory(0.9)*100" data-calc-digits="2"></span>% at <span class="num" data-unitless="true">R₀ = 0.9</span>. That chance is always a little above the rule, and comes down to it as the take-off size grows: for <span class="num" data-unitless="true">R₀ = 1.5</span> it is <span data-calc="outbreakReach(1.5, 5)*100" data-calc-digits="2"></span>% with a take-off size of <span class="num" data-unitless="true">5</span>, <span data-calc="outbreakReach(1.5, 10)*100" data-calc-digits="2"></span>% with <span class="num" data-unitless="true">10</span> and <span data-calc="outbreakReach(1.5, 40)*100" data-calc-digits="2"></span>% with <span class="num" data-unitless="true">40</span>.</p>
+        </div>
+
+        <div class="prose" style="margin-top: var(--gap-lg);">
+          <details class="deeper">
+            <summary><span class="chev" aria-hidden="true">›</span> Go deeper: how much earlier the new infections peak</summary>
+            <div class="deeper-body">
+              <p>Write <span class="num">s</span> and <span class="num">i</span> for the two shares. Along an outbreak, <span class="num">di/ds = −1 + 1 ÷ (R₀ s)</span>, which integrates to <span class="num">i = 1 − s + (1 ÷ R₀) ln s</span> when the outbreak starts from a trace of infection. The new infections per day are <span class="num">β s i</span>, and their rate of change is <span class="num">β s i × (β s − β i − γ)</span>. It is zero where <span class="num">s − i = 1 ÷ R₀</span>: substituting the integral gives <span class="num">ln s = 2 R₀ s − R₀ − 1</span>, an equation with no closed form but an easy numerical solution. For <span class="num" data-unitless="true">R₀ = 2</span> it gives <span data-calc="sirIncPeakS(2)*100" data-calc-digits="4"></span>%, against <span data-calc="100/2" data-calc-digits="4"></span>% where the number infectious peaks; for <span class="num" data-unitless="true">R₀ = 3</span>, <span data-calc="sirIncPeakS(3)*100" data-calc-digits="4"></span>% against <span data-calc="100/3" data-calc-digits="4"></span>%.</p>
+            </div>
+          </details>
+
+          <details class="deeper">
+            <summary><span class="chev" aria-hidden="true">›</span> Go deeper: where the final-size equation comes from</summary>
+            <div class="deeper-body">
+              <p>Divide the second equation of the model by the first: <span class="num">di/ds = −1 + 1 ÷ (R₀ s)</span>. Integrate from the start, <span class="num" data-unitless="true">s = 1</span> and a trace of infection, to the end, <span class="num">s = s∞</span> and no infection at all: <span class="num">0 = 1 − s∞ + (1 ÷ R₀) ln s∞</span>. Write <span class="num">z = 1 − s∞</span> for the share ever infected; then <span class="num">ln s∞ = −R₀ z</span> and <span class="num">z = 1 − e^(−R₀ z)</span>. The equation always has the solution <span class="num" data-unitless="true">z = 0</span>, no outbreak at all, which is what happens for <span class="num">R₀</span> up to <span class="num" data-unitless="true">1</span>; for <span class="num">R₀</span> above <span class="num" data-unitless="true">1</span> a second, larger one.</p>
+            </div>
+          </details>
+
+          <details class="deeper">
+            <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why the chance is <span class="num">1 − 1 ÷ R₀</span></summary>
+            <div class="deeper-body">
+              <p>Let <span class="num">q</span> be the chance that the line of infections descending from one case dies out. While few people are infected, everyone else is susceptible, and the next thing that happens to a case is an infection with probability <span class="num">β ÷ (β + γ)</span> or a recovery with probability <span class="num">γ ÷ (β + γ)</span>. If it recovers first, its line dies out. If it infects first, there are two cases, with two independent lines, and both must die out. So <span class="num">q = γ ÷ (β + γ) + β ÷ (β + γ) × q²</span>. Its two solutions are <span class="num" data-unitless="true">q = 1</span> and <span class="num">q = γ ÷ β = 1 ÷ R₀</span>. Above <span class="num" data-unitless="true">1</span> the line may fail to die out, so <span class="num">q = 1 ÷ R₀</span> and the chance of a major outbreak is <span class="num">1 − 1 ÷ R₀</span>. The argument needs the random version of the model: it assumes exponential waiting times, so that each case's next event does not depend on how long it has already been infectious, and a population large enough that susceptible people never run short while the chain is still short.</p>
+            </div>
+          </details>
+
+          <details class="deeper">
+            <summary><span class="chev" aria-hidden="true">›</span> Go deeper: step size, and keeping count of everyone</summary>
+            <div class="deeper-body">
+              <p>No one can solve the model's equations by hand for a whole outbreak, so the lab takes it step by step. Two things must then hold. The bookkeeping must balance: <span class="num">S + I + R = N</span> at every step, the three groups being the whole population. And the step must not matter: halving it must not change the answer by anything visible. For <span class="num" data-unitless="true">R₀ = 2</span>, the largest share infectious at one moment comes out at <span data-calc="sirPeakAt(2, 0.2)*100" data-calc-digits="4"></span>% with a step of <span class="num">0.2 days</span>, <span data-calc="sirPeakAt(2, 0.1)*100" data-calc-digits="4"></span>% with half that and <span data-calc="sirPeakAt(2, 0.05)*100" data-calc-digits="4"></span>% with half again; the final size at <span data-calc="sirFinalAt(2, 0.2)*100" data-calc-digits="4"></span>%, <span data-calc="sirFinalAt(2, 0.1)*100" data-calc-digits="4"></span>% and <span data-calc="sirFinalAt(2, 0.05)*100" data-calc-digits="4"></span>%. And through all of that the three groups add up to the whole population at every step: the lab shows how far they fall short, and it is nothing to two decimal places.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>Loops and an epidemic</h2>
+        <span class="secwhy">Three panels, every number computed live</span>
+      </div>
+
+      <div class="prose">
+        <p>Switch between the three panels to see every claim above play out live: give a balancing loop a delay and watch it overshoot; follow an outbreak curve by curve, with each peak named on its own; then start from one case and let chance decide.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="loop" aria-pressed="true">Loop with a delay</button>
+            <button type="button" data-lab="sir" aria-pressed="false">Epidemic curves</button>
+            <button type="button" data-lab="chance" aria-pressed="false">One case, by chance</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: a loop with a delay -->
+      <div class="stage-wrap" data-lab-stage="loop">
+        <div class="stage">
+          <canvas id="lab-loop" aria-label="The error of a feedback loop over thirty-six steps, with a chosen delay and gain: in a balancing loop it closes on the set point, crossing it when the loop acts late; in a reinforcing loop it grows."></canvas>
+          <p class="stage-caption">The error (how far a room is above its set temperature) after each step, for the first <span class="num" data-unitless="true">36</span> steps. With no delay a balancing loop closes on the set point. Give it a delay and it pushes back late, crosses the set point and swings round; with enough gain the swinging keeps going. Switch to a reinforcing loop and the error grows instead. “Positive” and “negative” name these two directions, not good and bad.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">what the loop does</span><span class="num" data-unitless="true"><span id="lab-loop-verdict"></span></span></div>
+          <div class="mix-read"><span class="mix-k">times the error crosses the set point</span><span class="num"><span id="lab-loop-changes"></span> <span id="lab-loop-changes-unit">times</span></span></div>
+          <div class="mix-read"><span class="mix-k">furthest it overshoots past the set point</span><span class="num"><span id="lab-loop-overshoot"></span> <span id="lab-loop-overshoot-unit">°C</span></span></div>
+          <div class="mix-read"><span class="mix-k">error after <span class="num" data-unitless="true">36</span> steps</span><span class="num"><span id="lab-loop-last"></span> <span id="lab-loop-last-unit">°C</span></span></div>
+          <div class="mix-read"><span class="mix-k">the first seven errors</span><span class="num"><span id="lab-loop-first"></span> <span id="lab-loop-first-unit">°C</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Loop controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-loop-kind-label">Loop</span>
+            <div class="opseg" role="group" aria-labelledby="lab-loop-kind-label">
+              <button type="button" data-loop="balancing" aria-pressed="true">Balancing</button>
+              <button type="button" data-loop="reinforcing" aria-pressed="false">Reinforcing</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-loop-d">Delay: <span id="lab-loop-d-val" class="num">two steps</span></label>
+            <input type="range" id="lab-loop-d" min="0" max="3" step="1" value="2">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-loop-g">Gain: <span class="num" data-unitless="true"><span id="lab-loop-g-val">0.5</span></span></label>
+            <input type="range" id="lab-loop-g" min="0.1" max="1" step="0.1" value="0.5">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: the epidemic curves -->
+      <div class="stage-wrap" data-lab-stage="sir" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-sir" aria-label="The susceptible, infectious and recovered shares of a population over days, for an infection with a chosen R nought. The infectious share rises and falls, and its peak is marked."></canvas>
+          <p class="stage-caption">Top: the three groups of the SIR model as shares of a population over days: susceptible, infectious (orange) and recovered. The dot marks the peak of the number infectious, with the share still susceptible at that moment named above the plot.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-sir-inc" aria-label="The new infections per day for the same outbreak, as a share of the population. It peaks before the number infectious does, and the peak is marked."></canvas>
+          <p class="stage-caption">Bottom: a different curve, the <em>new infections each day</em>. It peaks earlier, while more of the population is still susceptible. Below, the threshold and the final size answer two different questions, and halving the step changes neither the peak nor the final size by anything visible.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">growth number at the start, <span class="num">R₀ × S ÷ N</span></span><span class="num" data-unitless="true"><span id="lab-sir-growth"></span></span></div>
+          <div class="mix-read"><span class="mix-k"><span class="num">β</span>, the rate one infectious person passes it on at</span><span class="num"><span id="lab-sir-beta"></span> <span id="lab-sir-beta-unit">per day</span></span></div>
+          <div class="mix-read"><span class="mix-k">early doubling time, <span class="num">ln 2 ÷ (β − γ)</span></span><span class="num"><span id="lab-sir-doubling"></span> <span id="lab-sir-doubling-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">number infectious, peaks on</span><span class="num"><span id="lab-sir-peak-day"></span> <span id="lab-sir-peak-day-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">number infectious, share still susceptible at its peak</span><span class="num"><span id="lab-sir-peak-s"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">number infectious, the same share from <span class="num">1 ÷ R₀</span></span><span class="num"><span id="lab-sir-peak-rule"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">largest share infectious at one moment</span><span class="num"><span id="lab-sir-peak-i"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">new infections per day, peak on</span><span class="num"><span id="lab-sir-inc-day"></span> <span id="lab-sir-inc-day-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">new infections per day, share still susceptible at its peak</span><span class="num"><span id="lab-sir-inc-s"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">herd-immunity threshold, <span class="num">1 − 1 ÷ R₀</span></span><span class="num"><span id="lab-sir-threshold"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">final size, from the equation <span class="num">z = 1 − e^(−R₀ z)</span></span><span class="num"><span id="lab-sir-final-eq"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">final size, as simulated</span><span class="num"><span id="lab-sir-final-run"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">simulation minus equation</span><span class="num"><span id="lab-sir-diff"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">the outbreak runs past the threshold by</span><span class="num"><span id="lab-sir-overshoot"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">step size</span><span class="num"><span id="lab-sir-dt"></span> <span id="lab-sir-dt-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">peak with this step minus peak with half the step</span><span class="num"><span id="lab-sir-step-peak"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">final size with this step minus with half the step</span><span class="num"><span id="lab-sir-step-final"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k"><span class="num">S + I + R</span>, short of the whole population by</span><span class="num"><span id="lab-sir-conserve"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">a logistic curve with the same start, on the day the number infectious peaks</span><span class="num"><span id="lab-sir-logi-at"></span>%</span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Epidemic controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-sir-r0">R₀: <span class="num" data-unitless="true"><span id="lab-sir-r0-val">4</span></span></label>
+            <input type="range" id="lab-sir-r0" min="0" max="38" step="1" value="28">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Step size</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" id="lab-sir-halve">Halve the step</button>
+              <button type="button" class="btn btn--ghost" id="lab-sir-double">Double the step</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Overlay</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn--ghost" id="lab-sir-logi" aria-pressed="false">A logistic curve with the same start</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: one case, by chance -->
+      <div class="stage-wrap" data-lab-stage="chance" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-chance" aria-label="Forty-eight runs of an outbreak from a single case, drawn as the number of infectious people over days. The grey runs die out; the orange runs reach forty people infectious."></canvas>
+          <p class="stage-caption">Each line is one outbreak started by a single case, followed until it dies out or reaches <span class="num" data-unitless="true">40</span> people infectious at once. Grey lines died out; orange ones took off. Infectious periods are drawn from an exponential distribution with a mean of <span class="num">7 days</span>. The smooth equations always take off when <span class="num">R₀</span> is above <span class="num" data-unitless="true">1</span>; from one case, chance decides: the share that reaches <span class="num" data-unitless="true">40</span> settles near the chance of reaching <span class="num" data-unitless="true">40</span> before dying out, a little above <span class="num">1 − 1 ÷ R₀</span>. This is a teaching model, not a forecast or medical advice.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">runs that took off</span><span class="num" data-count="true"><span id="lab-chance-tookoff"></span></span></div>
+          <div class="mix-read"><span class="mix-k">share that took off</span><span class="num"><span id="lab-chance-share"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">chance of reaching <span class="num" data-unitless="true">40</span> before dying out, from one case</span><span class="num"><span id="lab-chance-reach"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">the rule <span class="num">1 − 1 ÷ R₀</span>, nothing at or below <span class="num" data-unitless="true">1</span></span><span class="num"><span id="lab-chance-theory"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">a run counts as taken off once this many are infectious</span><span class="num"><span id="lab-chance-big"></span> <span id="lab-chance-big-unit">people</span></span></div>
+          <div class="mix-read"><span class="mix-k">mean infectious period, exponentially distributed</span><span class="num"><span id="lab-chance-mean"></span> <span id="lab-chance-mean-unit">days</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Chance controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-chance-r0">R₀: <span class="num" data-unitless="true"><span id="lab-chance-r0-val">2</span></span></label>
+            <input type="range" id="lab-chance-r0" min="0" max="8" step="1" value="6">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">New draws</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" id="lab-chance-again">Run again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num">ln(2) ÷ 0.875</span>, <span class="num">2 × 0.6</span>, <span class="num">1 − (1 ÷ 2)^3</span>. Give a rate with its units in mind, a share as the kind of number the question asks for (a pure number or a percentage), and answer the word problems with a short phrase such as <em>balancing</em>, <em>shrinking</em> or <em>growing</em>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

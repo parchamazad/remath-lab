@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rates of change: average and instantaneous rates, the derivative and its units, numerical differences and round-off, exponential growth, S-curves and Euler's method. With an interactive tangent explorer and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Rates of change | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/09-rates">
+  <meta property="og:title" content="Rates of change | Remath Lab">
+  <meta property="og:description" content="Rates of change: average and instantaneous rates, the derivative and its units, numerical differences and round-off, exponential growth, S-curves and Euler's method. With an interactive tangent explorer and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/09-rates">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m09.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you already know why the speed averaged over a journey is not the reading on the speedometer, how to bring a power down, why a quantity growing in proportion to its size doubles in a fixed time, and what one Euler step does, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>The rate at one instant</h2>
+        <span class="secwhy">About twelve minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 03 (functions &amp; graphs) drew curves and measured their slope between two points. Module 04 (exponentials &amp; logarithms) watched quantities multiply by a fixed factor. Neither could say how fast something is changing at one instant. The derivative does. The usual mistake is to confuse it with an average.</p>
+
+        <h3>An average describes an interval; a derivative describes an instant</h3>
+
+        <p>Average speed is a familiar idea: distance divided by time. It answers a question about a whole stretch of a journey. The speedometer answers a question about one instant of it. The same difference separates the <strong>average rate of change</strong> over an interval from the <strong>instantaneous rate of change</strong>, and a single falling stone shows both.</p>
+
+        <div class="example" data-secant-demo="true" data-c="4.9" data-b="0">
+          <p class="example-title">Example: same curve, same instant: an average rate and an instantaneous one</p>
+          <p>A stone dropped from a cliff falls <span class="num">s(t) = 4.9 t²</span> metres in <span class="num">t</span> seconds. From <span class="num">t = 2 s</span> to <span class="num">t = 4 s</span> it covers <span data-calc="4.9*4^2 - 4.9*2^2" data-calc-digits="4"></span> metres in <span data-calc="4 - 2" data-calc-digits="4"></span> s, so its <strong>average speed</strong> over that interval is <span data-calc="secSlope(4.9, 0, 2, 2)" data-calc-digits="4" data-slope="average" data-from="2" data-to="4"></span> m/s, the slope of the <strong>secant</strong>, the straight line through the two points. Its <strong>instantaneous speed</strong> at <span class="num">t = 2 s</span>, the slope of the <strong>tangent</strong> there, is <span data-calc="tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="instantaneous" data-at="2"></span> m/s. An average rate over an interval is not the instantaneous rate.</p>
+          <p>Keep the left end at <span class="num">t = 2 s</span> and shrink the interval. Every row is the average speed over the interval, the slope of a secant through the same point, and the secant turns into the tangent as the interval closes:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-secant-rows="true">
+              <thead>
+                <tr>
+                  <th>Interval</th>
+                  <th class="r">Length&nbsp;<span class="num" data-unitless="true">h</span></th>
+                  <th class="r">Average speed<br>(secant slope)</th>
+                  <th class="r">Above the instantaneous<br>speed by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="num">t = 2 s to t = 4 s</span></td>
+                  <td class="r"><span class="num">2 s</span></td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 2)" data-calc-digits="4" data-slope="secant" data-from="2" data-to="4"></span> m/s</td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 2) - tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="gap" data-at="2" data-h="2"></span> m/s</td>
+                </tr>
+                <tr>
+                  <td><span class="num">t = 2 s to t = 3 s</span></td>
+                  <td class="r"><span class="num">1 s</span></td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 1)" data-calc-digits="4" data-slope="secant" data-from="2" data-to="3"></span> m/s</td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 1) - tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="gap" data-at="2" data-h="1"></span> m/s</td>
+                </tr>
+                <tr>
+                  <td><span class="num">t = 2 s to t = 2.5 s</span></td>
+                  <td class="r"><span class="num">0.5 s</span></td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 0.5)" data-calc-digits="4" data-slope="secant" data-from="2" data-to="2.5"></span> m/s</td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 0.5) - tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="gap" data-at="2" data-h="0.5"></span> m/s</td>
+                </tr>
+                <tr>
+                  <td><span class="num">t = 2 s to t = 2.1 s</span></td>
+                  <td class="r"><span class="num">0.1 s</span></td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 0.1)" data-calc-digits="4" data-slope="secant" data-from="2" data-to="2.1"></span> m/s</td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 0.1) - tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="gap" data-at="2" data-h="0.1"></span> m/s</td>
+                </tr>
+                <tr>
+                  <td><span class="num">t = 2 s to t = 2.01 s</span></td>
+                  <td class="r"><span class="num">0.01 s</span></td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 0.01)" data-calc-digits="4" data-slope="secant" data-from="2" data-to="2.01"></span> m/s</td>
+                  <td class="r"><span data-calc="secSlope(4.9, 0, 2, 0.01) - tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="gap" data-at="2" data-h="0.01"></span> m/s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>In general the average over an interval of length <span class="num">h</span> that starts at <span class="num">t = 2 s</span> is <span data-calc="tangentSlope(4.9, 0, 2)" data-calc-digits="4" data-slope="instantaneous" data-at="2"></span> m/s + <span class="num">4.9 m/s²</span> × h, so the gap to the instantaneous speed shrinks with <span class="num">h</span> and vanishes with it. The limit of the secant slopes is the <strong>derivative</strong>, written <span class="num">s′(t)</span> or <span class="num">ds/dt</span>.</p>
+        </div>
+
+        <p>The stone is speeding up, so its average over the interval sits somewhere between its slowest and its fastest speed.</p>
+
+        <h3>The derivative, and the units it carries</h3>
+
+        <p>Differentiating a power brings the power down and lowers it by one: the slope of <span class="num">c t²</span> is <span class="num" data-unitless="true">2ct</span>, and of <span class="num">t³</span> is <span class="num">3t²</span>. So the falling stone, <span class="num">s = 4.9 t²</span>, has speed <span class="num">s′(t) = 2 × 4.9 × t</span>, which is <span data-calc="2*4.9*3" data-calc-digits="4"></span> m/s at <span class="num">t = 3 s</span>, against an average of <span data-calc="secSlope(4.9, 0, 0, 3)" data-calc-digits="4"></span> m/s over its first <span data-calc="3" data-calc-digits="4"></span> s.</p>
+
+        <p>A rate always carries units, and the derivative says which: the units on top divided by the units underneath. Distance in metres over time in seconds is speed in <span class="num">m/s</span>; speed over time is acceleration in <span class="num">m/s²</span>. A crystal growing as a cube, <span class="num">V = s³</span> with <span class="num">s</span> in centimetres, gains volume at <span class="num">3s²</span> cubic centimetres per centimetre of side, or <span data-calc="3*4^2" data-calc-digits="4"></span> cm³ per cm once its side reaches <span class="num">4 cm</span>. A rate means little without its units: “five percent” could be a year's growth or a day's.</p>
+
+        <h3>No formula, only readings: differences</h3>
+
+        <p>Often there is no formula, only readings taken at times a step <span class="num">h</span> apart. The slope at <span class="num">x</span> is then estimated from the neighbours. A <strong>forward difference</strong>, <span class="num">(y(x + h) − y(x)) ÷ h</span>, uses the point and the next one. A <strong>central difference</strong>, <span class="num">(y(x + h) − y(x − h)) ÷ (2h)</span>, straddles the point. Both are approximations, and the choice of <span class="num">h</span> decides how good they are.</p>
+
+        <div class="example" data-numerr="true">
+          <p class="example-title">Example: error against step: how small to go, and when to stop</p>
+          <p>Take a culture of <span class="num">y = e^(t/τ)</span> grams at <span class="num">t</span> hours, with <span class="num">τ = 1 hour</span> and <span class="num">1 gram</span> at <span class="num">t = 0 hours</span>. Its growth rate at <span class="num">t = 1 hour</span> is exactly <span data-calc="exp(1)" data-calc-digits="6"></span> grams per hour. Here is how far each difference is from that, for steps <span class="num">h</span> in hours:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-numerr-rows="true">
+              <thead>
+                <tr>
+                  <th>Step <span class="num" data-unitless="true">h</span></th>
+                  <th class="r">Forward difference: error</th>
+                  <th class="r">Central difference: error</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="num">1 hour</span></td>
+                  <td class="r"><span data-calc="fwdError(1)" data-calc-digits="3" data-diff="forward" data-h="1"></span> grams per hour</td>
+                  <td class="r"><span data-calc="ctrError(1)" data-calc-digits="3" data-diff="central" data-h="1"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">0.1 hours</span></td>
+                  <td class="r"><span data-calc="fwdError(0.1)" data-calc-digits="3" data-diff="forward" data-h="0.1"></span> grams per hour</td>
+                  <td class="r"><span data-calc="ctrError(0.1)" data-calc-digits="3" data-diff="central" data-h="0.1"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">0.01 hours</span></td>
+                  <td class="r"><span data-calc="fwdError(0.01)" data-calc-digits="3" data-diff="forward" data-h="0.01"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(0.01), 3)" data-diff="central" data-h="0.01"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻³ hours</span></td>
+                  <td class="r"><span data-calc="fwdError(10^(-3))" data-calc-digits="3" data-diff="forward" data-h="0.001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-3)), 3)" data-diff="central" data-h="0.001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻⁴ hours</span></td>
+                  <td class="r"><span data-calc="sci(fwdError(10^(-4)), 3)" data-diff="forward" data-h="0.0001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-4)), 3)" data-diff="central" data-h="0.0001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻⁵ hours</span></td>
+                  <td class="r"><span data-calc="sci(fwdError(10^(-5)), 3)" data-diff="forward" data-h="0.00001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-5)), 3)" data-diff="central" data-h="0.00001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻⁶ hours</span></td>
+                  <td class="r"><span data-calc="sci(fwdError(10^(-6)), 3)" data-diff="forward" data-h="0.000001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-6)), 3)" data-diff="central" data-h="0.000001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻⁸ hours</span></td>
+                  <td class="r"><span data-calc="sci(fwdError(10^(-8)), 3)" data-diff="forward" data-h="0.00000001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-8)), 3)" data-diff="central" data-h="0.00000001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻¹⁰ hours</span></td>
+                  <td class="r"><span data-calc="sci(fwdError(10^(-10)), 3)" data-diff="forward" data-h="0.0000000001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-10)), 3)" data-diff="central" data-h="0.0000000001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻¹² hours</span></td>
+                  <td class="r"><span data-calc="sci(fwdError(10^(-12)), 3)" data-diff="forward" data-h="0.000000000001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="sci(ctrError(10^(-12)), 3)" data-diff="central" data-h="0.000000000001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻¹⁴ hours</span></td>
+                  <td class="r"><span data-calc="fwdError(10^(-14))" data-calc-digits="3" data-diff="forward" data-h="0.00000000000001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="ctrError(10^(-14))" data-calc-digits="3" data-diff="central" data-h="0.00000000000001"></span> grams per hour</td>
+                </tr>
+                <tr>
+                  <td><span class="num">10⁻¹⁶ hours</span></td>
+                  <td class="r"><span data-calc="fwdError(10^(-16))" data-calc-digits="3" data-diff="forward" data-h="0.0000000000000001"></span> grams per hour</td>
+                  <td class="r"><span data-calc="ctrError(10^(-16))" data-calc-digits="3" data-diff="central" data-h="0.0000000000000001"></span> grams per hour</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Down to about <span class="num">10⁻⁵ hours</span> the forward error falls tenfold for every tenfold step: it is <strong>proportional to h</strong>. The central error falls a hundredfold per tenfold step: <strong>proportional to h²</strong>. Then the central error stops improving, while the forward one goes on falling for a few more steps. The smallest errors (<span data-calc="sci(fwdMinError(), 2)" data-min="forward"></span> grams per hour forward, <span data-calc="sci(ctrMinError(), 2)" data-min="central"></span> grams per hour central, the central difference being about <span data-calc="fwdMinError()/ctrMinError()" data-calc-digits="3"></span> times better off) are reached near steps of <span data-calc="sci(fwdBestStep(), 1)" data-best="forward"></span> hours and <span data-calc="sci(ctrBestStep(), 1)" data-best="central"></span> hours. Past them the error grows again: <strong>round-off</strong>. The two readings being subtracted now agree almost entirely; the leading digits cancel and what is left is noise of roughly <span class="num">10⁻¹⁶ ÷ h</span> times the value of <span class="num">y</span>, which grows as the step shrinks. Never take <span class="num">h</span> below about <span data-calc="sci(fwdBestStep(), 1)" data-best="forward"></span> hours for a forward difference or <span data-calc="sci(ctrBestStep(), 1)" data-best="central"></span> hours for a central one.</p>
+        </div>
+
+        <h3>Growth proportional to the amount</h3>
+
+        <p>Not every steep curve is exponential. A quantity grows exponentially when its <strong>rate of growth is proportional to the amount present</strong>, <span class="num">dy/dt = ky</span>. The solution is <span class="num">y = y₀ e^(kt)</span>, an exponential like those of module 04 (exponentials &amp; logarithms).</p>
+
+        <div class="example" data-rule70="true">
+          <p class="example-title">Example: the doubling time, and how far the rule of seventy drifts from it</p>
+          <p>Starting from <span class="num">y₀</span>, the amount reaches <span class="num">2y₀</span> when <span class="num" data-unitless="true">e^(kT) = 2</span>, that is at <span class="num">T = ln 2 ÷ k</span>: <strong>the doubling time is <span class="num">ln 2</span> divided by the growth rate</strong>. It is the same at every size, which is the defining property of exponential growth. Money at <span class="num">r%</span> a year is often handled with a shortcut, the <strong>rule of seventy</strong>: divide <span class="num" data-unitless="true">70</span> by <span class="num">r</span> and you have the years to double. Against the exact doubling time for growth compounded once a year (each year multiplies the amount by a factor <span class="num">1 + r/100</span>, and a factor <span class="num">g</span> doubles in <span class="num">ln 2 ÷ ln g</span>), it behaves like this:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-rule70-rows="true">
+              <thead>
+                <tr>
+                  <th>Growth rate&nbsp;<span class="num" data-unitless="true">r</span></th>
+                  <th class="r">Rule of seventy:<br><span class="num">70 ÷ r</span></th>
+                  <th class="r">Exact:<br><span class="num">ln 2 ÷ ln(1 + r/100)</span></th>
+                  <th class="r">The rule is off by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-rate-row="1">
+                  <td><span class="num">1% per year</span></td>
+                  <td class="r"><span data-calc="70/1" data-calc-digits="4" data-rule70-cell="rule" data-rate="1"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+1/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="1"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/1 - ln(2)/ln(1+1/100))/(ln(2)/ln(1+1/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="1" data-dir="long"></span>% too long</td>
+                </tr>
+                <tr data-rate-row="2">
+                  <td><span class="num">2% per year</span></td>
+                  <td class="r"><span data-calc="70/2" data-calc-digits="4" data-rule70-cell="rule" data-rate="2"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+2/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="2"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/2 - ln(2)/ln(1+2/100))/(ln(2)/ln(1+2/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="2" data-dir="short"></span>% too short</td>
+                </tr>
+                <tr data-rate-row="5">
+                  <td><span class="num">5% per year</span></td>
+                  <td class="r"><span data-calc="70/5" data-calc-digits="4" data-rule70-cell="rule" data-rate="5"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+5/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="5"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/5 - ln(2)/ln(1+5/100))/(ln(2)/ln(1+5/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="5" data-dir="short"></span>% too short</td>
+                </tr>
+                <tr data-rate-row="7">
+                  <td><span class="num">7% per year</span></td>
+                  <td class="r"><span data-calc="70/7" data-calc-digits="4" data-rule70-cell="rule" data-rate="7"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+7/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="7"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/7 - ln(2)/ln(1+7/100))/(ln(2)/ln(1+7/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="7" data-dir="short"></span>% too short</td>
+                </tr>
+                <tr data-rate-row="10">
+                  <td><span class="num">10% per year</span></td>
+                  <td class="r"><span data-calc="70/10" data-calc-digits="4" data-rule70-cell="rule" data-rate="10"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+10/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="10"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/10 - ln(2)/ln(1+10/100))/(ln(2)/ln(1+10/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="10" data-dir="short"></span>% too short</td>
+                </tr>
+                <tr data-rate-row="20">
+                  <td><span class="num">20% per year</span></td>
+                  <td class="r"><span data-calc="70/20" data-calc-digits="4" data-rule70-cell="rule" data-rate="20"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+20/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="20"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/20 - ln(2)/ln(1+20/100))/(ln(2)/ln(1+20/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="20" data-dir="short"></span>% too short</td>
+                </tr>
+                <tr data-rate-row="50">
+                  <td><span class="num">50% per year</span></td>
+                  <td class="r"><span data-calc="70/50" data-calc-digits="4" data-rule70-cell="rule" data-rate="50"></span> years</td>
+                  <td class="r"><span data-calc="ln(2)/ln(1+50/100)" data-calc-digits="4" data-rule70-cell="exact" data-rate="50"></span> years</td>
+                  <td class="r"><span data-calc="100*abs(70/50 - ln(2)/ln(1+50/100))/(ln(2)/ln(1+50/100))" data-calc-digits="3" data-rule70-cell="off" data-rate="50" data-dir="short"></span>% too short</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The shortcut relies on <span class="num">ln(1 + r) ≈ r</span>, which holds only while the rate, written as a fraction, is small. With annual compounding the exact time is longer than <span data-calc="100*ln(2)" data-calc-digits="4" data-unitless="true"></span> divided by the percentage (<span class="num">ln 2 ÷ r</span> with r as a fraction), so the rule comes out too long at <span class="num">1%</span> a year and too short from <span class="num">2%</span> a year upward, and the shortfall widens as the rate climbs. The rule also rounds the true constant <span data-calc="100*ln(2)" data-calc-digits="4" data-unitless="true"></span> up to <span class="num" data-unitless="true">70</span>, which makes it about <span data-calc="100*((70/2)/(ln(2)/0.02) - 1)" data-calc-digits="2" data-cont="off" data-rate="2"></span>% too long against a continuous rate: at <span class="num">k = 2% per year</span> the exact doubling time is <span data-calc="ln(2)/0.02" data-calc-digits="4" data-cont="exact" data-rate="2"></span> years, the rule says <span data-calc="70/2" data-calc-digits="4" data-cont="rule" data-rate="2"></span> years, and the same <span data-calc="100*((70/20)/(ln(2)/0.2) - 1)" data-calc-digits="2" data-cont="off" data-rate="20"></span>% too long holds at <span class="num">k = 20% per year</span>. The two errors nearly cancel near <span class="num">2% per year</span>, the one row where the rule is almost exact.</p>
+        </div>
+
+        <h3>Fast growth is not always exponential</h3>
+
+        <p>Over a short window, different rises can look alike: on a linear scale the square and the S-curve stay within <span class="num" data-unitless="true">30%</span> of each other from <span class="num">t = 2 days</span> to <span class="num">t = 8 days</span>: <span data-calc="2^2"></span> cells against <span data-calc="64/(1 + 63*2^(-2))" data-calc-digits="3"></span> cells, then <span data-calc="8^2"></span> cells against <span data-calc="64/(1 + 63*2^(-8))" data-calc-digits="3"></span> cells. The doubling culture does not join them: by <span class="num">t = 1 day</span> it already counts <span data-calc="4^1"></span> cells to their <span data-calc="1^2"></span> cells and <span data-calc="64/(1 + 63*2^(-1))" data-calc-digits="3"></span> cells. Only the rise whose rate of growth is proportional to its amount is exponential, which is the same as having a constant doubling time. Not every fast rise is exponential: a power of time climbs steeply too, yet each of its doublings takes longer than the last. And not every S-curve is logistic: “S-curve” names a shape (slow, then fast, then flat), and more than one rule draws it.</p>
+
+        <div class="example" data-shapes="true">
+          <p class="example-title">Example: time to double, measured from three different days</p>
+          <p>Take three quantities, counted in cells over <span class="num">t</span> days: a culture that doubles every <span class="num">half day</span>, <span class="num">4^t</span>; a quantity that grows as the square of time, <span class="num">t²</span>; and an S-curve, <span class="num">64 ÷ (1 + 63 × 2⁻ᵗ)</span>, which starts at <span class="num">1 cell</span> and settles at <span data-calc="64/(1 + 63*2^(-400))" data-calc-digits="3"></span> cells. How long each takes to double depends on where the count starts:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-shape-rows="true">
+              <thead>
+                <tr>
+                  <th>Starting at</th>
+                  <th class="r">Doubling every<br><span class="num">half day</span>: <span class="num">4^t</span></th>
+                  <th class="r">Square of time:<br><span class="num">t²</span></th>
+                  <th class="r">S-curve</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-shape-row="1">
+                  <td><span class="num">t = 1 day</span></td>
+                  <td class="r"><span data-calc="ln(2)/ln(4)" data-calc-digits="4" data-double="doubling" data-t0="1"></span> days</td>
+                  <td class="r"><span data-calc="1*(sqrt(2) - 1)" data-calc-digits="4" data-double="square" data-t0="1"></span> days</td>
+                  <td class="r"><span data-calc="-ln((63 - 2^1)/126)/ln(2)" data-calc-digits="4" data-double="scurve" data-t0="1"></span> days</td>
+                </tr>
+                <tr data-shape-row="4">
+                  <td><span class="num">t = 4 days</span></td>
+                  <td class="r"><span data-calc="ln(2)/ln(4)" data-calc-digits="4" data-double="doubling" data-t0="4"></span> days</td>
+                  <td class="r"><span data-calc="4*(sqrt(2) - 1)" data-calc-digits="4" data-double="square" data-t0="4"></span> days</td>
+                  <td class="r"><span data-calc="-ln((63 - 2^4)/126)/ln(2)" data-calc-digits="4" data-double="scurve" data-t0="4"></span> days</td>
+                </tr>
+                <tr data-shape-row="9">
+                  <td><span class="num">t = 9 days</span></td>
+                  <td class="r"><span data-calc="ln(2)/ln(4)" data-calc-digits="4" data-double="doubling" data-t0="9"></span> days</td>
+                  <td class="r"><span data-calc="9*(sqrt(2) - 1)" data-calc-digits="4" data-double="square" data-t0="9"></span> days</td>
+                  <td class="r">never: past <span data-calc="ln(63)/ln(2)" data-calc-digits="4" data-shape-mid="true"></span> days<br>more than half the room is taken</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The culture takes the same time to double from wherever it starts: that is what makes it exponential. The square needs more time for each doubling; it is straight only on log-log axes, never on a single log scale. The S-curve's doubling time lengthens and then ends. They do not look alike for long: at <span class="num">t = 3 days</span> the culture, the square and the S-curve count <span data-calc="4^3"></span> cells, <span data-calc="3^2"></span> cells and <span data-calc="64/(1 + 63*2^(-3))" data-calc-digits="3"></span> cells. By then the culture is already <span data-calc="(4^3)/(64/(1 + 63*2^(-3)))" data-calc-digits="3" data-unitless="true"></span> times the S-curve, while the square and the S-curve are still within <span data-calc="(3^2/(64/(1 + 63*2^(-3))) - 1)*100" data-calc-digits="3" data-unitless="true"></span>% of each other.</p>
+        </div>
+
+        <p>Where do S-curves come from? Often from feedback: growth proportional to the amount <em>times the room left</em>. Applied in continuous time, that rule gives a <em>logistic curve</em>, and the S-curve of the worked example above, <span class="num">64 ÷ (1 + 63 × 2⁻ᵗ)</span>, is exactly one: its growth is proportional to the count times the room left. Module 04 (exponentials &amp; logarithms) ended with an S-curve built step by step, <span class="num">x ← r·x·(1 − x)</span>, the logistic map. There the next value itself, not the growth, is proportional to the amount times the room left; it can climb in an S-curve too, and it can also oscillate or go chaotic. Module 10 (feedback &amp; epidemics) meets a curve that only starts out looking logistic: the share of a population that is infectious during an epidemic, where the room left is the people not yet infected. Once people recover, that curve turns round and comes back down. Module 11 (dynamical systems) treats such feedback rules in general, and module 12 (the logistic map &amp; chaos) turns the dial on the logistic map until it goes chaotic.</p>
+
+        <div class="example" data-shape-two="true">
+          <p class="example-title">Example: one shape, two rules</p>
+          <p>The shape alone does not tell you the rule. Take that logistic curve, the one drawn by the room-left rule, which settles at <span data-calc="64" data-calc-digits="3"></span> cells, and beside it the normal cumulative curve of module 08 (normal &amp; heavy-tailed distributions): the running total of a bell-shaped chance, with no feedback in it at all. Put its middle where the logistic curve, by that same room-left rule, reaches half, at <span data-calc="ln(63)/ln(2)" data-calc-digits="4"></span> days, and spread it so that its steepest climb matches: <span data-calc="4/(ln(2)*sqrt(2*pi))" data-calc-digits="4"></span> days either side, the bell's standard deviation. Both are counted in cells over <span class="num">t</span> days, with <span class="num">Φ</span> the standard normal cumulative curve (<span class="num">normcdf</span> in module 08):</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-shape-two-rows="true">
+              <thead>
+                <tr>
+                  <th>Day <span class="num">t</span></th>
+                  <th class="r">Logistic curve, room left × count<br><span class="num">64 ÷ (1 + 63 × 2⁻ᵗ)</span></th>
+                  <th class="r">Normal cumulative<br><span class="num">64 × Φ((t − t₀) ÷ σ)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-shape-two-row="0">
+                  <td><span class="num">t = 0 days</span></td>
+                  <td class="r"><span data-calc="logiCells(0)" data-calc-digits="3"></span> cells</td>
+                  <td class="r"><span data-calc="ncCells(0)" data-calc-digits="3"></span> cells</td>
+                </tr>
+                <tr data-shape-two-row="3">
+                  <td><span class="num">t = 3 days</span></td>
+                  <td class="r"><span data-calc="logiCells(3)" data-calc-digits="3"></span> cells</td>
+                  <td class="r"><span data-calc="ncCells(3)" data-calc-digits="3"></span> cells</td>
+                </tr>
+                <tr data-shape-two-row="6">
+                  <td><span class="num">t = 6 days</span></td>
+                  <td class="r"><span data-calc="logiCells(6)" data-calc-digits="3"></span> cells</td>
+                  <td class="r"><span data-calc="ncCells(6)" data-calc-digits="3"></span> cells</td>
+                </tr>
+                <tr data-shape-two-row="9">
+                  <td><span class="num">t = 9 days</span></td>
+                  <td class="r"><span data-calc="logiCells(9)" data-calc-digits="3"></span> cells</td>
+                  <td class="r"><span data-calc="ncCells(9)" data-calc-digits="3"></span> cells</td>
+                </tr>
+                <tr data-shape-two-row="12">
+                  <td><span class="num">t = 12 days</span></td>
+                  <td class="r"><span data-calc="logiCells(12)" data-calc-digits="3"></span> cells</td>
+                  <td class="r"><span data-calc="ncCells(12)" data-calc-digits="3"></span> cells</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Both are S-curves: slow, then fast, then flat. Only one follows the logistic rule, growth proportional to the count times the room left. To tell them apart, test the rule. Measured over a hundredth of a day either side of <span class="num">t = 3 days</span>, the logistic curve, drawn by that room-left rule, at <span data-calc="logiCells(3)" data-calc-digits="3"></span> cells, grows by <span data-calc="(logiCells(3.01) - logiCells(2.99))/0.02/logiCells(3)" data-calc-digits="3"></span> per day per cell, which is the <span data-calc="ln(2)*(1 - logiCells(3)/64)" data-calc-digits="3"></span> per day per cell the rule allows a count that size. The normal cumulative curve, at <span data-calc="ncCells(3)" data-calc-digits="3"></span> cells, is allowed <span data-calc="ln(2)*(1 - ncCells(3)/64)" data-calc-digits="3"></span> per day per cell by the same rule, but grows by <span data-calc="(ncCells(3.01) - ncCells(2.99))/0.02/ncCells(3)" data-calc-digits="3"></span> per day per cell. So check how the growth depends on the amount before calling a rise “exponential” or an S-curve “logistic”.</p>
+        </div>
+
+        <h3>Euler's method: follow the slope, then look again</h3>
+
+        <p>Most differential equations have no tidy solution. Euler's method approximates a solution of most of them the same way: from the current point, follow the slope for one short step of <span class="num">h</span> hours, then read the slope again. In symbols, <span class="num">y ← y + h × dy/dt</span>. It uses the same formula as the forward difference, and its error behaves the same way.</p>
+
+        <div class="example" data-euler="true">
+          <p class="example-title">Example: Euler's method on <span class="num" data-unitless="true">dy/dt = y</span>, against the exact answer</p>
+          <p>A culture of <span class="num">1 gram</span> grows so that its rate of growth equals its size, <span class="num">dy/dt = y</span>, with <span class="num">t</span> in hours. The exact amount after <span class="num">1 hour</span> is <span data-calc="exp(1)" data-calc-digits="6"></span> grams, the number <span class="num">e</span>. Euler's method with <span class="num">n</span> steps of size <span class="num">h = 1 ÷ n</span> hours multiplies the amount by <span class="num">1 + h</span> at every step, so it arrives at <span class="num">(1 + 1 ÷ n)ⁿ</span> grams:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-euler-rows="true">
+              <thead>
+                <tr>
+                  <th>Steps&nbsp;<span class="num" data-unitless="true">n</span></th>
+                  <th class="r">Step&nbsp;<span class="num" data-unitless="true">h</span></th>
+                  <th class="r">Estimate</th>
+                  <th class="r">Error</th>
+                  <th class="r">Error<br>÷ error at<br><span class="num">2n</span> steps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-steps="5">
+                  <td><span class="num">5 steps</span></td>
+                  <td class="r"><span data-calc="1/5" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/5)^5" data-calc-digits="6" data-euler-cell="estimate" data-steps="5"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/5)^5" data-calc-digits="6" data-euler-cell="error" data-steps="5"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/5)^5)/(exp(1)-(1+1/10)^10)" data-calc-digits="4" data-euler-cell="ratio" data-steps="5" data-steps-next="10" data-unitless="true"></span></td>
+                </tr>
+                <tr data-steps="10">
+                  <td><span class="num">10 steps</span></td>
+                  <td class="r"><span data-calc="1/10" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/10)^10" data-calc-digits="6" data-euler-cell="estimate" data-steps="10"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/10)^10" data-calc-digits="6" data-euler-cell="error" data-steps="10"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/10)^10)/(exp(1)-(1+1/20)^20)" data-calc-digits="4" data-euler-cell="ratio" data-steps="10" data-steps-next="20" data-unitless="true"></span></td>
+                </tr>
+                <tr data-steps="20">
+                  <td><span class="num">20 steps</span></td>
+                  <td class="r"><span data-calc="1/20" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/20)^20" data-calc-digits="6" data-euler-cell="estimate" data-steps="20"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/20)^20" data-calc-digits="6" data-euler-cell="error" data-steps="20"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/20)^20)/(exp(1)-(1+1/40)^40)" data-calc-digits="4" data-euler-cell="ratio" data-steps="20" data-steps-next="40" data-unitless="true"></span></td>
+                </tr>
+                <tr data-steps="40">
+                  <td><span class="num">40 steps</span></td>
+                  <td class="r"><span data-calc="1/40" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/40)^40" data-calc-digits="6" data-euler-cell="estimate" data-steps="40"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/40)^40" data-calc-digits="6" data-euler-cell="error" data-steps="40"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/40)^40)/(exp(1)-(1+1/80)^80)" data-calc-digits="4" data-euler-cell="ratio" data-steps="40" data-steps-next="80" data-unitless="true"></span></td>
+                </tr>
+                <tr data-steps="80">
+                  <td><span class="num">80 steps</span></td>
+                  <td class="r"><span data-calc="1/80" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/80)^80" data-calc-digits="6" data-euler-cell="estimate" data-steps="80"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/80)^80" data-calc-digits="6" data-euler-cell="error" data-steps="80"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/80)^80)/(exp(1)-(1+1/160)^160)" data-calc-digits="4" data-euler-cell="ratio" data-steps="80" data-steps-next="160" data-unitless="true"></span></td>
+                </tr>
+                <tr data-steps="160">
+                  <td><span class="num">160 steps</span></td>
+                  <td class="r"><span data-calc="1/160" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/160)^160" data-calc-digits="6" data-euler-cell="estimate" data-steps="160"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/160)^160" data-calc-digits="6" data-euler-cell="error" data-steps="160"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/160)^160)/(exp(1)-(1+1/320)^320)" data-calc-digits="4" data-euler-cell="ratio" data-steps="160" data-steps-next="320" data-unitless="true"></span></td>
+                </tr>
+                <tr data-steps="320">
+                  <td><span class="num">320 steps</span></td>
+                  <td class="r"><span data-calc="1/320" data-calc-digits="4"></span> hours</td>
+                  <td class="r"><span data-calc="(1+1/320)^320" data-calc-digits="6" data-euler-cell="estimate" data-steps="320"></span> grams</td>
+                  <td class="r"><span data-calc="exp(1)-(1+1/320)^320" data-calc-digits="6" data-euler-cell="error" data-steps="320"></span> grams</td>
+                  <td class="r"><span data-calc="(exp(1)-(1+1/320)^320)/(exp(1)-(1+1/640)^640)" data-calc-digits="4" data-euler-cell="ratio" data-steps="320" data-steps-next="640" data-unitless="true"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Every time the step halves, the error halves: the last column climbs toward <span class="num" data-unitless="true">2</span>. Euler's method has step-size error <strong>proportional to the step</strong>. Halving the step doubles the work and removes only half the error, so module 11 uses sharper methods.</p>
+        </div>
+
+        <p>A rate that depends on the state is called <em>feedback</em>, and the systems in the next modules are simulated by following such a rate step by step. Module 10 (feedback &amp; epidemics) lets the healthy population limit an epidemic's growth; module 11 (dynamical systems) asks what such rules settle down to, and reads the answer off a slope.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: where no tangent exists</summary>
+          <div class="deeper-body">
+            <p>The limit need not exist. The curve <span class="num">y = |t|</span> has slope <span class="num" data-unitless="true">−1</span> to the left of <span class="num" data-unitless="true">0</span> and slope <span class="num" data-unitless="true">1</span> to the right: at the corner the two one-sided slopes disagree, so there is no derivative there. A graph with a corner has no single instantaneous rate at that corner.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why the errors go as h and as h²</summary>
+          <div class="deeper-body">
+            <p>Expand the reading one step away: <span class="num">y(x + h) = y + h·y′ + (h² ÷ 2)·y″ + (h³ ÷ 6)·y‴ + …</span>. The forward difference subtracts <span class="num">y</span> and divides by <span class="num">h</span>, leaving <span class="num">y′ + (h ÷ 2)·y″ + …</span>, an error of about <span class="num">h·y″ ÷ 2</span>. The central difference subtracts the expansion at <span class="num">−h</span> from the one at <span class="num">+h</span>: the <span class="num">y</span> terms and the <span class="num">h²</span> terms are equal and cancel, the <span class="num">h</span> terms add up to <span class="num">2h·y′</span>, and dividing by <span class="num">2h</span> leaves <span class="num">y′ + (h² ÷ 6)·y‴ + …</span>, an error of about <span class="num">h²·y‴ ÷ 6</span>. For the culture above, <span class="num">y″ = y‴ = y</span> at <span class="num">t = 1 hour</span>, so the predicted errors are <span data-calc="exp(1)/2" data-calc-digits="4"></span> grams per hour per hour of step and <span data-calc="exp(1)/6" data-calc-digits="4"></span> grams per hour per hour² of step. At <span class="num">h = 0.1 hours</span> the table shows <span data-calc="fwdError(0.1)" data-calc-digits="3"></span> grams per hour and <span data-calc="ctrError(0.1)" data-calc-digits="4"></span> grams per hour.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why Euler's error is proportional to the step</summary>
+          <div class="deeper-body">
+            <p>In each step Euler uses the slope at the beginning, which for a growing culture is the smallest slope of the whole step, so it always undershoots. Write the estimate as <span class="num">(1 + 1 ÷ n)ⁿ = e^(n × ln(1 + 1 ÷ n))</span> and expand the logarithm, <span class="num">ln(1 + 1 ÷ n) = 1 ÷ n − 1 ÷ (2n²) + …</span>: the estimate is <span class="num">e^(1 − 1 ÷ (2n) + …)</span>, about <span class="num">e × (1 − 1 ÷ (2n))</span>. The error is therefore about <span class="num">e ÷ (2n) = e × h ÷ 2</span>, so halving the step halves it. At <span class="num">n = 10</span> steps that predicts <span data-calc="exp(1)/20" data-calc-digits="4"></span> grams; the table shows <span data-calc="exp(1)-(1+1/10)^10" data-calc-digits="4"></span> grams. The rest of the gap is the terms in <span class="num">1 ÷ n²</span>, which fade as <span class="num">n</span> grows, and that is why the last column climbs toward <span class="num" data-unitless="true">2</span> instead of sitting there.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: where the average equals the instantaneous</summary>
+          <div class="deeper-body">
+            <p>The stone's average speed over <span class="num">t = 2 s</span> to <span class="num">t = 4 s</span> is <span data-calc="secSlope(4.9, 0, 2, 2)" data-calc-digits="4"></span> m/s, and its speed at <span class="num">t</span> is <span class="num">9.8 t</span> m/s. Those are equal at exactly one instant in the interval, when <span class="num">9.8 t</span> reaches that average, at <span data-calc="(4.9*4^2 - 4.9*2^2)/(4 - 2)/9.8" data-calc-digits="3"></span> s. This is the <strong>mean value theorem</strong>: on any smooth stretch there is at least one instant whose instantaneous rate equals the average rate over the stretch. So the stone does move at its average speed, once, between the two ends.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The tangent explorer</h2>
+        <span class="secwhy">Four panels, every number computed live</span>
+      </div>
+
+      <div class="prose">
+        <p>Switch between the four panels to see every claim above play out live: shrink an interval and watch a secant become a tangent, walk the error of a numerical derivative through its best step and past it, halve Euler's step and watch its error halve, and measure how long each kind of rise takes to double.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="secant" aria-pressed="true">Secant to tangent</button>
+            <button type="button" data-lab="err" aria-pressed="false">Best step</button>
+            <button type="button" data-lab="euler" aria-pressed="false">Euler's method</button>
+            <button type="button" data-lab="shapes" aria-pressed="false">Which rises double</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Secant to tangent -->
+      <div class="stage-wrap" data-lab-stage="secant">
+        <div class="stage">
+          <canvas id="lab-secant" aria-label="A curve of distance against time with a tangent line at a chosen instant and a secant line over a chosen interval. Drag to move the instant."></canvas>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-trace" aria-label="Slopes of secants over shrinking intervals, approaching the slope of the tangent."></canvas>
+          <p class="stage-caption">Top: the curve, the tangent at the chosen instant (orange) and the secant over the chosen interval (ink, dashed). Drag to move the point. Bottom: the slope of every secant against the length of its interval; as <span class="num">h</span> shrinks, the dots close on the tangent.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">average speed over the interval</span><span class="num"><span id="lab-sec-avg"></span> m/s</span></div>
+          <div class="mix-read"><span class="mix-k">speed at the left end (tangent)</span><span class="num"><span id="lab-sec-inst"></span> m/s</span></div>
+          <div class="mix-read"><span class="mix-k">average minus instantaneous</span><span class="num"><span id="lab-sec-gap"></span> m/s</span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Secant and tangent controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-curve-label">Curve</span>
+            <div class="opseg" role="group" aria-labelledby="lab-curve-label">
+              <button type="button" data-curve="stone" aria-pressed="true">Falling stone</button>
+              <button type="button" data-curve="ball" aria-pressed="false">Ball thrown upward</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-sec-t">Instant <span class="num" data-unitless="true">t</span>: <span id="lab-sec-t-val" class="num">2 s</span></label>
+            <input type="range" id="lab-sec-t" min="0.5" max="4" step="0.1" value="2">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-sec-h">Interval length <span class="num" data-unitless="true">h</span>: <span id="lab-sec-h-val" class="num">2 s</span></label>
+            <input type="range" id="lab-sec-h" min="0" max="10" step="1" value="0">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Best step -->
+      <div class="stage-wrap" data-lab-stage="err" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-err" aria-label="Log-log plot of the error of forward and central difference estimates against the step size: two straight falling lines of different slope that bottom out and then rise."></canvas>
+          <p class="stage-caption">Error of the two difference estimates against the step, on log-log axes. Both fall in straight lines, the central one twice as steep, bottom out near their best step, then climb again as round-off takes over.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">forward difference, error</span><span class="num"><span id="lab-err-fwd"></span> grams per hour</span></div>
+          <div class="mix-read"><span class="mix-k">central difference, error</span><span class="num"><span id="lab-err-ctr"></span> grams per hour</span></div>
+          <div class="mix-read"><span class="mix-k">best step, forward difference</span><span class="num"><span id="lab-err-best-fwd"></span> hours</span></div>
+          <div class="mix-read"><span class="mix-k">best step, central difference</span><span class="num"><span id="lab-err-best-ctr"></span> hours</span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Step size control">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-err-h">Step <span class="num" data-unitless="true">h</span>: <span id="lab-err-h-val" class="num">1 × 10⁻⁵ hours</span></label>
+            <input type="range" id="lab-err-h" min="0" max="64" step="1" value="44">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Euler's method -->
+      <div class="stage-wrap" data-lab-stage="euler" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-euler" aria-label="Euler's method for dy by dt equals y with a chosen number of steps, drawn against the exact exponential curve."></canvas>
+          <p class="stage-caption">Euler's method for <span class="num">dy/dt = y</span> (ink) against the exact curve (orange). Halve the step: the error at <span class="num">1 hour</span> halves.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">steps</span><span class="num"><span id="lab-euler-n-val"></span> <span id="lab-euler-n-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">step size <span class="num" data-unitless="true">h</span></span><span class="num"><span id="lab-euler-step"></span> hours</span></div>
+          <div class="mix-read"><span class="mix-k">Euler's estimate at <span class="num">1 hour</span></span><span class="num"><span id="lab-euler-est"></span> grams</span></div>
+          <div class="mix-read"><span class="mix-k">exact value at <span class="num">1 hour</span></span><span class="num"><span id="lab-euler-exact"></span> grams</span></div>
+          <div class="mix-read"><span class="mix-k">error</span><span class="num"><span id="lab-euler-err"></span> grams</span></div>
+          <div class="mix-read"><span class="mix-k">error ÷ error with half the step</span><span class="num" data-unitless="true"><span id="lab-euler-ratio"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Euler's method controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-euler-n">Number of steps</label>
+            <input type="range" id="lab-euler-n" min="0" max="10" step="1" value="2">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Step size</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" id="lab-euler-halve">Halve the step</button>
+              <button type="button" class="btn btn--ghost" id="lab-euler-double">Double the step</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Which rises double -->
+      <div class="stage-wrap" data-lab-stage="shapes" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-shapes" aria-label="Four rising curves on a log vertical scale: a culture, 4^t, that doubles every half day is a straight line, the square of time bends downward, and an S-curve and a normal cumulative curve level off side by side."></canvas>
+          <p class="stage-caption">Four rises on a log vertical scale, where a constant doubling time is a straight line. Slide the starting day: the doubling culture takes the same time to double from anywhere, the square of time takes longer the later the count starts, and both S-curves stop doubling at all. Only the one drawn by the room-left rule is logistic.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">culture <span class="num">4^t</span> (doubling every <span class="num">half day</span>), time to double</span><span class="num"><span id="lab-shape-dbl"></span> <span id="lab-shape-dbl-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">square of time, time to double</span><span class="num"><span id="lab-shape-sq"></span> <span id="lab-shape-sq-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">S-curve, time to double</span><span class="num"><span id="lab-shape-sc"></span> <span id="lab-shape-sc-unit">days</span></span></div>
+          <div class="mix-read"><span class="mix-k">normal cumulative curve, time to double</span><span class="num"><span id="lab-shape-nc"></span> <span id="lab-shape-nc-unit">days</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Starting day control">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-shape-t">Count starts at: <span id="lab-shape-t-val" class="num">1 day</span></label>
+            <input type="range" id="lab-shape-t" min="1" max="6" step="0.5" value="1">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num">ln(2) ÷ 0.05</span>, <span class="num">2 × π × 5</span>, <span class="num">(1 + 1 ÷ 80)^80</span>. Give a rate with its units in mind, because <span class="num">km/h</span> and <span class="num">m/s</span> are different answers, and answer the word problems with a short phrase such as <em>average rate</em>, <em>round-off</em> or <em>S-curve</em>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

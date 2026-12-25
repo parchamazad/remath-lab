@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Numbers and the number line: the four operations as motions, subtraction and negation, distance and absolute value, powers of ten, and why computers round decimals. With a playground and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Numbers &amp; the number line | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/01-numbers">
+  <meta property="og:title" content="Numbers &amp; the number line | Remath Lab">
+  <meta property="og:description" content="Numbers and the number line: the four operations as motions, subtraction and negation, distance and absolute value, powers of ten, and why computers round decimals. With a playground and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/01-numbers">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m01.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">This module is a refresher. Five quick questions tell you whether you need it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Numbers as positions on a line</h2>
+        <span class="secwhy">About six minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">You have done arithmetic for years, so this page does not teach it again. It shows one picture, the number line, that explains the rules you already use. The later modules, from compound interest to chaos, use the same picture.</p>
+
+        <p>Put every number on one line: <span class="num">−8, −1, 0, 0.5, 3, 100</span> are all <em>positions</em>. The four operations are then four motions. <strong>Addition walks forward</strong>, subtraction walks backward, and multiplication rescales the whole line: <span class="num">× 2</span> stretches it away from zero, <span class="num">× 0.5</span> compresses it toward zero, and a negative factor flips it through zero to the other side. Division undoes multiplication: <span class="num">÷ 2</span> compresses and <span class="num">÷ 0.5</span> stretches.</p>
+
+        <p>The minus sign does two different jobs, and mixing them up causes many sign errors. Between two numbers it is <em>subtraction</em>, an instruction to walk the other way. In front of one number it is <em>negation</em>, the opposite of that number. One identity connects the two and turns every subtraction into an addition: <span class="num">a − b = a + (−b)</span>. So <span class="num">7 − (−3)</span> is <span class="num">7 + 3</span>, because two turns cancel:</p>
+
+        <div class="example">
+          <p class="example-title">Example: signs are direction</p>
+          <p><span class="num">7 − (−3) = <span data-calc="7 - (-3)"></span></span>, &nbsp;
+             <span class="num">4 + (−6) = <span data-calc="4 + (-6)"></span></span>, &nbsp;
+             <span class="num">(−8) ÷ 4 = <span data-calc="(-8) / 4"></span></span></p>
+        </div>
+
+        <p>The sign rules for multiplication follow from the same picture. Each negative factor flips the line, and two flips cancel:</p>
+
+        <div class="example">
+          <p class="example-title">Example: two flips cancel</p>
+          <p><span class="num">(−2) × (−5) = <span data-calc="-2 * -5"></span></span>, &nbsp;
+             <span class="num">(−2) × 5 = <span data-calc="-2 * 5"></span></span>, &nbsp;
+             <span class="num">2 × (−5) = <span data-calc="2 * -5"></span></span></p>
+        </div>
+
+        <p>The order of operations is an agreement about how to read a line of arithmetic. Without it, <span class="num">3 + 4 × 5</span> could mean two different things:</p>
+
+        <div class="example">
+          <p class="example-title">Example: which operation comes first</p>
+          <p><span class="num">3 + 4 × 5 = <span data-calc="3 + 4 * 5"></span></span> &nbsp;but&nbsp;
+             <span class="num">(3 + 4) × 5 = <span data-calc="(3 + 4) * 5"></span></span>, because parentheses say "add first."</p>
+        </div>
+
+        <p>The last motion word is <strong>distance</strong>. How far apart are <span class="num">3</span> and <span class="num">9</span>? You can walk either way, <span class="num">3 − 9</span> or <span class="num">9 − 3</span>, and cover the same ground. The vertical bars keep the size and drop the direction: <span class="num">|a − b|</span> is the gap between the two, whichever is bigger. The practice problems use this. The jump that carries you from <span class="num">a</span> to <span class="num">b</span> is <span class="num">b − a</span>, direction included, and its size is <span class="num">|a − b|</span>.</p>
+
+        <div class="example">
+          <p class="example-title">Example: distance ignores direction</p>
+          <p><span class="num">|3 − 9| = <span data-calc="abs(3 - 9)"></span></span>, &nbsp;
+             <span class="num">|9 − 3| = <span data-calc="abs(9 - 3)"></span></span>, &nbsp;
+             <span class="num">|−7 − 9| = <span data-calc="abs(-7 - 9)"></span></span></p>
+        </div>
+
+        <p>Big numbers need shorthand. Scientific notation writes a quantity as a small number times a power of ten: <span class="num">6.1 × 10<sup>3</sup> = <span data-calc="6.1 * 10^3"></span></span>. Each step of the exponent is one <em>order of magnitude</em>, a factor of ten. A light-year is about <span class="num">9.46 × 10<sup>12</sup></span> kilometres, which is <span data-calc="9.46 * 10^12"></span> of them. On a log scale (module 04) the powers of ten become evenly spaced ticks, and on log-log axes (module 14) a power law becomes a straight line.</p>
+
+        <p>Computers store whole numbers exactly only up to <span class="num">2<sup>53</sup></span>, about nine quadrillion. Beyond that most whole numbers are approximate, and so are most decimals. Binary has no exact form for <span class="num">0.1</span>, so the computer stores the nearest fraction it can, and sums of decimals carry tiny errors. Usually we round them away for display. They matter again in module 12, where chaos takes differences this small (a rounding error, a measurement's last digit, two starts that differ in the tenth decimal) and amplifies them until they decide the answer.</p>
+
+        <div class="example">
+          <p class="example-title">Example: where the computer rounds</p>
+          <p><span class="num">0.1 + 0.2</span> is not quite <span class="num">0.3</span>; the computer returns <span data-calc="0.1 + 0.2" data-calc-digits="17"></span>. And <span class="num">1/3</span> has no exact decimal form at all: <span data-calc="1/3" data-calc-digits="10"></span>… Whole numbers have a limit too: <span class="num">2<sup>53</sup></span> is <span data-calc="2^53" data-calc-digits="17"></span>, but <span class="num">2<sup>53</sup> + 1</span> comes back as the same number, because the <span class="num">+1</span> is rounded away. You can also round on purpose: <span class="num">floor(10 / 4) = <span data-calc="floor(10 / 4)"></span></span> rounds down and <span class="num">ceil(10 / 4) = <span data-calc="ceil(10 / 4)"></span></span> rounds up.</p>
+        </div>
+
+        <p>Every system in this course has the same two parts: a state (here, where you are) and a rule that updates it (what the operation does). Below, you apply the rule by hand, one step at a time. In module 05 it runs by itself, <span class="num">x<sub>n+1</sub> = f(x<sub>n</sub>)</span>, and in module 12 a rule of this kind, with one dial, produces chaos.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: other bases and place value</summary>
+          <div class="deeper-body">
+            <p>The digits <span class="num">13</span> mean <span class="num">1 × 10 + 3 × 1</span>. Ten symbols are enough for every number, because a digit's position says what it is worth. Other bases work the same way. In base 2 the places are worth <span class="num">8, 4, 2, 1</span>, and thirteen needs a <span class="num">1</span> in the <span class="num">8</span>, the <span class="num">4</span> and the <span class="num">1</span> place, written <span class="num"><span data-calc="bin(13)"></span><sub>2</sub></span>. Check it: <span class="num">1·8 + 1·4 + 0·2 + 1·1 = <span data-calc="1*8 + 1*4 + 0*2 + 1*1"></span></span>. Computers use base 2 because a switch has two states, on and off.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why (−) × (−) must be (+)</summary>
+          <div class="deeper-body">
+            <p>Follow the pattern along:</p>
+            <p><span class="num">3 × (−2) = <span data-calc="3 * -2"></span>, &nbsp; 2 × (−2) = <span data-calc="2 * -2"></span>, &nbsp; 1 × (−2) = <span data-calc="1 * -2"></span>, &nbsp; 0 × (−2) = <span data-calc="0 * -2"></span>, &nbsp; (−1) × (−2) = ?</span></p>
+            <p>Each step takes away one group of <span class="num">−2</span>. Taking away a debt of two leaves you two richer, so the results must keep climbing: <span class="num">(−1) × (−2) = <span data-calc="-1 * -2"></span>, (−2) × (−2) = <span data-calc="-2 * -2"></span>, (−3) × (−2) = <span data-calc="-3 * -2"></span></span>. No other values continue the pattern.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: clocks, wrap-around, and a first chaotic rule</summary>
+          <div class="deeper-body">
+            <p>On a 12-hour clock, <span class="num">9 + 5</span> does not land on <span data-calc="9 + 5"></span>. It lands on <span data-calc="(9 + 5) - 12"></span>, because twelve gets subtracted away. Arithmetic that wraps around like this is called modular arithmetic, and one of the simplest chaotic rules uses it. The doubling map takes a number between zero and one, doubles it, and keeps only what is after the decimal point: <span class="num">x → 2x mod 1</span>. Repeat that, and a tiny change in the starting digits doubles at every step until it changes the whole result. Module 12's logistic map does not wrap, but it does something similar: it stretches the numbers between zero and one, then folds them back.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The number-line playground</h2>
+        <span class="secwhy">Drag, jump, zoom and hit the target</span>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage">
+          <canvas id="nl-canvas" aria-label="Number line playground: a dot you can drag, an operation and jump size you choose, and a target to reach."></canvas>
+          <p class="stage-caption">Drag the dot to move it. Ctrl (or ⌘) with the wheel zooms, double-click resets the view, arrow keys pan. Pick an operation and a jump size, then jump. × and ÷ rescale the line: <span class="num">× 2</span> stretches away from zero, <span class="num">× 0.5</span> shrinks toward it, and negative factors flip you through zero to the other side.</p>
+        </div>
+
+        <div class="controls" role="group" aria-label="Playground controls">
+          <div class="ctl">
+            <span class="ctl-label" id="nl-op-label">Operation</span>
+            <div class="opseg" role="group" aria-labelledby="nl-op-label">
+              <button type="button" data-op="+" aria-pressed="true" aria-label="Add">+</button>
+              <button type="button" data-op="-" aria-pressed="false" aria-label="Subtract">−</button>
+              <button type="button" data-op="*" aria-pressed="false" aria-label="Multiply">×</button>
+              <button type="button" data-op="/" aria-pressed="false" aria-label="Divide">÷</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="nl-operand">Jump size: <span id="nl-operand-val" class="num">5</span></label>
+            <input type="range" id="nl-operand" min="-10" max="10" step="0.5" value="5">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Actions</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn--accent" id="nl-jump">Jump</button>
+              <button type="button" class="btn btn--ghost" id="nl-newtarget">New target</button>
+              <button type="button" class="btn btn--ghost" id="nl-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="ledger" id="nl-ledger" aria-live="polite"></p>
+        <p class="feedback" id="nl-status" data-state="wait" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Seven practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answers can be digits or expressions: <span class="num">2^10</span>, <span class="num">7/8</span>, <span class="num">(3+4)*5</span>, <span class="num">2(3)</span> and <span class="num">5%</span> all work. A bare percent after <span class="num">+</span> or <span class="num">−</span> is rejected as ambiguous, so write <span class="num">10 − 10 × 5%</span> instead of <span class="num">10 − 5%</span>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

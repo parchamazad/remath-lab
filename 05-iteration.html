@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sequences and iteration: feeding each output back as the next input, cobweb diagrams, fixed points, and orbits that converge, cycle or diverge. With an interactive playground and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Sequences &amp; iteration | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/05-iteration">
+  <meta property="og:title" content="Sequences &amp; iteration | Remath Lab">
+  <meta property="og:description" content="Sequences and iteration: feeding each output back as the next input, cobweb diagrams, fixed points, and orbits that converge, cycle or diverge. With an interactive playground and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/05-iteration">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m05.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you have fed a rule's output back into it before, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Repeating a rule</h2>
+        <span class="secwhy">About six minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 03 introduced functions, and module 04 repeated one of them, multiplication. This module repeats any rule: feed each output back as the next input, again and again, and you get a list of numbers, a <strong>sequence</strong>. The list may settle, cycle, grow without limit, or wander and never repeat. The rest of the course asks which of these happens, and why.</p>
+
+        <p>Write the start <span class="num">x<sub>0</sub></span> and the rule <span class="num">x<sub>n+1</sub> = f(x<sub>n</sub>)</span>. With <span class="num">f(x) = x/2 + 1</span> and <span class="num">x<sub>0</sub> = 8</span>, the list continues <span class="num">x<sub>1</sub> = <span data-calc="8/2 + 1"></span></span>, <span class="num">x<sub>2</sub> = <span data-calc="5/2 + 1"></span></span>, <span class="num">x<sub>3</sub> = <span data-calc="3.5/2 + 1"></span></span>. The subscript is the step number.</p>
+
+        <div class="example">
+          <p class="example-title">Example: settling at a fixed point</p>
+          <p>Each step halves the distance to <span class="num">2</span>: the list goes <span class="num">8 → 5 → 3.5 → 2.75 → …</span> and settles there. Why <span class="num">2</span>? Because that is where <span class="num">f(x) = x</span>: solve <span class="num">x = x/2 + 1</span> and <span class="num">x = <span data-calc="1 / (1 - 1/2)"></span></span>. A value that the rule sends to itself is a <strong>fixed point</strong>. On module 03's graph it is where the curve crosses the diagonal.</p>
+        </div>
+
+        <p>The picture of iteration is the <strong>cobweb</strong>. From <span class="num">x<sub>0</sub></span> on the x-axis, go up to the curve; its height there is <span class="num">f(x<sub>0</sub>)</span>. Go across to the diagonal, which turns that output into the next input. Up, across, up, across: each stair is one step of the rule. The playground draws the cobweb and the sequence together.</p>
+
+        <p>The list that an iteration produces is called an <strong>orbit</strong>, and it can end up in several ways. It can <strong>converge</strong>, like the halving list above. It can <strong>cycle</strong>: <span class="num">f(x) = 1 − x</span> swings <span class="num">0.3 → 0.7 → 0.3</span> forever, a <span class="num">period-2</span> orbit that never settles and never escapes. It can <strong>diverge</strong>: <span class="num">f(x) = x²</span> from <span class="num">1.1</span> runs <span class="num">1.21 → <span data-calc="1.21*1.21" data-calc-digits="5"></span> → <span data-calc="1.4641*1.4641" data-calc-digits="4"></span> → …</span> and grows without limit. Or it can stay within bounds and never repeat, which is what module 12 is about.</p>
+
+        <div class="example">
+          <p class="example-title">Example: the slope at the fixed point decides the fate</p>
+          <p>Near a fixed point, each step multiplies the gap by the curve's slope <em>there</em>. The hump's slope is <span class="num">r(1 − 2x)</span>, and at the fixed point <span class="num">x* = 1 − 1/r</span> it simplifies to <span class="num">2 − r</span>. At <span class="num">r = 1.9</span> the slope is <span data-calc="2 - 1.9"></span>: gaps shrink tenfold per step, so orbits converge. At <span class="num">r = 3.2</span> the slope is <span data-calc="2 - 3.2"></span>, negative <em>and</em> larger than one in size: the orbit overshoots, changes sides, and the swings grow until it alternates between two values near <span class="num">0.513 ⇄ 0.799</span>: <span data-calc="3.2*0.513*(1-0.513)" data-calc-digits="3"></span> and back <span data-calc="3.2*0.799*(1-0.799)" data-calc-digits="3"></span>. Module 11 makes this argument exact, and module 12 turns the dial further.</p>
+        </div>
+
+        <p>In the playground you can run a rule one step at a time or continuously, and watch the sequence and the cobweb together.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: fixed points by algebra</summary>
+          <div class="deeper-body">
+            <p>Solve <span class="num">x = x/2 + b</span> in general: half of x must equal b, so <span class="num">x = 2b</span>. For <span class="num">b = 1</span> that is <span data-calc="2*1"></span>; for <span class="num">b = 3</span> it is <span data-calc="2*3"></span>. The slope of this rule is <span class="num">1/2</span>, smaller than one in size, so its fixed point always attracts.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why the slope decides</summary>
+          <div class="deeper-body">
+            <p>Near a fixed point <span class="num">x*</span>, a curve is close to the straight line <span class="num">f(x) ≈ x* + slope × (x − x*)</span>, so each step multiplies the error by the slope. If the slope is smaller than one in size, the errors shrink and nearby starts approach the fixed point. For <span class="num">x/2 + 1</span> the slope is <span class="num">1/2</span>, so errors halve. With a slope between <span class="num">−1</span> and <span class="num">0</span> the orbit changes sides while the errors shrink. For <span class="num">f(x) = 1 − x</span> the slope is exactly <span class="num">−1</span>, and the errors keep their size: the orbit cycles, forever. Module 11 turns this into a test.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the doubling map, a chaotic rule in one line</summary>
+          <div class="deeper-body">
+            <p><span class="num">f(x) = 2x mod 1</span> means double, then drop the integer part. From <span class="num">0.1</span>: <span data-calc="2*0.1"></span>, <span data-calc="2*0.2"></span>, <span data-calc="2*0.4"></span>, then <span data-calc="2*0.8"></span> with its integer part dropped, <span data-calc="2*0.8 - 1"></span>, and back to <span data-calc="2*0.6 - 1"></span>: a cycle of four values. The start itself is not on it: it leads onto it. In binary, doubling shifts the digits left one place. Digits far to the right, too small for any measurement to show, reach the front within about <span class="num">50</span> steps and decide the value. That is <em>sensitive dependence</em>, and module 12 is built on it.</p>
+            <p data-doubling-computer="true">That cycle is the true orbit of the decimal <span class="num">0.1</span>, whose binary digits repeat for ever. A computer does not hold that number: it keeps the nearest binary fraction that ends, and shifting it left enough times leaves nothing. Carried out in double precision, the same map from <span class="num">0.1</span> reads exactly <span class="num">0</span> at step <span class="num" data-count="true"><span data-calc="doublingZeroStep(0.1)" data-calc-digits="3" data-doubling-zero="05"></span></span> and stays there for ever. That is an effect of storage, not sensitive dependence: the orbit ran out of digits. Module 12 shows both orbits side by side.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The iteration machine</h2>
+        <span class="secwhy">Step or run it, and compare the list with the web</span>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage">
+          <div class="duo">
+            <canvas id="it-ts" aria-label="Time series of the orbit: each iteration's value plotted against its step number."></canvas>
+            <canvas id="it-cw" aria-label="Cobweb diagram: the curve, the diagonal y = x, a ringed fixed point, and the staircase traced by the orbit so far."></canvas>
+          </div>
+          <p class="stage-caption">First chart: the sequence, one dot per step. Second chart: the cobweb, up to the curve and across to the diagonal, again and again; the ring marks the fixed point. Pick a rule, set the start, then step or run.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">steps so far</span><span class="num" id="rd-n"></span></div>
+          <div class="mix-read"><span class="mix-k">current value</span><span class="num" id="rd-x"></span></div>
+          <div class="mix-read"><span class="mix-k">fixed point</span><span class="num" id="rd-fixed"></span></div>
+          <div class="mix-read"><span class="mix-k">slope at fixed point</span><span class="num" id="rd-slope"></span></div>
+          <div class="mix-read"><span class="mix-k">orbit</span><span class="num" id="rd-orbit"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Iteration machine controls">
+          <div class="ctl">
+            <span class="ctl-label" id="it-rule-label">Rule</span>
+            <div class="opseg" role="group" aria-labelledby="it-rule-label">
+              <button type="button" data-rule="halve" aria-pressed="true" aria-label="Halving rule"><span class="num">x/2 + 1</span></button>
+              <button type="button" data-rule="hump" aria-pressed="false" aria-label="Logistic hump rule"><span class="num">r·x(1−x)</span></button>
+              <button type="button" data-rule="flip" aria-pressed="false" aria-label="Flip rule"><span class="num">2 − x</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="it-r">Hump dial <span class="num" data-unitless="true">r</span>: <span id="it-r-val" class="num">2.9</span></label>
+            <input type="range" id="it-r" min="1" max="4" step="0.1" value="2.9" disabled>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="it-x0">Start <span class="num" data-unitless="true">x₀</span>: <span id="it-x0-val" class="num">8</span></label>
+            <input type="range" id="it-x0" min="-2" max="10" step="0.25" value="8">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Run</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" id="it-step">Step</button>
+              <button type="button" class="btn btn--accent" id="it-run">Run</button>
+              <button type="button" class="btn btn--ghost" id="it-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Nine practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answers can be expressions (<span class="num">8/2 + 1</span>, <span class="num">3*2^5</span>) or decimals. A decimal that never ends must be rounded correctly.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

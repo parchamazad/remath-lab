@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dynamical systems: maps and flows, stability, cycles, Euler's method and better ones, Lotka–Volterra, the Lyapunov exponent, and why a computer loses a chaotic orbit. With five interactive panels and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Dynamical systems: rules that repeat | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/11-dynamical-systems">
+  <meta property="og:title" content="Dynamical systems: rules that repeat | Remath Lab">
+  <meta property="og:description" content="Dynamical systems: maps and flows, stability, cycles, Euler's method and better ones, Lotka–Volterra, the Lyapunov exponent, and why a computer loses a chaotic orbit. With five interactive panels and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/11-dynamical-systems">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m11.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you know fixed points, logarithms and Euler's method, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>One rule, applied for ever</h2>
+        <span class="secwhy">About eighteen minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 05 (sequences &amp; iteration) repeated a rule again and again and used a slope to tell where it would end up; module 09 (rates of change) followed quantities that change continuously and let a computer take the steps. Both were <strong>dynamical systems</strong>: a state, a rule that updates it, and the question of what the rule settles down to. Module 10 (feedback &amp; epidemics) met three such rules. This module treats feedback rules in general. It puts the two kinds of rule side by side, so that their two stability tests are never mixed up, and then asks what happens when a computer does the repeating.</p>
+
+        <h3>Maps and flows: two tests that must not be mixed</h3>
+
+        <p>A rule that updates a state comes in two kinds, and they look alike on paper. A <strong>map</strong> jumps: <span class="num" data-unitless="true">x ← f(x)</span> gives the next value in one step, as in module 05. A <strong>flow</strong> moves: <span class="num" data-unitless="true">dx/dt = g(x)</span> gives the rate of change, and x moves continuously, as in module 09. Both have rest points, where nothing changes: a <strong>fixed point</strong> of a map satisfies <span class="num" data-unitless="true">f(x*) = x*</span>, and an <strong>equilibrium</strong> of a flow satisfies <span class="num" data-unitless="true">g(x*) = 0</span>. Whether a rest point attracts is read off the slope there, and how to read it depends on the kind of rule:</p>
+
+        <div class="tbl-wrap" data-map-flow="true">
+          <table class="tbl wrap-head" data-kind-rows="true">
+            <thead>
+              <tr>
+                <th>Kind of rule</th>
+                <th>Its rest point <span class="num" data-unitless="true">x*</span></th>
+                <th>The slope there</th>
+                <th>It attracts when</th>
+                <th>What decides</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-kind-row="map">
+                <td>map <span class="num" data-unitless="true">x ← f(x)</span></td>
+                <td><span class="num" data-unitless="true">f(x*) = x*</span></td>
+                <td><span class="num" data-unitless="true">f′(x*)</span></td>
+                <td><span class="num" data-unitless="true">|f′(x*)| &lt; 1</span></td>
+                <td data-kind-cell="decides">the <strong>size</strong> of the slope</td>
+              </tr>
+              <tr data-kind-row="flow">
+                <td>flow <span class="num" data-unitless="true">dx/dt = g(x)</span></td>
+                <td><span class="num" data-unitless="true">g(x*) = 0</span></td>
+                <td><span class="num" data-unitless="true">g′(x*)</span></td>
+                <td><span class="num" data-unitless="true">g′(x*) &lt; 0</span></td>
+                <td data-kind-cell="decides">the <strong>sign</strong> of the slope</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>For a map, a small gap e beside x* becomes, to a first approximation, <span class="num" data-unitless="true">f′(x*) × e</span> at the next step. The gap shrinks when that multiplier is less than <span class="num" data-unitless="true">1</span> in size, whatever its sign; a negative slope merely flips the gap to the other side at each step. A flow has no jump to flip: x moves the way g points. Where the slope of g is negative, g points toward x* from both sides; where it is positive, away from it. So for a flow a slope of <span class="num" data-unitless="true">−0.5</span> attracts, and so does one of <span class="num" data-unitless="true">−3</span>; for a map the first attracts and the second repels.</p>
+
+        <div class="example" data-cool="true">
+          <p class="example-title">Example: one cooling, as a flow and then in steps</p>
+          <p>A cup of coffee stands <span class="num">10 °C</span> above the room, and its excess temperature y follows <span class="num" data-unitless="true">dy/dt = −k y</span> with <span class="num">k = 1 per minute</span>. Read as a flow, the rate has slope <span class="num" data-unitless="true">−k = −1</span> at the equilibrium: below zero, so the equilibrium attracts. Now follow the same cooling by Euler's method, in steps of h minutes. Each step multiplies y by <span class="num" data-unitless="true">1 − h k</span>. That is a map, <span class="num" data-unitless="true">y ← (1 − h k) y</span>, and for a map the slope <span class="num" data-unitless="true">−1</span> is the boundary between settling and growing:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-cool-rows="true">
+              <thead>
+                <tr>
+                  <th>Step <span class="num" data-unitless="true">h</span></th>
+                  <th class="r">Each step multiplies <span class="num" data-unitless="true">y</span> by</th>
+                  <th class="r">The map</th>
+                  <th class="r"><span class="num" data-unitless="true">y</span> after one step</th>
+                  <th class="r">after two steps</th>
+                  <th class="r">after three steps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cool-row="0.5">
+                  <td><span class="num">0.5 minutes</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(1, 0.5)" data-calc-digits="4" data-cool-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true">y ← <span data-calc="eulerFactor(1, 0.5)" data-calc-digits="4" data-cool-cell="map"></span> y</span></td>
+                  <td class="r"><span data-calc="eulerDecay(1, 0.5, 1) * 10" data-calc-digits="4" data-cool-cell="y1"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 0.5, 2) * 10" data-calc-digits="4" data-cool-cell="y2"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 0.5, 3) * 10" data-calc-digits="4" data-cool-cell="y3"></span> °C</td>
+                </tr>
+                <tr data-cool-row="1.5">
+                  <td><span class="num">1.5 minutes</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(1, 1.5)" data-calc-digits="4" data-cool-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true">y ← <span data-calc="eulerFactor(1, 1.5)" data-calc-digits="4" data-cool-cell="map"></span> y</span></td>
+                  <td class="r"><span data-calc="eulerDecay(1, 1.5, 1) * 10" data-calc-digits="4" data-cool-cell="y1"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 1.5, 2) * 10" data-calc-digits="4" data-cool-cell="y2"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 1.5, 3) * 10" data-calc-digits="4" data-cool-cell="y3"></span> °C</td>
+                </tr>
+                <tr data-cool-row="2">
+                  <td><span class="num">2 minutes</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(1, 2)" data-calc-digits="4" data-cool-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true">y ← <span data-calc="eulerFactor(1, 2)" data-calc-digits="4" data-cool-cell="map"></span> y</span></td>
+                  <td class="r"><span data-calc="eulerDecay(1, 2, 1) * 10" data-calc-digits="4" data-cool-cell="y1"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 2, 2) * 10" data-calc-digits="4" data-cool-cell="y2"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 2, 3) * 10" data-calc-digits="4" data-cool-cell="y3"></span> °C</td>
+                </tr>
+                <tr data-cool-row="2.5">
+                  <td><span class="num">2.5 minutes</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(1, 2.5)" data-calc-digits="4" data-cool-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true">y ← <span data-calc="eulerFactor(1, 2.5)" data-calc-digits="4" data-cool-cell="map"></span> y</span></td>
+                  <td class="r"><span data-calc="eulerDecay(1, 2.5, 1) * 10" data-calc-digits="4" data-cool-cell="y1"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 2.5, 2) * 10" data-calc-digits="4" data-cool-cell="y2"></span> °C</td>
+                  <td class="r"><span data-calc="eulerDecay(1, 2.5, 3) * 10" data-calc-digits="4" data-cool-cell="y3"></span> °C</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>With steps of <span class="num">0.5 minutes</span> and <span class="num">1.5 minutes</span> the computed values close in on zero. With steps of <span class="num">2 minutes</span> they bounce for ever between <span class="num">10 °C</span> and <span class="num" data-unitless="true">−10 °C</span>. With steps of <span class="num">2.5 minutes</span> they swing wider and wider. The coffee only ever cools, so the last two rows show errors of the method. Which test applies is decided by how a rule is written, never by what it describes. The same cooling is a flow in one sentence and a map in the next.</p>
+
+        <h3>A slope of size exactly one decides nothing by itself</h3>
+
+        <p data-creep="true">On the map's side there is a boundary case: a slope whose size is exactly <span class="num" data-unitless="true">1</span>. Module 05 met it with <span class="num" data-unitless="true">x ← 1 − x</span>, whose fixed point has slope <span class="num" data-unitless="true">−1</span>: every step lands exactly as far beyond x* as it started away from it, so the orbit cycles for ever between two values. It would be a mistake to conclude that a map on the boundary always cycles. Take the hump <span class="num" data-unitless="true">x ← r x(1 − x)</span>. Its slope at the fixed point <span class="num" data-unitless="true">x* = 1 − 1 ÷ r</span> is <span class="num" data-unitless="true">2 − r</span>, which is exactly <span class="num" data-unitless="true">−1</span> at <span class="num" data-unitless="true">r = 3</span>. Started from <span class="num" data-unitless="true">0.3</span>, the gap to <span class="num" data-unitless="true">x* = 2 ÷ 3</span> does shrink, but very slowly, in proportion to <span class="num" data-unitless="true">1 ÷ √n</span> after <span class="num">n steps</span>:</p>
+
+        <div class="example" data-creep-table="true">
+          <p class="example-title">Example: the hump creeping in at <span class="num" data-unitless="true">r = 3</span></p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-creep-rows="true">
+              <thead>
+                <tr>
+                  <th>Steps taken <span class="num" data-unitless="true">n</span></th>
+                  <th class="r">Gap to <span class="num" data-unitless="true">x*</span> afterwards</th>
+                  <th class="r">Gap × <span class="num" data-unitless="true">√n</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-creep-row="100">
+                  <td><span class="num">100 steps</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="mapGap(3, 100)" data-calc-digits="4" data-creep-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="mapGapRoot(3, 100)" data-calc-digits="4" data-creep-cell="root"></span></span></td>
+                </tr>
+                <tr data-creep-row="10000">
+                  <td><span class="num">10000 steps</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(mapGap(3, 10000), 4)" data-creep-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="mapGapRoot(3, 10000)" data-calc-digits="4" data-creep-cell="root"></span></span></td>
+                </tr>
+                <tr data-creep-row="100000">
+                  <td><span class="num">100000 steps</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(mapGap(3, 100000), 4)" data-creep-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="mapGapRoot(3, 100000)" data-calc-digits="4" data-creep-cell="root"></span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>If the gap shrank exactly like <span class="num" data-unitless="true">1 ÷ √n</span>, the last column would be constant. It settles down, to about <span class="num" data-unitless="true"><span data-calc="mapGapRoot(3, 1000000)" data-calc-digits="4"></span></span> at a million steps. After <span class="num">100000 steps</span> the gap is still <span class="num" data-unitless="true"><span data-calc="sci(mapGap(3, 100000), 4)"></span></span>, large enough for a computer with finite patience to mistake the orbit for a cycle. It is not one. For comparison, at <span class="num" data-unitless="true">r = 2.8</span>, where the slope is <span class="num" data-unitless="true">−0.8</span> and the map's test says the fixed point attracts, the gap is down to <span class="num" data-unitless="true"><span data-calc="sci(mapGap(2.8, 30), 4)"></span></span> after only <span class="num">30 steps</span>. On the boundary, which side the orbit behaves like has to be worked out case by case.</p>
+
+        <h3>A cycle is judged by the product of its slopes</h3>
+
+        <p data-cycle-slope="true">A rest point can fail to attract without the orbit running away: the orbit may settle into a <strong>cycle</strong>, a short list of values visited in turn. Module 05 found the two-cycle of <span class="num" data-unitless="true">x ← 1 − x</span>. One idea measures every two-cycle. The points <span class="num" data-unitless="true">x₁ ⇄ x₂</span> of a two-cycle are a pair of fixed points of the rule applied twice, <span class="num" data-unitless="true">f ∘ f</span>. A small nudge is multiplied by one slope at the first step and by the other at the second (this is the chain rule), so the slope of <span class="num" data-unitless="true">f ∘ f</span> at either of them is the product of the two slopes: <span class="num" data-unitless="true">(f ∘ f)′(x₁) = f′(x₂) × f′(x₁)</span>. So the fixed-point test for a map, applied to <span class="num" data-unitless="true">f ∘ f</span>, gives the test for a cycle: it attracts when <span class="num" data-unitless="true">|f′(x₁) × f′(x₂)| &lt; 1</span>.</p>
+
+        <div class="example" data-cycle-table="true">
+          <p class="example-title">Example: the two-cycle of the hump at <span class="num" data-unitless="true">r = 3.2</span></p>
+          <p>The hump at <span class="num" data-unitless="true">r = 3.2</span> has a two-cycle, <span class="num" data-unitless="true">x₁ = <span data-calc="cyclePoint(3.2, 0)" data-calc-digits="6" data-cycle-cell="point"></span> ⇄ x₂ = <span data-calc="cyclePoint(3.2, 1)" data-calc-digits="6" data-cycle-cell="point"></span></span>, written here to six digits. Its slope is <span class="num" data-unitless="true">f′(x) = r(1 − 2x)</span>, and at the two points that comes to</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-cycle-rows="true">
+              <thead>
+                <tr>
+                  <th>Point of the cycle</th>
+                  <th class="r"><span class="num" data-unitless="true">x₁</span></th>
+                  <th class="r"><span class="num" data-unitless="true">x₂</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cycle-row="3.2">
+                  <td>its value</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="cyclePoint(3.2, 0)" data-calc-digits="6" data-cycle-cell="value0"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="cyclePoint(3.2, 1)" data-calc-digits="6" data-cycle-cell="value1"></span></span></td>
+                </tr>
+                <tr data-cycle-row="3.2">
+                  <td>the hump’s slope there</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="cycleSlope(3.2, 0)" data-calc-digits="4" data-cycle-cell="slope0"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="cycleSlope(3.2, 1)" data-calc-digits="4" data-cycle-cell="slope1"></span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>Their product is <span class="num" data-unitless="true"><span data-calc="cycleProduct(3.2)" data-calc-digits="4"></span></span>, below <span class="num" data-unitless="true">1</span> in size: the cycle attracts. It does so although the slope at x₂ is larger than <span class="num" data-unitless="true">1</span> in size: the orbit is stretched on one leg of its journey and squeezed harder on the other, and only the product counts. For the hump the product works out to <span class="num" data-unitless="true">5 − (r − 1)²</span>, so a two-cycle attracts for <span class="num" data-unitless="true">3 &lt; r &lt; 1 + √6</span>. As r climbs past that, cycles give way to longer ones again and again. That is the period-doubling cascade; it draws the bifurcation diagram; and Feigenbaum's constant governs the spacing. All three are module 12's story.</p>
+
+        <h3>Steps that mislead</h3>
+
+        <p data-euler-lie="true">Euler's method can go badly wrong when the step is too long. Take a quantity that only decays, <span class="num" data-unitless="true">dy/dt = −k y</span>. As the coffee showed, Euler's method with a step h multiplies y by <span class="num" data-unitless="true">1 − h k</span> at every step. The true solution shrinks toward zero for any positive k. The computed values shrink only while <span class="num" data-unitless="true">h k &lt; 2</span>. Past that the multiplier is larger than <span class="num" data-unitless="true">1</span> in size and they grow, although nothing in the equation grows. The method is unstable when <span class="num" data-unitless="true">h &gt; 2 ÷ k</span>: the faster the decay, the smaller the step it demands.</p>
+
+        <div class="example" data-lie-table="true">
+          <p class="example-title">Example: a decaying quantity, computed three ways</p>
+          <p>With <span class="num">k = 10 per second</span> and a starting amount of <span class="num" data-unitless="true">1</span>, the dividing line is <span class="num" data-unitless="true">2 ÷ k = <span data-calc="2 ÷ 10" data-calc-digits="4"></span> seconds</span>. The computed amounts below are in multiples of the starting amount:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-lie-rows="true">
+              <thead>
+                <tr>
+                  <th>Step <span class="num" data-unitless="true">h</span></th>
+                  <th class="r">Each step multiplies <span class="num" data-unitless="true">y</span> by</th>
+                  <th class="r">Computed <span class="num" data-unitless="true">y</span> at about <span class="num">2 seconds</span></th>
+                  <th>What the computed values do</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-lie-row="0.19">
+                  <td><span class="num">0.19 seconds</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(10, 0.19)" data-calc-digits="4" data-lie-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerDecay(10, 0.19, 11)" data-calc-digits="4" data-lie-cell="value"></span></span></td>
+                  <td data-lie-cell="mood">die out, flipping sign at every step</td>
+                </tr>
+                <tr data-lie-row="0.2">
+                  <td><span class="num">0.2 seconds</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(10, 0.2)" data-calc-digits="4" data-lie-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerDecay(10, 0.2, 10)" data-calc-digits="4" data-lie-cell="value"></span></span></td>
+                  <td data-lie-cell="mood">swing for ever between two values</td>
+                </tr>
+                <tr data-lie-row="0.21">
+                  <td><span class="num">0.21 seconds</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerFactor(10, 0.21)" data-calc-digits="4" data-lie-cell="factor"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="eulerDecay(10, 0.21, 10)" data-calc-digits="4" data-lie-cell="value"></span></span></td>
+                  <td data-lie-cell="mood">grow, though the true amount only decays</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>A step of <span class="num">0.19 seconds</span> still dies out, though it flips sign at every step: after eleven steps, at about <span class="num">2 seconds</span>, the computed amount is about <span class="num" data-unitless="true">−0.31</span> times the start. A step of <span class="num">0.21 seconds</span> grows: about <span class="num" data-unitless="true">2.6</span> times the start after ten steps. A graph of the last row is easy to misread: the growth comes from the method, not the system.</p>
+
+        <h3>Sharper methods, and what they cost</h3>
+
+        <p data-methods="true">Euler reads the slope once per step, at the start, and follows it in a straight line. <strong>Heun's method</strong> reads it twice: it takes an Euler step as a guess, reads the slope where the guess lands, and follows the average of the two. The <strong>fourth-order Runge–Kutta method</strong>, <span class="num" data-unitless="true">RK4</span>, reads the slope four times, twice halfway through the step, and combines the four readings with weights chosen so that the first few orders of error cancel. On <span class="num" data-unitless="true">dy/dt = y</span>, whose solution from <span class="num" data-unitless="true">y = 1</span> is <span class="num" data-unitless="true">y = eᵗ</span>, followed to <span class="num">1 second</span> from a starting amount of <span class="num" data-unitless="true">1</span>, the error in y at the end is:</p>
+
+        <div class="example" data-method-table="true">
+          <p class="example-title">Example: three methods on one growth equation</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-method-rows="true">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="r">Slopes read per step</th>
+                  <th class="r">Error with <span class="num">10 steps</span></th>
+                  <th class="r">with <span class="num">20 steps</span></th>
+                  <th class="r">with <span class="num">40 steps</span></th>
+                  <th class="r">Error at <span class="num">20 steps</span> ÷ error at <span class="num">40 steps</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-method-row="1">
+                  <td>Euler</td>
+                  <td class="r"><span class="num" data-unitless="true">1</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="odeError(1, 10)" data-calc-digits="4" data-method-cell="e10"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(1, 20), 4)" data-method-cell="e20"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(1, 40), 4)" data-method-cell="e40"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="odeRatio(1)" data-calc-digits="4" data-method-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-method-row="2">
+                  <td>Heun</td>
+                  <td class="r"><span class="num" data-unitless="true">2</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(2, 10), 3)" data-method-cell="e10"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(2, 20), 3)" data-method-cell="e20"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(2, 40), 3)" data-method-cell="e40"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="odeRatio(2)" data-calc-digits="4" data-method-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-method-row="4">
+                  <td>Runge–Kutta</td>
+                  <td class="r"><span class="num" data-unitless="true">4</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(4, 10), 3)" data-method-cell="e10"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(4, 20), 3)" data-method-cell="e20"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sci(odeError(4, 40), 3)" data-method-cell="e40"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="odeRatio(4)" data-calc-digits="4" data-method-cell="ratio"></span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>Three things to read off. The errors span <span class="num" data-unitless="true"><span data-calc="ln(odeError(1, 10) ÷ odeError(4, 10)) ÷ ln(10)" data-calc-digits="2"></span></span> orders of magnitude: with ten steps Euler is off by more than a tenth, Runge–Kutta by about <span class="num" data-unitless="true"><span data-calc="odeError(4, 10) * 10^6" data-calc-digits="2"></span></span> millionths. Halving the step divides Euler's error by about <span class="num" data-unitless="true">2</span>, Heun's by about <span class="num" data-unitless="true">4</span> and Runge–Kutta's by about <span class="num" data-unitless="true">16</span>: the error is proportional to the step, to its square and to its fourth power. And each halving doubles the work, so a fair comparison counts the cost. One slope reading per step for Euler, two for Heun, four for Runge–Kutta: with ten steps that is <span class="num" data-unitless="true">10</span>, <span class="num" data-unitless="true">20</span> and <span class="num" data-unitless="true">40</span> readings. Even on that score the sharper methods win handsomely. To do as well as Runge–Kutta's ten steps, Euler needs <span class="num" data-unitless="true"><span data-calc="eulerStepsToMatch(10)" data-calc-digits="3"></span></span> steps, each reading the slope once: about <span class="num" data-unitless="true"><span data-calc="eulerStepsToMatch(10) ÷ 40" data-calc-digits="3"></span></span> times as many readings.</p>
+
+        <h3>Two species, and a quantity the motion keeps</h3>
+
+        <p data-lv="true">Feedback rules in general need not be about one quantity. The classic pair describes prey and their predators, with every rate equal to <span class="num" data-unitless="true">1</span>: <span class="num" data-unitless="true">dx/dt = x(1 − y)</span> and <span class="num" data-unitless="true">dy/dt = y(x − 1)</span>. Prey (x) grow without predators and are eaten in proportion to meetings; predators (y) starve without prey and multiply in proportion to the same meetings. Alfred Lotka put these equations in his book of <span class="num" data-unitless="true">1925</span>, and Vito Volterra wrote them down again in <span class="num" data-unitless="true">1926</span>, to explain why predatory fish had made up a larger share of the catches in the Adriatic in the years when fishing had all but stopped. Measure time in months and each population in thousands, so that x and y are plain numbers.</p>
+
+        <div class="example" data-lv-worked="true">
+          <p class="example-title">Example: a quantity that does not change along a true orbit</p>
+          <p>Define <span class="num" data-unitless="true">V = x − ln x + y − ln y</span>. Differentiate it along a true orbit and the two terms cancel: <span class="num" data-unitless="true">dV/dt = (1 − 1 ÷ x) × x(1 − y) + (1 − 1 ÷ y) × y(x − 1) = 0</span>. So every orbit stays on one level curve of V. That quantity is smallest at <span class="num" data-unitless="true">(1, 1)</span>, where it equals <span class="num" data-unitless="true"><span data-calc="lvV(1, 1)" data-calc-digits="4"></span></span>, and grows toward the edges of the positive quadrant, so every other level curve is a closed loop: the populations oscillate for ever, prey rising and predators following, neither winning. From <span class="num" data-unitless="true">(2, 1)</span>, <span class="num" data-unitless="true">V = <span data-calc="lvV(2, 1)" data-calc-digits="5" data-lv-cell="v0"></span></span>.</p>
+        </div>
+
+        <p>Now let a computer follow the rules. With Euler's method and a step of <span class="num">0.01 months</span>, run to <span class="num">50 months</span>, V has grown by <span class="num" data-unitless="true"><span data-calc="lvDrift(1, 0.01, 50)" data-calc-digits="3" data-lv-cell="euler"></span></span> by the end: the computed loop has drifted outward. With Runge–Kutta the change over the same run is <span class="num" data-unitless="true"><span data-calc="sci(lvDrift(4, 0.01, 50), 3)" data-lv-cell="rk4"></span></span>. The distinction matters. The true orbit is a closed loop and the populations do not spiral; it is the drawn orbit, produced by the method, that spirals. The third panel of the playground reads V after every step.</p>
+
+        <h3>How much a rule stretches</h3>
+
+        <p data-lyapunov="true">The slope at a rest point says whether nearby orbits close in. To ask the same question about an orbit that never settles, and to get one number for a whole rule, average along the orbit. Take two starts a tiny distance apart and follow both. At the n-th step the gap between them has been multiplied by about <span class="num" data-unitless="true">|f′(xₙ)|</span>, where xₙ is the orbit's n-th value, so the logarithm of the gap grows by <span class="num" data-unitless="true">ln |f′(xₙ)|</span> at that step. The <strong>Lyapunov exponent</strong> is the average of that along the orbit, measured per step, once the first steps have been thrown away: the transient, before the orbit has found its long-run behaviour.</p>
+
+        <div class="example" data-lyapunov-table="true">
+          <p class="example-title">Example: three readings of the exponent</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-lyap-rows="true">
+              <thead>
+                <tr>
+                  <th>Rule</th>
+                  <th class="r">Lyapunov exponent <span class="num" data-unitless="true">λ</span></th>
+                  <th>What a gap between nearby starts does</th>
+                  <th>What the orbit does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-lyap-row="settles">
+                  <td>the hump at <span class="num" data-unitless="true">r = 2.8</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="ln(0.8)" data-calc-digits="4" data-lyap-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">shrinks to four fifths of itself at each step</td>
+                  <td class="wrap">settles onto the fixed point</td>
+                </tr>
+                <tr data-lyap-row="chaotic">
+                  <td>the hump at <span class="num" data-unitless="true">r = 4</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="lyapunov(4)" data-calc-digits="4" data-lyap-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">doubles, on average, at each step</td>
+                  <td class="wrap">never settles, never leaves the range</td>
+                </tr>
+                <tr data-lyap-row="runs off">
+                  <td><span class="num" data-unitless="true">x ← 2 x</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="ln(2)" data-calc-digits="4" data-lyap-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">exactly doubles with each step</td>
+                  <td class="wrap">runs off to infinity</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>The first row needs no average: once the hump settles, every term of the average is <span class="num" data-unitless="true">ln |2 − r|</span>. The second row is an average and not a slope at one point: a chaotic orbit visits places where the rule squeezes as well as places where it stretches, and only the balance of the two counts. The third row is the warning. A positive exponent alone is not chaos. Chaos asks three things of an orbit: that the exponent is positive, so that nearby starts fly apart; that the orbit stays bounded, coming back instead of escaping; and that it never settles onto a cycle. The rule <span class="num" data-unitless="true">x ← 2 x</span> has the same exponent as the hump at <span class="num" data-unitless="true">r = 4</span> and runs off to infinity.</p>
+
+        <h3>A computer loses the thread</h3>
+
+        <p data-precision="true">That doubling has a consequence for every chaotic rule followed on a computer. A computer stores each number in double precision, with a relative rounding error of the order of <span class="num" data-unitless="true">10⁻¹⁶</span>. In a chaotic orbit such an error grows at the rate just measured. At <span class="num" data-unitless="true">r = 4</span> a gap of <span class="num" data-unitless="true">10⁻¹⁶</span> doubles at every step on average, so after about <span class="num" data-unitless="true"><span data-calc="stepsToSpread(ln(2), 10^(-16), 0.1)" data-calc-digits="3" data-precision-cell="steps"></span></span> steps it is as large as <span class="num" data-unitless="true">0.1</span>, a tenth of the range the orbit moves in.</p>
+
+        <div class="example" data-precision-worked="true">
+          <p class="example-title">Example: the same orbit in two arithmetics</p>
+          <p>Take the hump at <span class="num" data-unitless="true">r = 4</span> from <span class="num" data-unitless="true">0.3</span>. Carry the orbit in double precision, and again with more than three hundred digits. At first the two agree: after <span class="num">30 steps</span> the gap between them is <span class="num" data-unitless="true"><span data-calc="sci(orbitGap(30), 3)" data-precision-cell="gap30"></span></span>, far too small to see. But on average it doubles at every step. The first step at which the computer's orbit is more than <span class="num" data-unitless="true">0.1</span> away from the exact one is step <span class="num" data-unitless="true"><span data-calc="orbitGapStep(0.1)" data-precision-cell="first"></span></span>. From there on the computer is following its own rounding errors, not the rule.</p>
+        </div>
+
+        <p>So this module holds itself to a rule: no exercise in it, and no number printed on this page, offers the n-th value of a chaotic orbit past about <span class="num">30 steps</span> as <em>the</em> value. Any such number would describe the computer's rounding, not the rule. The last panel of the playground shows the two orbits parting company.</p>
+
+        <p>One state, one rule, one question: what does it settle down to? For a rest point the answer is read off a slope, its size for a map and its sign for a flow; for an orbit that never settles, off the average of its logarithm along the way. Module 12 (the logistic map &amp; chaos) turns the dial on the hump through cycle after cycle until it goes chaotic: the period-doubling cascade, the bifurcation diagram and Feigenbaum's constant.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the step each method can just survive</summary>
+          <div class="deeper-body">
+            <p>On <span class="num" data-unitless="true">dy/dt = −k y</span>, write <span class="num" data-unitless="true">z = h k</span>. Euler's multiplier is <span class="num" data-unitless="true">1 − z</span>. Heun's works out to <span class="num" data-unitless="true">1 − z + z² ÷ 2</span> and Runge–Kutta's to <span class="num" data-unitless="true">1 − z + z² ÷ 2 − z³ ÷ 6 + z⁴ ÷ 24</span>, the first terms of <span class="num" data-unitless="true">e⁻ᶻ</span>. Each stays below <span class="num" data-unitless="true">1</span> in size only up to a first value of z: about <span class="num" data-unitless="true"><span data-calc="methodLimit(1)" data-calc-digits="4"></span></span> for Euler, the same <span class="num" data-unitless="true"><span data-calc="methodLimit(2)" data-calc-digits="4"></span></span> for Heun, whose multiplier passes through <span class="num" data-unitless="true">1</span> again at the same place, and <span class="num" data-unitless="true"><span data-calc="methodLimit(4)" data-calc-digits="4"></span></span> for Runge–Kutta. Runge–Kutta buys accuracy and a somewhat longer leash on the step; Heun buys the accuracy alone, for its leash is Euler’s; neither buys the right to take the step for granted.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the two-cycle of the hump, written out</summary>
+          <div class="deeper-body">
+            <p>For the hump, the equation <span class="num" data-unitless="true">f(f(x)) = x</span> is of the fourth degree. Two of its roots are the fixed points, <span class="num" data-unitless="true">0</span> and <span class="num" data-unitless="true">1 − 1 ÷ r</span>; the other two are the cycle, <span class="num" data-unitless="true">x₁ = (r + 1 − √((r − 3)(r + 1))) ÷ (2r)</span> and <span class="num" data-unitless="true">x₂ = (r + 1 + √((r − 3)(r + 1))) ÷ (2r)</span>. They are real only for <span class="num" data-unitless="true">r &gt; 3</span>, which is where the fixed point's slope <span class="num" data-unitless="true">2 − r</span> drops below <span class="num" data-unitless="true">−1</span> and the fixed point stops attracting: the cycle is born at the moment its parent loses hold. Multiplying the two slopes gives <span class="num" data-unitless="true">5 − (r − 1)²</span>, whose size is below <span class="num" data-unitless="true">1</span> up to <span class="num" data-unitless="true">r = 1 + √6</span>, where this cycle in turn gives way.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>A lab for maps and flows</h2>
+        <span class="secwhy">Maps and flows, steps that mislead, two species, stretching, losing the thread</span>
+      </div>
+
+      <div class="prose">
+        <p>Switch between the five panels to see every claim above play out live: read one rule as a map and as a flow; watch a method invent growth; count what a sharper method costs; read the quantity two species keep; measure how hard a rule pulls starts apart; and watch a computer lose an orbit it could have kept for ever.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="rule" aria-pressed="true">Maps and flows</button>
+            <button type="button" data-lab="step" aria-pressed="false">Steps that mislead</button>
+            <button type="button" data-lab="lv" aria-pressed="false">Two species</button>
+            <button type="button" data-lab="ly" aria-pressed="false">How much it stretches</button>
+            <button type="button" data-lab="thread" aria-pressed="false">Losing the thread</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: one rule read as a map and as a flow -->
+      <div class="stage-wrap" data-lab-stage="rule">
+        <div class="stage">
+          <canvas id="lab-rule" aria-label="The values a rule produces, step by step for a map or through time for a flow, from a chosen start. The fixed points are marked by dashed lines."></canvas>
+          <p class="stage-caption">Top: the values the rule produces from the marked start. Dashed lines mark the rest points. Below each drawing the slope at the rest point is read by the test for its kind of rule. Here x is a share of a ceiling, a pure number.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-rule-line" aria-label="The line of possible values of x with its rest points marked, and arrows showing which way the next change moves x on either side of each."></canvas>
+          <p class="stage-caption">Bottom: the values x can take, with each rest point marked and its value written beside it. The arrows show which way the next change moves x. For a flow that settles the question. For a map it does not: an arrow can point at the rest point while every step overshoots it. Switch to the flip to see an orbit whose every step heads toward its rest point, jumps past it, and lands exactly as far away on the other side.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the rule shown</span><span class="num" data-unitless="true"><span id="lab-rule-name"></span></span></div>
+          <div class="mix-read"><span class="mix-k">read as</span><span class="num" data-unitless="true"><span id="lab-rule-kind"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the rule</span><span class="num" data-unitless="true"><span id="lab-rule-rule"></span></span></div>
+          <div class="mix-read"><span class="mix-k">a rest point attracts or repels</span><span class="num" data-unitless="true"><span id="lab-rule-decides"></span></span></div>
+          <div class="mix-read"><span class="mix-k">first rest point, <span class="num" data-unitless="true">x*</span></span><span class="num" data-unitless="true"><span id="lab-rule-x1"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the slope there</span><span class="num" data-unitless="true"><span id="lab-rule-s1"></span></span></div>
+          <div class="mix-read"><span class="mix-k">by the test for its kind</span><span class="num" data-unitless="true"><span id="lab-rule-v1"></span></span></div>
+          <div class="mix-read" id="lab-rule-row2"><span class="mix-k">second rest point, <span class="num" data-unitless="true">x*</span></span><span class="num" data-unitless="true"><span id="lab-rule-x2"></span></span></div>
+          <div class="mix-read" id="lab-rule-row2b"><span class="mix-k">the slope there</span><span class="num" data-unitless="true"><span id="lab-rule-s2"></span></span></div>
+          <div class="mix-read" id="lab-rule-row2c"><span class="mix-k">by the test for its kind</span><span class="num" data-unitless="true"><span id="lab-rule-v2"></span></span></div>
+          <div class="mix-read"><span class="mix-k">gap to the last rest point at the end of the drawing</span><span class="num" data-unitless="true"><span id="lab-rule-gap"></span></span></div>
+          <div class="mix-read"><span class="mix-k"><span class="num" data-unitless="true">x</span> after <span id="lab-rule-last-n" class="num" data-unitless="true">30 steps</span></span><span class="num" data-unitless="true"><span id="lab-rule-last"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Maps and flows controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-rule-key-label">Rule</span>
+            <div class="opseg" role="group" aria-labelledby="lab-rule-key-label">
+              <button type="button" data-rule="humpmap" aria-pressed="true">The hump, as a map</button>
+              <button type="button" data-rule="humpflow" aria-pressed="false">The hump, as a flow</button>
+              <button type="button" data-rule="flip" aria-pressed="false">The flip</button>
+              <button type="button" data-rule="cooling" aria-pressed="false">Cooling, as a flow</button>
+              <button type="button" data-rule="stepping" aria-pressed="false">Cooling, in steps</button>
+            </div>
+          </div>
+          <div class="ctl" id="lab-rule-dial-ctl">
+            <label class="ctl-label" for="lab-rule-dial"><span id="lab-rule-dial-name" class="num" data-unitless="true">r</span>: <span id="lab-rule-dial-val" class="num" data-unitless="true">3.6</span></label>
+            <input type="range" id="lab-rule-dial" min="1" max="4" step="0.05" value="3.6">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-rule-start">Start: <span id="lab-rule-start-val" class="num" data-unitless="true">0.3</span></label>
+            <input type="range" id="lab-rule-start" min="0.05" max="0.95" step="0.05" value="0.3">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: steps that can lie -->
+      <div class="stage-wrap" data-lab-stage="step" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-step" aria-label="The values a method computes for a quantity that only decays, or only grows, against time, with the true solution drawn for comparison. With too large a step the computed values of a decaying quantity grow."></canvas>
+          <p class="stage-caption">Orange: the values the chosen method computes, in multiples of the starting amount. Dark: the true solution. A decaying quantity, followed in steps that are too long, comes out growing: the growth comes from the method, not the system.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">method</span><span class="num" data-unitless="true"><span id="lab-step-mval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">equation</span><span class="num" data-unitless="true"><span id="lab-step-eqval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">steps taken</span><span class="num"><span id="lab-step-nval"></span> <span id="lab-step-nval-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">the step, <span class="num" data-unitless="true">h</span></span><span class="num"><span id="lab-step-hval"></span> <span id="lab-step-hval-unit">seconds</span></span></div>
+          <div class="mix-read" id="lab-step-krow"><span class="mix-k">rate constant <span class="num" data-unitless="true">k</span></span><span class="num"><span id="lab-step-kval"></span> <span id="lab-step-kval-unit">per second</span></span></div>
+          <div class="mix-read" id="lab-step-limitrow"><span class="mix-k">the largest step before Euler’s computed values grow, <span class="num" data-unitless="true">2 ÷ k</span></span><span class="num"><span id="lab-step-limit"></span> <span id="lab-step-limit-unit">seconds</span></span></div>
+          <div class="mix-read"><span class="mix-k">each step multiplies <span class="num" data-unitless="true">y</span> by</span><span class="num" data-unitless="true"><span id="lab-step-factor"></span></span></div>
+          <div class="mix-read"><span class="mix-k">so the computed values</span><span class="num" data-unitless="true"><span id="lab-step-mood"></span></span></div>
+          <div class="mix-read"><span class="mix-k">computed <span class="num" data-unitless="true">y</span> at the end, in multiples of the start</span><span class="num" data-unitless="true"><span id="lab-step-end"></span></span></div>
+          <div class="mix-read"><span class="mix-k">true <span class="num" data-unitless="true">y</span> at the end, in multiples of the start</span><span class="num" data-unitless="true"><span id="lab-step-true"></span></span></div>
+          <div class="mix-read"><span class="mix-k">how far apart they are</span><span class="num" data-unitless="true"><span id="lab-step-error"></span></span></div>
+          <div class="mix-read"><span class="mix-k">slopes the method reads</span><span class="num" data-count="true"><span id="lab-step-reads"></span> <span id="lab-step-reads-unit">slopes per step</span></span></div>
+          <div class="mix-read"><span class="mix-k">slope readings in the whole run</span><span class="num" data-count="true"><span id="lab-step-total"></span> <span id="lab-step-total-unit">slope reads</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Steps controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-step-eq-label">Equation</span>
+            <div class="opseg" role="group" aria-labelledby="lab-step-eq-label">
+              <button type="button" data-step-eq="decay" aria-pressed="true">Decay: dy/dt = −k y</button>
+              <button type="button" data-step-eq="growth" aria-pressed="false">Growth: dy/dt = y</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-step-m-label">Method</span>
+            <div class="opseg" role="group" aria-labelledby="lab-step-m-label">
+              <button type="button" data-step-m="euler" aria-pressed="true">Euler</button>
+              <button type="button" data-step-m="heun" aria-pressed="false">Heun</button>
+              <button type="button" data-step-m="rk4" aria-pressed="false">Runge–Kutta</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-step-h">Step: <span id="lab-step-h-val" class="num">0.19</span> <span id="lab-step-h-unit">seconds</span></label>
+            <input type="range" id="lab-step-h" min="0.005" max="0.4" step="0.005" value="0.19">
+          </div>
+          <div class="ctl" id="lab-step-kctl">
+            <label class="ctl-label" for="lab-step-k">Rate constant: <span id="lab-step-k-val" class="num">10 per second</span></label>
+            <input type="range" id="lab-step-k" min="5" max="20" step="1" value="10">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: two species -->
+      <div class="stage-wrap" data-lab-stage="lv" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-lv-orbit" aria-label="The orbit the chosen method computes for prey against predators under the Lotka-Volterra rules, from a marked start. The true orbit is a closed loop; the computed one drifts away from it when the step is long."></canvas>
+          <p class="stage-caption">Top: the orbit a method computes for prey against predators, from the marked start, in thousands. The true orbit is a closed loop. A method with too long a step draws a loop that drifts away from it: the drawing spirals, the populations do not.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-lv-time" aria-label="Prey and predators against time for the same computed run."></canvas>
+          <p class="stage-caption">Bottom: the same run against time, in thousands over months. Read V after every step below: along a true orbit it never changes, so any change is the method's.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">method</span><span class="num" data-unitless="true"><span id="lab-lv-mval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the step, <span class="num" data-unitless="true">h</span></span><span class="num"><span id="lab-lv-hval"></span> <span id="lab-lv-hval-unit">months</span></span></div>
+          <div class="mix-read"><span class="mix-k">run to</span><span class="num"><span id="lab-lv-tval"></span> <span id="lab-lv-tval-unit">months</span></span></div>
+          <div class="mix-read"><span class="mix-k">V at the start</span><span class="num" data-unitless="true"><span id="lab-lv-v0"></span></span></div>
+          <div class="mix-read"><span class="mix-k">V at the end of the computed run</span><span class="num" data-unitless="true"><span id="lab-lv-vnow"></span></span></div>
+          <div class="mix-read"><span class="mix-k">how far V has moved by then</span><span class="num" data-unitless="true"><span id="lab-lv-drift"></span></span></div>
+          <div class="mix-read"><span class="mix-k">furthest V wanders anywhere along the run</span><span class="num" data-unitless="true"><span id="lab-lv-worst"></span></span></div>
+          <div class="mix-read"><span class="mix-k">time one true loop takes, about</span><span class="num"><span id="lab-lv-period"></span> <span id="lab-lv-period-unit">months</span></span></div>
+          <div class="mix-read"><span class="mix-k">the computed loop</span><span class="num" data-unitless="true"><span id="lab-lv-verdict"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Two species controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-lv-m-label">Method</span>
+            <div class="opseg" role="group" aria-labelledby="lab-lv-m-label">
+              <button type="button" data-lv-m="euler" aria-pressed="true">Euler</button>
+              <button type="button" data-lv-m="heun" aria-pressed="false">Heun</button>
+              <button type="button" data-lv-m="rk4" aria-pressed="false">Runge–Kutta</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-lv-h">Step: <span id="lab-lv-h-val" class="num">0.01 months</span></label>
+            <input type="range" id="lab-lv-h" min="0.01" max="0.2" step="0.01" value="0.01">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-lv-t">Run to: <span id="lab-lv-t-val" class="num">50 months</span></label>
+            <input type="range" id="lab-lv-t" min="10" max="100" step="5" value="50">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: how much a rule stretches -->
+      <div class="stage-wrap" data-lab-stage="ly" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-ly-terms" aria-label="The logarithm of the slope at each step of an orbit, and its running average, which is the Lyapunov exponent."></canvas>
+          <p class="stage-caption">Top: at each step, the logarithm of the slope’s size at the point the orbit has reached (grey), and the running average of those (orange), which is the Lyapunov exponent. Above zero the rule stretches on average; below zero it squeezes. The first steps, before the orbit has settled into its long-run behaviour, are thrown away.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-ly-gap" aria-label="The gap between two orbits that start a tiny distance apart, on a logarithmic scale, over steps. It follows a straight line whose slope is the Lyapunov exponent."></canvas>
+          <p class="stage-caption">Bottom: the gap between two orbits that start a trillionth apart, on a logarithmic scale. A straight line: each step multiplies the gap by the same amount on average. It rises for a rule that stretches and falls for one that squeezes, until the gap is as wide as the whole range, or too small for the computer to keep.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the rule</span><span class="num" data-unitless="true"><span id="lab-ly-ruleval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">its dial, <span class="num" data-unitless="true">r</span></span><span class="num" data-unitless="true"><span id="lab-ly-rval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">steps thrown away first</span><span class="num"><span id="lab-ly-skipval"></span> <span id="lab-ly-skipval-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">Lyapunov exponent <span class="num" data-unitless="true">λ</span>, the average over the next ten thousand steps</span><span class="num"><span id="lab-ly-lambda"></span> <span id="lab-ly-lambda-unit">per step</span></span></div>
+          <div class="mix-read"><span class="mix-k">what the orbit does</span><span class="num" data-unitless="true"><span id="lab-ly-bounded"></span></span></div>
+          <div class="mix-read"><span class="mix-k">so</span><span class="num" data-unitless="true"><span id="lab-ly-verdict"></span></span></div>
+          <div class="mix-read" id="lab-ly-spreadrow"><span class="mix-k">steps for a gap of <span class="num" data-unitless="true">10⁻¹⁶</span> to reach <span class="num" data-unitless="true">0.1</span>, at this rate</span><span class="num"><span id="lab-ly-spread"></span> <span id="lab-ly-spread-unit">steps</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Stretching controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-ly-rule-label">Rule</span>
+            <div class="opseg" role="group" aria-labelledby="lab-ly-rule-label">
+              <button type="button" data-ly-rule="hump" aria-pressed="true">The hump</button>
+              <button type="button" data-ly-rule="double" aria-pressed="false">The doubling map, <span class="num" data-unitless="true">x ← 2x mod 1</span></button>
+            </div>
+          </div>
+          <div class="ctl" id="lab-ly-r-ctl">
+            <label class="ctl-label" for="lab-ly-r"><span class="num" data-unitless="true">r</span>: <span id="lab-ly-r-val" class="num" data-unitless="true">3.9</span></label>
+            <input type="range" id="lab-ly-r" min="1" max="4" step="0.05" value="3.9">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-ly-skip">Steps thrown away: <span id="lab-ly-skip-val" class="num">1000 steps</span></label>
+            <input type="range" id="lab-ly-skip" min="0" max="1000" step="100" value="1000">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: a computer loses the thread -->
+      <div class="stage-wrap" data-lab-stage="thread" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-thread" aria-label="The hump at r equals four from a chosen start, drawn in double precision and again with more than three hundred digits. The two run together at first and then part company."></canvas>
+          <p class="stage-caption">The hump at its wildest dial, from a start written with two decimals. Orange: the computer's orbit, in double precision. Dark: the same rule carried to more than three hundred digits. They run together while the rounding error is too small to see; then the two part company, and after that the orange curve describes the computer's rounding, not the rule. No value past about thirty steps is quoted anywhere on this page as the orbit's value. Three starts are exceptions: from <span class="num" data-unitless="true">0.25</span>, <span class="num" data-unitless="true">0.5</span> or <span class="num" data-unitless="true">0.75</span> the orbit lands on a rest point within two steps, and nothing is left to grow.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the start</span><span class="num" data-unitless="true"><span id="lab-thread-startval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">steps drawn</span><span class="num"><span id="lab-thread-nval"></span> <span id="lab-thread-nval-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">first step with the gap past <span class="num" data-unitless="true">0.1</span></span><span class="num"><span id="lab-thread-first"></span> <span id="lab-thread-first-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">the gap after <span class="num" data-unitless="true">30 steps</span></span><span class="num" data-unitless="true"><span id="lab-thread-gap30"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the gap at the last step drawn</span><span class="num" data-unitless="true"><span id="lab-thread-gap"></span></span></div>
+          <div class="mix-read"><span class="mix-k">steps a gap takes to grow ten times larger</span><span class="num"><span id="lab-thread-ten"></span> <span id="lab-thread-ten-unit">steps</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Losing the thread controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-thread-start">Start: <span id="lab-thread-start-val" class="num" data-unitless="true">0.3</span></label>
+            <input type="range" id="lab-thread-start" min="10" max="90" step="5" value="30">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-thread-n">Steps drawn: <span id="lab-thread-n-val" class="num">60 steps</span></label>
+            <input type="range" id="lab-thread-n" min="40" max="80" step="5" value="60">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num" data-unitless="true">ln(2)</span>, <span class="num" data-unitless="true">1 − 0.19 × 10</span>, <span class="num" data-unitless="true">4 + 2 × 3.2 − 3.2^2</span>. Give a quantity with its units in mind and a pure number as a plain number, and answer the word problems with a short phrase such as <em>it attracts</em>, <em>Heun</em> or <em>it settles</em>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Normal and heavy-tailed distributions: the bell curve, the central limit theorem, lognormals, Pareto tails, the 80/20 rule, and why a straight log-log line is not proof of a power law. With an interactive explorer and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Normal &amp; heavy-tailed distributions | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/08-distributions">
+  <meta property="og:title" content="Normal &amp; heavy-tailed distributions | Remath Lab">
+  <meta property="og:description" content="Normal and heavy-tailed distributions: the bell curve, the central limit theorem, lognormals, Pareto tails, the 80/20 rule, and why a straight log-log line is not proof of a power law. With an interactive explorer and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/08-distributions">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m08.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you already know why variances add while standard deviations do not, when a Pareto tail loses its mean and variance, and why the bell fails without finite variance, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>When an average is useful</h2>
+        <span class="secwhy">About twelve minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 07 (probability) dropped balls through pegs and watched them pile up into a bell. Some quantities in the world look like that bell: adult heights, measurement noise, sums of dice. Others do not: wealth, city sizes, file sizes, links on the internet. For the first kind, an average describes a typical value. For the second, one huge value can make the average misleading. This module shows how to tell them apart.</p>
+
+        <h3>The bell, and the rule that belongs to it alone</h3>
+
+        <p>When you add up many independent, finite-spread contributions (ten dice, a hundred measurement errors, thousands of small biological effects), the sum clusters around its mean in a symmetric <strong>normal distribution</strong> (the bell curve). Its spread is measured by the <strong>standard deviation</strong> <span class="num">σ</span>, the square root of the <strong>variance</strong> <span class="num">σ²</span>, which is the average squared distance from the mean. For independent pieces, variances add; standard deviations do not. One fair die has mean <span data-calc="7/2" data-stat="mean"></span> and variance <span data-calc="frac(35,12)" data-stat="variance"></span>, so the sum of <span class="num">10</span> dice has mean <span data-calc="10*3.5" data-stat="mean"></span> and standard deviation <span data-calc="diceSd(10)" data-calc-digits="4" data-stat="sd"></span>. The exact chance that <span class="num">10</span> dice total <span class="num">40</span> or more is <span data-calc="100*diceSumTail(10,40)" data-calc-digits="4" data-stat="tail"></span>%, already close to the normal curve's <span data-calc="100*(1-normcdf((39.5-35)/diceSd(10)))" data-calc-digits="4" data-stat="tail"></span>%.</p>
+
+        <div class="example" data-normal-rule="true">
+          <p class="example-title">Example: the <span class="num">68–95–99.7</span> rule belongs to the normal distribution only</p>
+          <p>Measure distance from the mean in standard deviations, as the <strong>z-score</strong> <span class="num">z = (x − μ) / σ</span>. Integrating the standard normal curve directly gives the share inside each band: within <span class="num">1</span> standard deviation lie <span data-calc="100*(normcdf(1)-normcdf(-1))" data-calc-digits="4" data-stat="tail"></span>% of values; within <span class="num">2</span> lie <span data-calc="100*(normcdf(2)-normcdf(-2))" data-calc-digits="4" data-stat="tail"></span>%; within <span class="num">3</span> lie <span data-calc="100*(normcdf(3)-normcdf(-3))" data-calc-digits="4" data-stat="tail"></span>%. Beyond <span class="num">3</span> standard deviations on the upper side sit just <span data-calc="100*(1-normcdf(3))" data-calc-digits="3" data-stat="tail"></span>%, and beyond <span class="num">5</span> sits <span data-calc="100*(1-normcdf(5))" data-calc-digits="3" data-stat="tail"></span>%. The <span class="num">95</span>th percentile sits at <span class="num">z = <span data-calc="norminv(0.95)" data-calc-digits="4" data-stat="percentile"></span></span>, and the <span class="num">97.5</span>th percentile at <span class="num">z = <span data-calc="norminv(0.975)" data-calc-digits="4" data-stat="percentile"></span></span>.</p>
+          <p><strong>Normal distributions only.</strong> Those three shares hold for the normal curve. Never apply them to a skewed or heavy-tailed shape.</p>
+        </div>
+
+        <p>How fast does that rule break on another shape? Take the simplest right-skewed relative of the bell: a <strong>lognormal</strong> quantity, where the natural logarithm is standard normal (<span class="num">μ<sub>log</sub> = 0</span>, <span class="num">σ<sub>log</sub> = 1</span>). Its median is <span data-calc="lninv(0.5,0,1)" data-stat="median"></span>, its mean is <span data-calc="lnmean(0,1)" data-calc-digits="4" data-stat="mean"></span>, its standard deviation is <span data-calc="lnsd(0,1)" data-calc-digits="4" data-stat="sd"></span>, and its <span class="num">95</span>th percentile is <span data-calc="lninv(0.95,0,1)" data-calc-digits="4" data-stat="percentile"></span>. Now count how much of it actually falls inside the exact same <span class="num">μ ± kσ</span> bands:</p>
+
+        <div class="example" data-normal-vs-lognormal="true">
+          <p class="example-title">Contrast: same <span class="num">μ ± kσ</span> bands, completely different shares</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Band</th>
+                  <th class="r">Normal (exact CDF)</th>
+                  <th class="r">Lognormal (<span class="num">0, 1</span>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Within <span class="num">1</span> standard deviation</td>
+                  <td class="r"><span data-calc="100*(normcdf(1)-normcdf(-1))" data-calc-digits="4" data-stat="tail"></span>%</td>
+                  <td class="r"><span data-calc="100*lncdf(lnmean(0,1)+lnsd(0,1),0,1)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr>
+                  <td>Within <span class="num">2</span> standard deviations</td>
+                  <td class="r"><span data-calc="100*(normcdf(2)-normcdf(-2))" data-calc-digits="4" data-stat="tail"></span>%</td>
+                  <td class="r"><span data-calc="100*lncdf(lnmean(0,1)+2*lnsd(0,1),0,1)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr>
+                  <td>Within <span class="num">3</span> standard deviations</td>
+                  <td class="r"><span data-calc="100*(normcdf(3)-normcdf(-3))" data-calc-digits="4" data-stat="tail"></span>%</td>
+                  <td class="r"><span data-calc="100*lncdf(lnmean(0,1)+3*lnsd(0,1),0,1)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Because a lognormal is strictly positive and stretched to the right, <span class="num">μ − σ</span> is already below zero, so the <span class="num">1</span>-sd band holds over ninety percent of the sample, while the upper tail beyond <span class="num">3</span> standard deviations still holds <span data-calc="100*lntail(lnmean(0,1)+3*lnsd(0,1),0,1)" data-calc-digits="3" data-stat="tail"></span>%, more than ten times a normal's upper tail. The <span class="num">68–95–99.7</span> rule fails completely here because this shape is not normal.</p>
+        </div>
+
+        <h3>The central limit theorem needs finite variance</h3>
+
+        <p>Why do averages of finite-spread measurements get sharper as you take more of them? Because variances add: averaging <span class="num">n</span> independent draws with variance <span class="num">σ²</span> divides the variance by <span class="num">n</span>, so the spread of the sample mean shrinks like <span class="num">1/√n</span> and its shape approaches a bell. That is the <strong>central limit theorem</strong>, and it needs one condition: <strong>finite variance</strong>.</p>
+
+        <div class="example" data-clt="true">
+          <p class="example-title">Seeded simulation: sample means across <span class="num">4 000</span> batches</p>
+          <p>Take <span class="num">4 000</span> independent batches of size <span class="num">n = 10</span>, <span class="num">100</span> and <span class="num">1 000</span>, compute the average of each batch, and measure how widely those batch averages scatter (their interquartile range, the gap between the <span class="num">25</span>th and <span class="num">75</span>th percentiles). Multiply <span class="num">n</span> by <span class="num">100</span> and any finite-variance quantity narrows by a factor of <span class="num">√100 = 10</span>. Without finite variance the rule breaks. Two examples are a <strong>Cauchy</strong> curve (a bell whose tails are so heavy that it has no mean at all) and a <strong>Pareto</strong> tail with <span class="num">α ≤ 2</span>:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th class="r">IQR<br>(<span class="num keep">n = 10</span>)</th>
+                  <th class="r">IQR<br>(<span class="num keep">n = 100</span>)</th>
+                  <th class="r">IQR<br>(<span class="num keep">n = 1000</span>)</th>
+                  <th>What happens</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="wrap">Fair die (finite variance)</td>
+                  <td class="r"><span data-calc="dieSpread(10)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="dieSpread(100)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="dieSpread(1000)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="wrap">shrinks like <span class="num keep">1/√n</span></td>
+                </tr>
+                <tr>
+                  <td class="wrap">Standard normal (finite variance)</td>
+                  <td class="r"><span data-calc="normalSpread(10)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="normalSpread(100)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="normalSpread(1000)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="wrap">shrinks like <span class="num keep">1/√n</span></td>
+                </tr>
+                <tr>
+                  <td class="wrap">Cauchy (no mean, no variance)</td>
+                  <td class="r"><span data-calc="cauchySpread(10)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="cauchySpread(100)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="cauchySpread(1000)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="wrap">does not shrink at all</td>
+                </tr>
+                <tr>
+                  <td class="wrap">Pareto <span class="num">α = 1.5</span> (mean <span data-calc="paretoMean(1.5,1)" data-stat="mean"></span>, var <span data-calc="paretoVar(1.5,1)" data-stat="variance"></span>)</td>
+                  <td class="r"><span data-calc="paretoSpread(1.5,10)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="paretoSpread(1.5,100)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="paretoSpread(1.5,1000)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="wrap">shrinks, slower than <span class="num keep">1/√n</span></td>
+                </tr>
+                <tr>
+                  <td class="wrap">Pareto <span class="num">α = 0.8</span> (mean <span data-calc="paretoMean(0.8,1)" data-stat="mean"></span>, var <span data-calc="paretoVar(0.8,1)" data-stat="variance"></span>)</td>
+                  <td class="r"><span data-calc="paretoSpread(0.8,10)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="paretoSpread(0.8,100)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="r"><span data-calc="paretoSpread(0.8,1000)" data-calc-digits="3" data-stat="sd"></span></td>
+                  <td class="wrap">spread and typical mean grow</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For the Cauchy distribution, averaging a thousand draws is no tighter than taking one: its sample mean is another Cauchy with the exact same spread. For Pareto <span class="num">α = 1.5</span> the mean exists, so the median batch average creeps toward <span data-calc="paretoMean(1.5,1)" data-stat="mean"></span> (<span data-calc="paretoSampleMed(1.5,10)" data-calc-digits="3" data-stat="median"></span> → <span data-calc="paretoSampleMed(1.5,100)" data-calc-digits="3" data-stat="median"></span> → <span data-calc="paretoSampleMed(1.5,1000)" data-calc-digits="3" data-stat="median"></span>), yet its spread shrinks far slower than <span class="num">1/√n</span> because rare huge values pull the average upward. And at <span class="num">α = 0.8</span> there is no finite mean at all: the typical sample average marches upward from <span data-calc="paretoSampleMed(0.8,10)" data-calc-digits="3" data-stat="median"></span> to <span data-calc="paretoSampleMed(0.8,100)" data-calc-digits="3" data-stat="median"></span> to <span data-calc="paretoSampleMed(0.8,1000)" data-calc-digits="3" data-stat="median"></span> as the sample grows.</p>
+        </div>
+
+        <h3>From multiplicative growth to heavy tails and scale-free structure</h3>
+
+        <p>Where do heavy tails come from? Two simple mechanisms often produce them. First, <strong>multiplicative growth</strong> (module 02 (fractions) and module 04 (exponentials)): when a quantity changes by random percentage multipliers each step, the <em>logarithm</em> is a sum of independent steps, so the log turns normal and the quantity itself becomes <strong>lognormal</strong>, spanning orders of magnitude. Second, <strong>rich-get-richer</strong> feedback: when new arrivals attach preferentially to whoever is already large, hubs form and the tail decays as a power rather than an exponential. Module 14 (networks) grows networks this way.</p>
+
+        <h3>The Pareto tail and the <span class="num">α</span> convention</h3>
+
+        <p>The clean mathematical prototype of a power-law tail is the <strong>Pareto distribution</strong>. Textbooks use two conventions for its exponent, one for the density and one for the tail probability, and confusing them shifts every threshold by one. This is the convention used here:</p>
+
+        <div class="example" data-pareto-convention="true">
+          <p class="example-title">Convention: the tail exponent <span class="num">α</span></p>
+          <p>Throughout Remath Lab, a Pareto quantity above its minimum <span class="num">x<sub>m</sub></span> obeys the survival (tail) rule <span class="num">P(X &gt; x) = (x<sub>m</sub> / x)<sup>α</sup></span>, so <span class="num">P(X &gt; x) ∝ x<sup>−α</sup></span>. (Its probability density decays one power faster, as <span class="num">x<sup>−(α + 1)</sup></span>; some papers write that density exponent instead, so always check which convention an author uses.) Under our tail convention <span class="num">P(X &gt; x) ∝ x<sup>−α</sup></span>:</p>
+          <ul>
+            <li>The <strong>mean</strong> is <span class="num">x<sub>m</sub> · α / (α − 1)</span> when <span class="num">α &gt; 1</span>, and is <strong>infinite</strong> (<span class="num">∞</span>) whenever <span class="num">α ≤ 1</span>.</li>
+            <li>The <strong>variance</strong> is finite when <span class="num">α &gt; 2</span>, and is <strong>infinite</strong> (<span class="num">∞</span>) whenever <span class="num">α ≤ 2</span>.</li>
+            <li>The <strong>tail is scale-free</strong> (scale-invariant): doubling any threshold <span class="num">x</span> multiplies <span class="num">P(X &gt; x)</span> by the exact same factor <span class="num">2<sup>−α</sup></span>, whether <span class="num">x</span> is ten or ten million.</li>
+          </ul>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Tail <span class="num">α</span> (<span class="num">x<sub>m</sub> = 1</span>)</th>
+                  <th class="r">Mean</th>
+                  <th class="r">Variance</th>
+                  <th class="r">Median</th>
+                  <th class="r"><span class="num">95</span>th pct.</th>
+                  <th class="r"><span class="num">P(X &gt; 10)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-pareto-row="true" data-alpha="0.8">
+                  <td><span class="num">α = 0.8</span></td>
+                  <td class="r"><span data-calc="paretoMean(0.8,1)" data-stat="mean"></span></td>
+                  <td class="r"><span data-calc="paretoVar(0.8,1)" data-stat="variance"></span></td>
+                  <td class="r"><span data-calc="paretoMedian(0.8,1)" data-calc-digits="4" data-stat="median"></span></td>
+                  <td class="r"><span data-calc="paretoQuantile(0.8,1,0.05)" data-calc-digits="4" data-stat="percentile"></span></td>
+                  <td class="r"><span data-calc="100*paretoTail(0.8,1,10)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr data-pareto-row="true" data-alpha="1">
+                  <td><span class="num">α = 1</span></td>
+                  <td class="r"><span data-calc="paretoMean(1,1)" data-stat="mean"></span></td>
+                  <td class="r"><span data-calc="paretoVar(1,1)" data-stat="variance"></span></td>
+                  <td class="r"><span data-calc="paretoMedian(1,1)" data-calc-digits="4" data-stat="median"></span></td>
+                  <td class="r"><span data-calc="paretoQuantile(1,1,0.05)" data-calc-digits="4" data-stat="percentile"></span></td>
+                  <td class="r"><span data-calc="100*paretoTail(1,1,10)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr data-pareto-row="true" data-alpha="1.5">
+                  <td><span class="num">α = 1.5</span></td>
+                  <td class="r"><span data-calc="paretoMean(1.5,1)" data-calc-digits="4" data-stat="mean"></span></td>
+                  <td class="r"><span data-calc="paretoVar(1.5,1)" data-stat="variance"></span></td>
+                  <td class="r"><span data-calc="paretoMedian(1.5,1)" data-calc-digits="4" data-stat="median"></span></td>
+                  <td class="r"><span data-calc="paretoQuantile(1.5,1,0.05)" data-calc-digits="4" data-stat="percentile"></span></td>
+                  <td class="r"><span data-calc="100*paretoTail(1.5,1,10)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr data-pareto-row="true" data-alpha="2">
+                  <td><span class="num">α = 2</span></td>
+                  <td class="r"><span data-calc="paretoMean(2,1)" data-calc-digits="4" data-stat="mean"></span></td>
+                  <td class="r"><span data-calc="paretoVar(2,1)" data-stat="variance"></span></td>
+                  <td class="r"><span data-calc="paretoMedian(2,1)" data-calc-digits="4" data-stat="median"></span></td>
+                  <td class="r"><span data-calc="paretoQuantile(2,1,0.05)" data-calc-digits="4" data-stat="percentile"></span></td>
+                  <td class="r"><span data-calc="100*paretoTail(2,1,10)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr data-pareto-row="true" data-alpha="2.5">
+                  <td><span class="num">α = 2.5</span></td>
+                  <td class="r"><span data-calc="paretoMean(2.5,1)" data-calc-digits="4" data-stat="mean"></span></td>
+                  <td class="r"><span data-calc="paretoVar(2.5,1)" data-calc-digits="4" data-stat="variance"></span></td>
+                  <td class="r"><span data-calc="paretoMedian(2.5,1)" data-calc-digits="4" data-stat="median"></span></td>
+                  <td class="r"><span data-calc="paretoQuantile(2.5,1,0.05)" data-calc-digits="4" data-stat="percentile"></span></td>
+                  <td class="r"><span data-calc="100*paretoTail(2.5,1,10)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+                <tr data-pareto-row="true" data-alpha="3">
+                  <td><span class="num">α = 3</span></td>
+                  <td class="r"><span data-calc="paretoMean(3,1)" data-calc-digits="4" data-stat="mean"></span></td>
+                  <td class="r"><span data-calc="paretoVar(3,1)" data-calc-digits="4" data-stat="variance"></span></td>
+                  <td class="r"><span data-calc="paretoMedian(3,1)" data-calc-digits="4" data-stat="median"></span></td>
+                  <td class="r"><span data-calc="paretoQuantile(3,1,0.05)" data-calc-digits="4" data-stat="percentile"></span></td>
+                  <td class="r"><span data-calc="100*paretoTail(3,1,10)" data-calc-digits="4" data-stat="tail"></span>%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Even when the mean is infinite (<span class="num">α ≤ 1</span>), the median and every percentile stay finite, which is why heavy-tailed quantities are summarized by medians and percentiles rather than averages alone.</p>
+        </div>
+
+        <h3>"<span class="num">80/20</span>" is a rule of thumb, not a law</h3>
+
+        <div class="example" data-top-share="true">
+          <p class="example-title">Example: compute the share the top <span class="num">20%</span> actually hold</p>
+          <p>Vilfredo Pareto noticed in nineteenth-century Italian land records that a minority held most of the total, and management writers turned that observation into "<span class="num">80/20</span>". As mathematics, "<span class="num">80/20</span>" is a <strong>rule of thumb, not a law</strong>. For a Pareto tail with <span class="num">α &gt; 1</span>, the share of the total held by the largest fraction <span class="num">p</span> is <span class="num">p<sup>1 − 1/α</sup></span>, which depends only on <span class="num">α</span>:</p>
+          <div class="mix-reads">
+            <div class="mix-read"><span class="mix-k"><span class="num">α = 1.16</span> (top <span class="num">20%</span>)</span><span><span data-calc="100*paretoTopShare(1.16,0.2)" data-calc-digits="4" data-stat="share"></span>%</span></div>
+            <div class="mix-read"><span class="mix-k"><span class="num">α = 1.5</span> (top <span class="num">20%</span>)</span><span><span data-calc="100*paretoTopShare(1.5,0.2)" data-calc-digits="4" data-stat="share"></span>%</span></div>
+            <div class="mix-read"><span class="mix-k"><span class="num">α = 2</span> (top <span class="num">20%</span>)</span><span><span data-calc="100*paretoTopShare(2,0.2)" data-calc-digits="4" data-stat="share"></span>%</span></div>
+            <div class="mix-read"><span class="mix-k"><span class="num">α = 3</span> (top <span class="num">20%</span>)</span><span><span data-calc="100*paretoTopShare(3,0.2)" data-calc-digits="4" data-stat="share"></span>%</span></div>
+          </div>
+          <p>Only one exponent puts exactly eighty percent in the top fifth: <span class="num">α = <span data-calc="paretoAlphaFor(0.8,0.2)" data-calc-digits="4" data-stat="other"></span></span>. Change <span class="num">α</span> and the split changes: at <span class="num">α = 1.5</span> the top <span class="num">20%</span> hold <span data-calc="100*paretoTopShare(1.5,0.2)" data-calc-digits="3" data-stat="share"></span>% (and the top <span class="num">1%</span> hold <span data-calc="100*paretoTopShare(1.5,0.01)" data-calc-digits="3" data-stat="share"></span>%), while at <span class="num">α = 3</span> they hold <span data-calc="100*paretoTopShare(3,0.2)" data-calc-digits="3" data-stat="share"></span>%. When <span class="num">α ≤ 1</span> the top share tends to <span class="num">100%</span> as samples grow: a handful of entries take virtually everything.</p>
+        </div>
+
+        <h3>A straight line on log-log axes is not proof</h3>
+
+        <p>Take logarithms of <span class="num">P(X &gt; x) = (x<sub>m</sub> / x)<sup>α</sup></span> and you get <span class="num">ln P(X &gt; x) = α ln x<sub>m</sub> − α ln x</span>, a straight line of constant slope <span class="num">−α</span> on log-log axes. So it is tempting to plot real data on log-log axes, draw a line by eye, and announce a power law. That does not work, because other distributions look straight there too.</p>
+
+        <div class="example" data-loglog-proof="true">
+          <p class="example-title">Warning: lognormals look straight on log-log plots too</p>
+          <p>A straight line on a log-log plot is <strong>not proof</strong> of a power law. Take our exact lognormal (<span class="num">μ<sub>log</sub> = 0</span>, <span class="num">σ<sub>log</sub> = 1</span>), which is not a power law, and fit a straight line to its log-log survival curve over a single order of magnitude:</p>
+          <div class="mix-reads">
+            <div class="mix-read"><span class="mix-k"><span class="num">x ∈ [3, 30]</span></span><span>slope <span data-calc="lnTailSlope(0,1,3,30)" data-calc-digits="4" data-stat="other"></span> · <span class="num">r² = <span data-calc="lnTailR2(0,1,3,30)" data-calc-digits="4" data-stat="other"></span></span></span></div>
+            <div class="mix-read"><span class="mix-k"><span class="num">x ∈ [10, 100]</span></span><span>slope <span data-calc="lnTailSlope(0,1,10,100)" data-calc-digits="4" data-stat="other"></span> · <span class="num">r² = <span data-calc="lnTailR2(0,1,10,100)" data-calc-digits="4" data-stat="other"></span></span></span></div>
+            <div class="mix-read"><span class="mix-k"><span class="num">x ∈ [100, 1000]</span></span><span>slope <span data-calc="lnTailSlope(0,1,100,1000)" data-calc-digits="4" data-stat="other"></span> · <span class="num">r² = <span data-calc="lnTailR2(0,1,100,1000)" data-calc-digits="4" data-stat="other"></span></span></span></div>
+          </div>
+          <p>Each of these windows looks straight, with <span class="num">r²</span> above <span class="num">0.98</span>. Across several powers of ten, though, the slope bends steadily steeper instead of holding constant. In a well-known paper, <strong>Clauset, Shalizi &amp; Newman (<span class="num">2009</span>)</strong> showed that least-squares fits to log-log plots produce biased exponents and false positives, and tested twenty-four classic real-world datasets (word frequencies, city sizes, web links, earthquakes, solar flares, wealth) using maximum likelihood and direct comparison against lognormal and stretched-exponential alternatives. For most of those empirical datasets, a lognormal fit was just as good as a power law, or better.</p>
+        </div>
+
+        <p>Next, module 09 (rates) looks at instantaneous change. Module 14 (networks) comes back to heavy tails, power laws, hubs and log-log survival curves, and uses them to ask what happens when a network loses a random node versus when it loses a hub.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why the density convention shifts <span class="num">α</span> by one</summary>
+          <div class="deeper-body">
+            <p>The tail probability <span class="num">P(X &gt; x) = (x<sub>m</sub> / x)<sup>α</sup></span> is the integral of the density from <span class="num">x</span> to infinity. Differentiating with respect to <span class="num">x</span> brings down a minus sign and lowers the exponent by one: <span class="num">p(x) = α x<sub>m</sub><sup>α</sup> x<sup>−(α + 1)</sup></span>. Physicists and network papers often write <span class="num">γ = α + 1</span> for the density exponent, so our cut-offs <span class="num">α ≤ 1</span> (infinite mean) and <span class="num">α ≤ 2</span> (infinite variance) appear in those papers as <span class="num">γ ≤ 2</span> and <span class="num">γ ≤ 3</span>. Always check whether an author is quoting the tail exponent <span class="num">α</span> or the density exponent <span class="num">γ = α + 1</span> before reading a table.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why <span class="num">1/√n</span> slows down for <span class="num">1 &lt; α ≤ 2</span></summary>
+          <div class="deeper-body">
+            <p>When a distribution has finite variance, the sum of <span class="num">n</span> draws wanders by about <span class="num">n<sup>1/2</sup></span> around <span class="num">nμ</span>, so dividing by <span class="num">n</span> leaves an error of order <span class="num">n<sup>−1/2</sup></span>. For a Pareto tail with <span class="num">1 &lt; α &lt; 2</span>, the largest single draw among <span class="num">n</span> is typically of size <span class="num">n<sup>1/α</sup></span>, which outgrows <span class="num">n<sup>1/2</sup></span>. Dividing by <span class="num">n</span> leaves fluctuations of order <span class="num">n<sup>1/α − 1</sup></span>: at <span class="num">α = 1.5</span> that is <span class="num">n<sup>−1/3</sup></span>, so multiplying the sample size by <span class="num">100</span> narrows the spread by only <span data-calc="100^(1/3)" data-calc-digits="3" data-stat="other"></span> instead of <span class="num">10</span>. Once <span class="num">α &lt; 1</span>, the exponent <span class="num">1/α − 1</span> turns positive, so the typical average actually grows with <span class="num">n</span>.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: how Clauset, Shalizi &amp; Newman (<span class="num">2009</span>) test a tail</summary>
+          <div class="deeper-body">
+            <p>Rather than fitting a line to binned log-log counts (which gives noisy far-tail bins too much weight and can suggest a slope that is not there), Clauset, Shalizi &amp; Newman (<span class="num">2009</span>) estimate the tail exponent directly by maximum likelihood above an estimated lower cut-off <span class="num">x<sub>min</sub></span>, test goodness of fit with a Kolmogorov–Smirnov distance against synthetic power-law samples, and run a likelihood-ratio test directly against competing heavy-tailed families such as the lognormal and stretched exponential. Passing a goodness-of-fit test only means a power law is not ruled out; ruling out a lognormal requires far more data spanning multiple orders of magnitude.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The distribution explorer</h2>
+        <span class="secwhy">Four panels, every curve computed live</span>
+      </div>
+
+      <div class="prose">
+        <p>Switch between the four panels to see every claim above play out live: add independent dice to build a bell, generate heavy tails on linear and log-log axes, watch sample means settle or wander off, and test how straight a lognormal looks over a single decade.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="dice" aria-pressed="true">Dice sums</button>
+            <button type="button" data-lab="tails" aria-pressed="false">Heavy tails</button>
+            <button type="button" data-lab="means" aria-pressed="false">Sample means</button>
+            <button type="button" data-lab="fit" aria-pressed="false">Log-log detective</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Dice sums -->
+      <div class="stage-wrap" data-lab-stage="dice">
+        <div class="stage">
+          <canvas id="lab-dice" aria-label="Histogram of simulated sums of n fair dice with a matching normal curve overlaid."></canvas>
+          <p class="stage-caption">One die is flat; two make a triangle; by five or ten dice, the sum hugs the matching normal curve (orange) and its <span class="num">±1σ</span> band settles near <span data-calc="100*(normcdf(1)-normcdf(-1))" data-calc-digits="4" data-stat="tail"></span>%.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">dice summed</span><span class="num" id="lab-dice-n"></span></div>
+          <div class="mix-read"><span class="mix-k">rolls</span><span class="num" id="lab-dice-rolls"></span></div>
+          <div class="mix-read"><span class="mix-k">mean</span><span class="num" id="lab-dice-mean"></span></div>
+          <div class="mix-read"><span class="mix-k">standard deviation</span><span class="num" id="lab-dice-sd"></span></div>
+          <div class="mix-read"><span class="mix-k">within <span class="num">±1σ</span></span><span class="num" id="lab-dice-within"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Dice sum controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-dn-label">Dice per sum</span>
+            <div class="opseg" role="group" aria-labelledby="lab-dn-label">
+              <button type="button" data-dn="1" aria-pressed="false"><span class="num">1</span></button>
+              <button type="button" data-dn="2" aria-pressed="false"><span class="num">2</span></button>
+              <button type="button" data-dn="3" aria-pressed="false"><span class="num">3</span></button>
+              <button type="button" data-dn="5" aria-pressed="true"><span class="num">5</span></button>
+              <button type="button" data-dn="10" aria-pressed="false"><span class="num">10</span></button>
+              <button type="button" data-dn="20" aria-pressed="false"><span class="num">20</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Roll more</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-roll="100">Roll <span class="num">100</span></button>
+              <button type="button" class="btn" data-roll="1000">Roll <span class="num">1000</span></button>
+              <button type="button" class="btn btn--accent" data-roll="5000">Roll <span class="num">5000</span></button>
+              <button type="button" class="btn btn--ghost" id="lab-dice-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Heavy tails -->
+      <div class="stage-wrap" data-lab-stage="tails" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-tails-surv" aria-label="Empirical survival curve P(X >= x) on log-log or linear axes."></canvas>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-tails-run" aria-label="Running sample mean compared against running sample median as values arrive."></canvas>
+          <p class="stage-caption">Top: the empirical survival curve on log-log or linear axes. Bottom: the running mean (orange) jumps whenever a rare outlier lands, while the running median (ink) barely moves. Drag <span class="num">α</span> below <span class="num">1.5</span> and watch one entry claim a huge share of the total.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">items</span><span class="num" id="lab-tails-k"></span></div>
+          <div class="mix-read"><span class="mix-k">mean</span><span class="num" id="lab-tails-mean"></span></div>
+          <div class="mix-read"><span class="mix-k">median</span><span class="num" id="lab-tails-median"></span></div>
+          <div class="mix-read"><span class="mix-k">largest</span><span class="num" id="lab-tails-max"></span></div>
+          <div class="mix-read"><span class="mix-k">top <span class="num">20%</span> share</span><span class="num" id="lab-tails-top20"></span></div>
+          <div class="mix-read"><span class="mix-k">largest item's share</span><span class="num" id="lab-tails-maxshare"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Heavy tail generator controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-tail-label">Process</span>
+            <div class="opseg" role="group" aria-labelledby="lab-tail-label">
+              <button type="button" data-tail="multiply" aria-pressed="false">Multiplicative</button>
+              <button type="button" data-tail="pareto" aria-pressed="true">Pareto tail</button>
+              <button type="button" data-tail="richer" aria-pressed="false">Rich-get-richer</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-axes-label">Axes</span>
+            <div class="opseg" role="group" aria-labelledby="lab-axes-label">
+              <button type="button" data-axes="loglog" aria-pressed="true">Log-log</button>
+              <button type="button" data-axes="linear" aria-pressed="false">Linear</button>
+            </div>
+          </div>
+          <div class="ctl" id="lab-tails-alpha-ctl">
+            <label class="ctl-label" for="lab-tails-alpha">Tail exponent <span class="num" data-unitless="true">α</span>: <span id="lab-tails-alpha-val" class="num">1.5</span></label>
+            <input type="range" id="lab-tails-alpha" min="0.6" max="3.0" step="0.1" value="1.5">
+          </div>
+          <div class="ctl" id="lab-tails-rounds-ctl" style="display: none;">
+            <label class="ctl-label" for="lab-tails-rounds">Growth rounds: <span id="lab-tails-rounds-val" class="num">24</span></label>
+            <input type="range" id="lab-tails-rounds" min="8" max="48" step="4" value="24">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Draw more</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-draw="200">Add <span class="num">200</span></button>
+              <button type="button" class="btn" data-draw="1000">Add <span class="num">1000</span></button>
+              <button type="button" class="btn btn--accent" data-draw="4000">Add <span class="num">4000</span></button>
+              <button type="button" class="btn btn--ghost" id="lab-tails-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Sample means -->
+      <div class="stage-wrap" data-lab-stage="means" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-means-paths" aria-label="Five running sample mean paths from n = 1 to 1000."></canvas>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-means-spread" aria-label="Log-log plot of interquartile range of sample means versus sample size n, with a 1 over root n guide line."></canvas>
+          <p class="stage-caption">Top: five independent running averages from <span class="num">n = 1</span> to <span class="num">1 000</span>. Bottom: the spread (IQR) of batch averages on log-log axes against the dashed <span class="num">1/√n</span> guide (slope <span class="num">−0.5</span>). Switch to Cauchy or lower Pareto <span class="num">α</span> below <span class="num">2</span> to watch the central limit theorem fail.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">IQR at <span class="num">n = 10</span></span><span class="num" id="lab-means-s10"></span></div>
+          <div class="mix-read"><span class="mix-k">IQR at <span class="num">n = 100</span></span><span class="num" id="lab-means-s100"></span></div>
+          <div class="mix-read"><span class="mix-k">IQR at <span class="num">n = 1000</span></span><span class="num" id="lab-means-s1000"></span></div>
+          <div class="mix-read"><span class="mix-k">log-log slope (<span class="num">1/√n</span> is <span class="num">−0.5</span>)</span><span class="num" id="lab-means-slope"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Sample mean controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-src-label">Source</span>
+            <div class="opseg" role="group" aria-labelledby="lab-src-label">
+              <button type="button" data-source="die" aria-pressed="false">Fair die</button>
+              <button type="button" data-source="normal" aria-pressed="false">Normal</button>
+              <button type="button" data-source="cauchy" aria-pressed="false">Cauchy</button>
+              <button type="button" data-source="pareto" aria-pressed="true">Pareto</button>
+            </div>
+          </div>
+          <div class="ctl" id="lab-means-alpha-ctl">
+            <label class="ctl-label" for="lab-means-alpha">Pareto <span class="num" data-unitless="true">α</span>: <span id="lab-means-alpha-val" class="num">1.5</span></label>
+            <input type="range" id="lab-means-alpha" min="0.6" max="3.0" step="0.1" value="1.5">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Resample</span>
+            <button type="button" class="btn btn--accent" id="lab-means-rerun">New batch</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Log-log detective -->
+      <div class="stage-wrap" data-lab-stage="fit" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-fit" aria-label="Exact survival curves of a lognormal and a Pareto distribution over a decade window, with a straight-line fit to the lognormal."></canvas>
+          <p class="stage-caption">Exact survival curves: lognormal in orange (with its dashed straight-line fit over this window) and Pareto in ink. Step the window outward across decades: the lognormal keeps looking almost straight (its <span class="num">r²</span> below stays close to <span class="num">1</span>) while its fitted slope drifts steeper and steeper, whereas the Pareto holds the exact same slope <span class="num">−α</span> everywhere.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">lognormal fitted slope</span><span class="num" id="lab-fit-ln-slope"></span></div>
+          <div class="mix-read"><span class="mix-k">lognormal <span class="num" data-unitless="true">r²</span></span><span class="num" id="lab-fit-ln-r2"></span></div>
+          <div class="mix-read"><span class="mix-k">Pareto exact slope</span><span class="num" id="lab-fit-p-slope"></span></div>
+          <div class="mix-read"><span class="mix-k">Pareto <span class="num" data-unitless="true">r²</span></span><span class="num" id="lab-fit-p-r2"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Log-log detective controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-fit-win-label">Decade window</span>
+            <div class="opseg" role="group" aria-labelledby="lab-fit-win-label">
+              <button type="button" data-fit-window="1,10" aria-pressed="false"><span class="num">1–10</span></button>
+              <button type="button" data-fit-window="3,30" aria-pressed="true"><span class="num">3–30</span></button>
+              <button type="button" data-fit-window="10,100" aria-pressed="false"><span class="num">10–100</span></button>
+              <button type="button" data-fit-window="100,1000" aria-pressed="false"><span class="num">100–1000</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-fit-axes-label">Axes</span>
+            <div class="opseg" role="group" aria-labelledby="lab-fit-axes-label">
+              <button type="button" data-fit-axes="loglog" aria-pressed="true">Log-log</button>
+              <button type="button" data-fit-axes="linear" aria-pressed="false">Linear</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-fit-sigma">Lognormal <span class="num" data-unitless="true">σ</span>: <span id="lab-fit-sigma-val" class="num">1</span></label>
+            <input type="range" id="lab-fit-sigma" min="0.5" max="2.0" step="0.1" value="1.0">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-fit-alpha">Pareto <span class="num" data-unitless="true">α</span>: <span id="lab-fit-alpha-val" class="num">1.5</span></label>
+            <input type="range" id="lab-fit-alpha" min="0.8" max="3.5" step="0.1" value="1.5">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num">normcdf(2) − normcdf(−2)</span>, <span class="num">norminv(0.95)</span>, <span class="num">ln(2)</span>, <span class="num">0.2^(1 − 1/1.5)</span>. When a prompt asks for a percentage, <span class="num">68.27%</span>, <span class="num">68.27</span> and <span class="num">0.6827</span> all pass (and for normal <span class="num">1</span>-, <span class="num">2</span>- and <span class="num">3</span>-sd bands, <span class="num">68%</span>, <span class="num">95%</span> and <span class="num">99.7%</span> pass as two- and three-digit roundings of the curve).</p>
+      <p class="colophon" style="max-width: var(--measure);">Every Pareto problem uses the tail convention <span class="num">P(X &gt; x) ∝ x<sup>−α</sup></span>: mean finite for <span class="num">α &gt; 1</span>, variance finite for <span class="num">α &gt; 2</span>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

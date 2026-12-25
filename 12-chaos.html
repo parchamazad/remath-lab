@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The logistic map and chaos: period doubling, Feigenbaum's constant, the bifurcation diagram, windows of order, sensitive dependence, and why chaos is not randomness. With five interactive panels and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>The logistic map &amp; chaos | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/12-chaos">
+  <meta property="og:title" content="The logistic map &amp; chaos | Remath Lab">
+  <meta property="og:description" content="The logistic map and chaos: period doubling, Feigenbaum's constant, the bifurcation diagram, windows of order, sensitive dependence, and why chaos is not randomness. With five interactive panels and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/12-chaos">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m12.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you can apply a rule such as <span class="num" data-unitless="true">x ← r x(1 − x)</span>, read off a slope, and count doublings with logarithms, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>One dial, from cycles to chaos</h2>
+        <span class="secwhy">About twenty minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 05 (sequences &amp; iteration) repeated a rule again and again; module 11 (dynamical systems) judged a cycle by the product of its slopes and measured stretching with the Lyapunov exponent. This module studies one rule, the <strong>logistic map</strong>, <span class="num" data-unitless="true">x ← r x(1 − x)</span>, with its dial <span class="num" data-unitless="true">r</span>. Turn the dial up and the rule goes from settling on one value to chaos. The steps on the way (cycles that double in period, closer and closer together, then chaos) are the same for a whole family of rules. Here x is a share of a ceiling, a pure number between <span class="num" data-unitless="true">0</span> and <span class="num" data-unitless="true">1</span>.</p>
+
+        <h3>One dial, and what it does</h3>
+
+        <p>The hump keeps every start between <span class="num" data-unitless="true">0</span> and <span class="num" data-unitless="true">1</span> only while <span class="num" data-unitless="true">0 ≤ r ≤ 4</span>: its top stands at <span class="num" data-unitless="true">r ÷ 4</span>. For <span class="num" data-unitless="true">r &gt; 1</span> it has a fixed point besides zero, <span class="num" data-unitless="true">x* = 1 − 1 ÷ r</span>, where the slope is <span class="num" data-unitless="true">2 − r</span>. Module 11's test for a map says that fixed point attracts while its slope is below <span class="num" data-unitless="true">1</span> in size, and the slope falls steadily as the dial rises. It reaches <span class="num" data-unitless="true">−1</span> at <span class="num" data-unitless="true">r = 3</span>. Just above that the fixed point gives way, and an orbit started nearby settles instead onto a <strong>two-cycle</strong>, two values visited in turn. Module 11 found that this two-cycle attracts while the product of its two slopes, <span class="num" data-unitless="true">5 − (r − 1)²</span>, is below <span class="num" data-unitless="true">1</span> in size, that is, up to <span class="num" data-unitless="true">1 + √6 ≈ <span data-calc="doubling(2)" data-calc-digits="6" data-doubling-cell="2"></span></span>. There the two-cycle in turn gives way, to a cycle of period four.</p>
+
+        <p data-stretch-fold="true">The mechanism is the doubling map’s own: <strong>stretch, then fold back</strong>. The slope <span class="num" data-unitless="true">r(1 − 2x)</span> has the size <span class="num" data-unitless="true">r</span> at the two ends, so for <span class="num" data-unitless="true">r &gt; 1</span> a small gap between two nearby values is stretched there; and the hump folds, because <span class="num" data-unitless="true">x</span> and <span class="num" data-unitless="true">1 − x</span> land on the same value. No wrap is needed: the rule lives on the plain stretch between <span class="num" data-unitless="true">0</span> and <span class="num" data-unitless="true">1</span>, and everything in this module follows from those two moves.</p>
+
+        <h3>The cascade of doublings</h3>
+
+        <p data-cascade-slope="true">Nothing stops there. Each cycle attracts for a stretch of dial, then loses hold at a value where the product of its slopes reaches <span class="num" data-unitless="true">−1</span>, and a cycle of twice its period takes over. These are the <strong>period-doubling values</strong>. Two have closed forms; the rest are found by following each cycle along the dial.</p>
+
+        <div class="example" data-cascade-table="true">
+          <p class="example-title">Example: the doubling values of the hump</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-cascade-rows="true">
+              <thead>
+                <tr>
+                  <th><span class="num" data-unitless="true">n</span></th>
+                  <th>The cycle that gives way there</th>
+                  <th class="r">Doubling value <span class="num" data-unitless="true">r<sub>n</sub></span></th>
+                  <th class="r">Gap to the next</th>
+                  <th class="r">That gap ÷ the next gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cascade-row="1">
+                  <td><span class="num" data-count="true">1</span></td>
+                  <td>the fixed point</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(1)" data-calc-digits="7" data-doubling-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(2) - doubling(1)" data-calc-digits="6" data-doubling-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapRatio(1)" data-calc-digits="5" data-doubling-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-cascade-row="2">
+                  <td><span class="num" data-count="true">2</span></td>
+                  <td>a two-cycle</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(2)" data-calc-digits="7" data-doubling-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(3) - doubling(2)" data-calc-digits="6" data-doubling-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapRatio(2)" data-calc-digits="5" data-doubling-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-cascade-row="3">
+                  <td><span class="num" data-count="true">3</span></td>
+                  <td>a four-cycle</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(3)" data-calc-digits="7" data-doubling-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(4) - doubling(3)" data-calc-digits="6" data-doubling-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapRatio(3)" data-calc-digits="5" data-doubling-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-cascade-row="4">
+                  <td><span class="num" data-count="true">4</span></td>
+                  <td>an eight-cycle</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(4)" data-calc-digits="7" data-doubling-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(5) - doubling(4)" data-calc-digits="6" data-doubling-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapRatio(4)" data-calc-digits="5" data-doubling-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-cascade-row="5">
+                  <td><span class="num" data-count="true">5</span></td>
+                  <td>a sixteen-cycle</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(5)" data-calc-digits="7" data-doubling-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(6) - doubling(5)" data-calc-digits="6" data-doubling-cell="gap"></span></span></td>
+                  <td class="r">—</td>
+                </tr>
+                <tr data-cascade-row="6">
+                  <td><span class="num" data-count="true">6</span></td>
+                  <td>a thirty-two-cycle</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="doubling(6)" data-calc-digits="7" data-doubling-cell="value"></span></span></td>
+                  <td class="r">at most <span class="num" data-unitless="true"><span data-calc="pileUp() - doubling(6)" data-calc-digits="6" data-doubling-cell="rest"></span></span> in all</td>
+                  <td class="r">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p data-pile-up="true">The gaps shrink so fast that the doubling values never get past one particular value: they <strong>pile up</strong> at <span class="num" data-unitless="true">r ≈ <span data-calc="pileUp()" data-calc-digits="7" data-pile-cell="value"></span></span>, found by adding up what is left of the shrinking gaps. That is the end of the cascade, and it is a long way short of the top of the dial. It is tempting to round it to <span class="num" data-unitless="true">3.57</span> and call that the value where chaos begins and fills the rest of the dial. The first half is only rounded and the second is wrong. The cascade ends at about <span class="num" data-unitless="true"><span data-calc="pileUp()" data-calc-digits="7" data-pile-cell="again"></span></span>, not at <span class="num" data-unitless="true">3.57</span>, and that point is the onset of chaos; but what lies beyond it is not chaos all the way, as the next sections show.</p>
+
+        <h3>Feigenbaum's constant</h3>
+
+        <p data-feigenbaum="true">Look at the last column of the table. Each gap is roughly <span class="num" data-unitless="true">4.67</span> times the next, and the multiple settles down as the gaps shrink. Mitchell Feigenbaum showed in <span class="num" data-unitless="true">1978</span> that the multiples approach a limit, now called <strong>Feigenbaum's constant</strong>, <span class="num" data-unitless="true">δ ≈ <span data-calc="feigenbaum()" data-calc-digits="7" data-feig-cell="value"></span></span>. Two things are easy to get wrong about it. It is a <em>limit</em>: the first four ratios are <span class="num" data-unitless="true"><span data-calc="gapRatio(1)" data-calc-digits="5" data-feig-cell="r1"></span></span>, <span class="num" data-unitless="true"><span data-calc="gapRatio(2)" data-calc-digits="5" data-feig-cell="r2"></span></span>, <span class="num" data-unitless="true"><span data-calc="gapRatio(3)" data-calc-digits="5" data-feig-cell="r3"></span></span> and <span class="num" data-unitless="true"><span data-calc="gapRatio(4)" data-calc-digits="5" data-feig-cell="r4"></span></span>, so no gap is exactly <span class="num" data-unitless="true">4.669</span> times the next. And it is not a property of every rule: it is shared by one-hump maps whose top is rounded, like a parabola. The sine map <span class="num" data-unitless="true">x ← r sin(πx)</span> is such a map, with a different shape and the same constant.</p>
+
+        <div class="example" data-sine-table="true">
+          <p class="example-title">Example: the same limit from the sine map <span class="num" data-unitless="true">x ← r sin(πx)</span></p>
+          <p>For the sine map the cycles of period <span class="num" data-count="true">1, 2, 4, 8, …</span> pass through <span class="num" data-unitless="true">x = 0.5</span> at successive dial values:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-sine-rows="true">
+              <thead>
+                <tr>
+                  <th>Where the cycle of period … passes through <span class="num" data-unitless="true">x = 0.5</span></th>
+                  <th class="r">Dial value</th>
+                  <th class="r">Gap to the next</th>
+                  <th class="r">That gap ÷ the next gap</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-sine-row="0">
+                  <td><span class="num" data-count="true">1</span> (the fixed point)</td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(0)" data-calc-digits="6" data-sine-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(1) - sineR(0)" data-calc-digits="6" data-sine-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineRatio(1)" data-calc-digits="4" data-sine-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-sine-row="1">
+                  <td><span class="num" data-count="true">2</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(1)" data-calc-digits="6" data-sine-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(2) - sineR(1)" data-calc-digits="6" data-sine-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineRatio(2)" data-calc-digits="4" data-sine-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-sine-row="2">
+                  <td><span class="num" data-count="true">4</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(2)" data-calc-digits="6" data-sine-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(3) - sineR(2)" data-calc-digits="6" data-sine-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineRatio(3)" data-calc-digits="4" data-sine-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-sine-row="3">
+                  <td><span class="num" data-count="true">8</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(3)" data-calc-digits="6" data-sine-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(4) - sineR(3)" data-calc-digits="6" data-sine-cell="gap"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineRatio(4)" data-calc-digits="4" data-sine-cell="ratio"></span></span></td>
+                </tr>
+                <tr data-sine-row="4">
+                  <td><span class="num" data-count="true">16</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(4)" data-calc-digits="6" data-sine-cell="value"></span></span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(5) - sineR(4)" data-calc-digits="6" data-sine-cell="gap"></span></span></td>
+                  <td class="r">—</td>
+                </tr>
+                <tr data-sine-row="5">
+                  <td><span class="num" data-count="true">32</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="sineR(5)" data-calc-digits="6" data-sine-cell="value"></span></span></td>
+                  <td class="r">the cascade piles up near <span class="num" data-unitless="true"><span data-calc="sinePileUp()" data-calc-digits="6" data-sine-cell="pile"></span></span></td>
+                  <td class="r">—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>The sine map's dial runs from <span class="num" data-unitless="true">0</span> to <span class="num" data-unitless="true">1</span>, not from <span class="num" data-unitless="true">0</span> to <span class="num" data-unitless="true">4</span>, and its doubling values are nowhere near the hump's. Its <em>ratios</em> head for the same number. A map that is not a single rounded hump (a tent, with a corner at the top) has no cascade of doublings at all: its fixed point attracts while its slopes are below <span class="num" data-unitless="true">1</span> in size, and its orbits are chaotic as soon as they are steeper, with no doublings on the way. Feigenbaum's constant belongs to the shape of the top, not to chaos in general.</p>
+
+        <h3>The bifurcation diagram</h3>
+
+        <p data-diagram="true">The whole journey fits in one picture. For each dial value, run an orbit from an ordinary start, throw the first steps away, and plot the values that remain: a <strong>bifurcation diagram</strong>. A fixed point is one point per column, a two-cycle two, and so on, the branches splitting at each doubling value; past the pile-up point the columns smear into bands. The picture shows only <em>what attracts</em>: the orbit that an ordinary start settles onto, never the cycles that repel. So everything depends on the steps thrown away, and a diagram must say how many it discarded. Near a doubling value the discarded steps matter most, because there the orbit closes in on its cycle more and more slowly.</p>
+
+        <div class="example" data-creep-table="true">
+          <p class="example-title">Example: a false width at <span class="num" data-unitless="true">r = 3</span></p>
+          <p>At the first doubling value the fixed point still attracts, but only in proportion to <span class="num" data-unitless="true">1 ÷ √n</span> after <span class="num" data-unitless="true">n steps</span>, as module 11 showed. An orbit from <span class="num" data-unitless="true">0.3</span> has two successive values this far apart:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-width-rows="true">
+              <thead>
+                <tr>
+                  <th>Steps taken</th>
+                  <th class="r">Distance between two successive values</th>
+                  <th>What a diagram draws there</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-width-row="10">
+                  <td><span class="num" data-count="true">10 steps</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapAtThree(10)" data-calc-digits="4" data-width-cell="gap"></span></span></td>
+                  <td data-width-cell="mood">a band as wide as the gap: a cycle that is not there</td>
+                </tr>
+                <tr data-width-row="100">
+                  <td><span class="num" data-count="true">100 steps</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapAtThree(100)" data-calc-digits="4" data-width-cell="gap"></span></span></td>
+                  <td data-width-cell="mood">narrower, and still false</td>
+                </tr>
+                <tr data-width-row="1000">
+                  <td><span class="num" data-count="true">1000 steps</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="gapAtThree(1000)" data-calc-digits="4" data-width-cell="gap"></span></span></td>
+                  <td data-width-cell="mood">narrower again, and still not the single point that is the truth</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>Throw away ten steps and the column at <span class="num" data-unitless="true">r = 3</span> looks like a two-cycle with a visible width. Throw away a thousand and it is still <span class="num" data-unitless="true"><span data-calc="gapAtThree(1000)" data-calc-digits="4"></span></span> wide, though the truth is a single point. A diagram that does not say how many steps it discarded cannot be trusted near a doubling value. The second panel of the playground states its count and lets you change it.</p>
+
+        <h3>Windows of order</h3>
+
+        <p data-window="true">Past the pile-up point the dial is chaotic, but not all the way. <strong>Windows of order</strong> lie inside the chaotic stretch: narrow ranges of <span class="num" data-unitless="true">r</span> where a cycle of some period is born out of chaos, attracts every ordinary start, and then doubles its way back into chaos in a cascade of its own, with the same ratios. The widest is the period-three window. It opens at <span class="num" data-unitless="true">1 + √8 ≈ <span data-calc="windowOpen(3)" data-calc-digits="7" data-window-cell="open"></span></span>, where a three-cycle is born; its cycle passes through the top of the hump at <span class="num" data-unitless="true"><span data-calc="windowSuper(3)" data-calc-digits="7" data-window-cell="super"></span></span>; and it doubles to a six-cycle at <span class="num" data-unitless="true"><span data-calc="windowClose(3)" data-calc-digits="7" data-window-cell="close"></span></span>. The three-cycle attracts all the way there: its exponent is <span class="num" data-unitless="true"><span data-calc="exponentCycle(3.83)" data-calc-digits="4" data-window-cell="lambda"></span> per step</span> at <span class="num" data-unitless="true">r = 3.83</span>. After the doubling the six-cycle attracts in turn, with exponent <span class="num" data-unitless="true"><span data-calc="exponentCycle(3.845)" data-calc-digits="4" data-window-cell="lambda6"></span> per step</span> at <span class="num" data-unitless="true">r = 3.845</span>, until it doubles again. There are windows of every period from three up: one of period five opens near <span class="num" data-unitless="true"><span data-calc="windowOpen(5)" data-calc-digits="6" data-window-cell="open5"></span></span> and one of period seven near <span class="num" data-unitless="true"><span data-calc="windowOpen(7)" data-calc-digits="6" data-window-cell="open7"></span></span>.</p>
+
+        <div class="example" data-li-yorke="true">
+          <p class="example-title">A theorem about what exists, not about what an ordinary start does</p>
+          <p>Tien-Yien Li and James Yorke proved in <span class="num" data-unitless="true">1975</span> that a rule with an orbit of period three has orbits of every period, alongside orbits that never repeat. “Period three implies chaos” is the title of their paper. The theorem is about orbits that <em>exist</em>. Inside the period-three window those other orbits are there, but they repel: an ordinary start settles onto the attracting three-cycle, whose exponent is negative. The window is an island of order in a sea of chaos, and Li and Yorke's theorem does not say otherwise.</p>
+        </div>
+
+        <h3>The exponent through the dial</h3>
+
+        <p data-exponent="true">Module 11 measured how much a rule stretches by the Lyapunov exponent: the average of <span class="num" data-unitless="true">ln|f′|</span> along the orbit, once the first steps have been thrown away. On a cycle that average is exact: the logarithm of the size of the product of the slopes around the cycle, divided by the period. Where the orbit never settles it has to be measured on a long run. Through the dial it reads:</p>
+
+        <div class="example" data-exponent-table="true">
+          <p class="example-title">Example: the exponent at six dial values</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-exp-rows="true">
+              <thead>
+                <tr>
+                  <th>Dial value <span class="num" data-unitless="true">r</span></th>
+                  <th class="r">Lyapunov exponent <span class="num" data-unitless="true">λ</span></th>
+                  <th>What the orbit does</th>
+                  <th>How <span class="num" data-unitless="true">λ</span> is found</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-exp-row="3.2">
+                  <td><span class="num" data-unitless="true">3.2</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="exponentCycle(3.2)" data-calc-digits="4" data-exp-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">settles onto a two-cycle</td>
+                  <td class="wrap">exactly, around the cycle</td>
+                </tr>
+                <tr data-exp-row="3.5">
+                  <td><span class="num" data-unitless="true">3.5</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="exponentCycle(3.5)" data-calc-digits="4" data-exp-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">settles onto a four-cycle</td>
+                  <td class="wrap">exactly, around the cycle</td>
+                </tr>
+                <tr data-exp-row="3.6">
+                  <td><span class="num" data-unitless="true">3.6</span></td>
+                  <td class="r">≈ <span class="num" data-unitless="true"><span data-calc="exponent(3.6)" data-calc-digits="3" data-exp-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">chaotic, in two bands</td>
+                  <td class="wrap">measured on a long run</td>
+                </tr>
+                <tr data-exp-row="3.7">
+                  <td><span class="num" data-unitless="true">3.7</span></td>
+                  <td class="r">≈ <span class="num" data-unitless="true"><span data-calc="exponent(3.7)" data-calc-digits="3" data-exp-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">chaotic</td>
+                  <td class="wrap">measured on a long run</td>
+                </tr>
+                <tr data-exp-row="3.9">
+                  <td><span class="num" data-unitless="true">3.9</span></td>
+                  <td class="r">≈ <span class="num" data-unitless="true"><span data-calc="exponent(3.9)" data-calc-digits="3" data-exp-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">chaotic</td>
+                  <td class="wrap">measured on a long run</td>
+                </tr>
+                <tr data-exp-row="4">
+                  <td><span class="num" data-unitless="true">4</span></td>
+                  <td class="r"><span class="num" data-unitless="true"><span data-calc="ln(2)" data-calc-digits="4" data-exp-cell="lambda"></span></span> per step</td>
+                  <td class="wrap">chaotic over the whole range</td>
+                  <td class="wrap">exactly: <span class="num" data-unitless="true">ln 2</span>, because a change of variable turns the map into the doubling map</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p data-exp-zero="true">Three dial values deserve care. At a <em>doubling value</em> the slopes around the cycle multiply to exactly <span class="num" data-unitless="true">−1</span>, so the exponent is exactly <span class="num" data-unitless="true">0</span>. One cycle hands over to the next there, and on either side of such a value the exponent is negative. At <span class="num" data-unitless="true">r = 2</span>, and again at <span class="num" data-unitless="true"><span data-calc="superstableR(1)" data-calc-digits="6" data-exp-cell="r1"></span></span> (which is <span class="num" data-unitless="true">1 + √5</span>), a cycle passes through <span class="num" data-unitless="true">x = 0.5</span>, the top of the hump, where one of its slopes is <span class="num" data-unitless="true">0</span>. One term of the average is then <span class="num" data-unitless="true">ln 0</span>, and no number of finite terms can average it away: the exponent is <em>minus infinity</em>, not a large negative number. The same is true at one dial value for every later cycle of the cascade. A computer asked to average the terms along the orbit will print something large and negative that depends on how far it ran. That is a reading of the computer's orbit, not the exponent, so the lab prints <span class="num" data-unitless="true">−∞</span> there, and prints <span class="num" data-unitless="true">0</span> at a doubling value, instead of a finite number as if it were exact.</p>
+
+        <h3>Sensitive dependence</h3>
+
+        <p data-sensitive="true">A positive exponent means that two starts a tiny distance apart fly apart. At <span class="num" data-unitless="true">r = 4</span> the gap between two orbits from <span class="num" data-unitless="true">0.3</span> grows on average by <span class="num" data-unitless="true">ln 2</span> per step in logarithm: it doubles at every step, though only on average. How long a gap stays small decides how long any forecast holds:</p>
+
+        <div class="example" data-sens-table="true">
+          <p class="example-title">Example: how many steps a finer start buys at <span class="num" data-unitless="true">r = 4</span></p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head" data-sens-rows="true">
+              <thead>
+                <tr>
+                  <th>Starting gap</th>
+                  <th class="r">First step with the gap past <span class="num" data-unitless="true">0.1</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-sens-row="3">
+                  <td><span class="num" data-unitless="true">10⁻³</span></td>
+                  <td class="r"><span class="num" data-count="true"><span data-calc="sensStep(10^(-3))" data-sens-cell="step"></span> steps</span></td>
+                </tr>
+                <tr data-sens-row="6">
+                  <td><span class="num" data-unitless="true">10⁻⁶</span></td>
+                  <td class="r"><span class="num" data-count="true"><span data-calc="sensStep(10^(-6))" data-sens-cell="step"></span> steps</span></td>
+                </tr>
+                <tr data-sens-row="9">
+                  <td><span class="num" data-unitless="true">10⁻⁹</span></td>
+                  <td class="r"><span class="num" data-count="true"><span data-calc="sensStep(10^(-9))" data-sens-cell="step"></span> steps</span></td>
+                </tr>
+                <tr data-sens-row="12">
+                  <td><span class="num" data-unitless="true">10⁻¹²</span></td>
+                  <td class="r"><span class="num" data-count="true"><span data-calc="sensStep(10^(-12))" data-sens-cell="step"></span> steps</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p>Each start is recorded a thousand times more exactly than the last, and buys about ten more steps: <span class="num" data-unitless="true"><span data-calc="sensStep(10^(-6)) - sensStep(10^(-3))" data-calc-digits="2"></span></span>, <span class="num" data-unitless="true"><span data-calc="sensStep(10^(-9)) - sensStep(10^(-6))" data-calc-digits="2"></span></span> and <span class="num" data-unitless="true"><span data-calc="sensStep(10^(-12)) - sensStep(10^(-9))" data-calc-digits="2"></span></span>. On average a thousandfold better record buys <span class="num" data-unitless="true">ln 1000 ÷ ln 2 ≈ <span data-calc="stepsPerTen(ln(2)) * 3" data-calc-digits="2"></span></span> steps, so a tenfold better one buys about <span class="num" data-unitless="true"><span data-calc="stepsPerTen(ln(2))" data-calc-digits="2"></span></span>. No measurement, however fine, buys a long forecast. Module 11 drew the consequence, and this module keeps to it: no number on this page offers the n-th value of a chaotic orbit past about <span class="num" data-unitless="true">30 steps</span> as <em>the</em> value. The steps above are counts of steps, which are stable; the orbit's values beyond them are not.</p>
+
+        <h3>Chaotic is not random</h3>
+
+        <p data-not-random="true">The rule is deterministic: it has no chance in it, and the same start always gives the same orbit, step for step, on every run. What cannot be had is the long forecast of <em>where the orbit is</em>. In detail the orbit is unpredictable; and yet the long-run <em>shares</em> are predictable. At <span class="num" data-unitless="true">r = 4</span> an ordinary orbit spends a fixed share of its time below any level <span class="num" data-unitless="true">x</span>: the share is <span class="num" data-unitless="true">(2 ÷ π) arcsin √x</span>. So it spends <span class="num"><span data-calc="100 * shareOutside(0.1)" data-calc-digits="4" data-not-random-cell="share"></span>%</span> of its time below <span class="num" data-unitless="true">0.1</span> or above <span class="num" data-unitless="true">0.9</span>: a tenth of the range at each end, so a fifth of the range takes about two fifths of its time. Counted along two million steps of one orbit from <span class="num" data-unitless="true">0.3</span>, the share is <span class="num"><span data-calc="100 * (shareSim(0, 0.1) + shareSim(0.9, 1))" data-calc-digits="4" data-not-random-cell="counted"></span>%</span>. The orbit cannot be predicted in detail and can be predicted in the aggregate.</p>
+
+        <div class="example" data-bands="true">
+          <p class="example-title">Example: chaos with a gap in it, at <span class="num" data-unitless="true">r = 3.6</span></p>
+          <p>At <span class="num" data-unitless="true">r = 3.6</span> the exponent is positive, so the orbit is chaotic; it never repeats. It is not spread over the whole range. From <span class="num" data-unitless="true">0.3</span>, after the first thousand steps, its values run from <span class="num" data-unitless="true"><span data-calc="bandLow()" data-calc-digits="4" data-bands-cell="low"></span></span> to <span class="num" data-unitless="true"><span data-calc="bandGapLow()" data-calc-digits="4" data-bands-cell="gaplow"></span></span> in one band and from <span class="num" data-unitless="true"><span data-calc="bandGapHigh()" data-calc-digits="4" data-bands-cell="gaphigh"></span></span> to <span class="num" data-unitless="true"><span data-calc="bandHigh()" data-calc-digits="4" data-bands-cell="high"></span></span> in another, hopping between them and never entering the gap between. The gap is a relic of the cascade: the bands are the two halves of the two-cycle that doubled, and they merge only at a larger dial value. Chaos is not patternlessness.</p>
+        </div>
+
+        <h3>A computer can fake order</h3>
+
+        <p data-fake="true">Module 05 met a very simple chaotic rule, the doubling map <span class="num" data-unitless="true">x ← 2x mod 1</span>: double, and drop the integer part. In binary it shifts the digits one place left. The decimal <span class="num" data-unitless="true">0.3</span> is <span class="num" data-unitless="true"><span data-calc="binaryOf(3, 10, 12)" data-fake-cell="bits"></span>…</span>, repeating for ever, so its true orbit goes round four values for ever (<span class="num" data-unitless="true"><span data-calc="trueDouble(3, 10, 1)" data-calc-digits="2" data-fake-cell="t1"></span> → <span data-calc="trueDouble(3, 10, 2)" data-calc-digits="2" data-fake-cell="t2"></span> → <span data-calc="trueDouble(3, 10, 3)" data-calc-digits="2" data-fake-cell="t3"></span> → <span data-calc="trueDouble(3, 10, 4)" data-calc-digits="2" data-fake-cell="t4"></span></span>) and never reaches zero. A computer does not hold <span class="num" data-unitless="true">0.3</span>. It stores the nearest binary fraction, which ends after a finite number of digits: shifting it left enough times leaves nothing. Carried out in double precision, <span class="num" data-unitless="true">x ← 2x mod 1</span> started from <span class="num" data-unitless="true">0.3</span> reaches exactly <span class="num" data-unitless="true">0</span> at step <span class="num" data-count="true"><span data-calc="doubleZero(0.3)" data-fake-cell="zero"></span></span> and stays there for ever. The computer shows the orbit settling onto <span class="num" data-unitless="true">0</span>, a fixed point that repels, and the true orbit never reaches it. This is an effect of binary storage, not sensitive dependence: the orbit ran out of digits.</p>
+
+        <p>Module 05's box shows this map's four-step cycle reached from <span class="num" data-unitless="true">0.1</span>, which is right for the decimal. The computer's orbit from the stored <span class="num" data-unitless="true">0.1</span> reaches exactly <span class="num" data-unitless="true">0</span> at step <span class="num" data-count="true"><span data-calc="doubleZero(0.1)" data-fake-cell="zero1"></span></span>. The last panel of the playground shows both, and shows the difference between the computer's orbit and the true one. A chaotic orbit on a computer is always the computer's orbit, never quite the rule's.</p>
+
+        <h3>What the map is not</h3>
+
+        <p data-not-model="true">Two cautions. First, the map keeps every value between <span class="num" data-unitless="true">0</span> and <span class="num" data-unitless="true">1</span> only while <span class="num" data-unitless="true">r ≤ 4</span>. Past that its top stands above <span class="num" data-unitless="true">1</span>, and an ordinary start soon produces a value the map cannot bring back: at <span class="num" data-unitless="true">r = 4.1</span> an orbit from <span class="num" data-unitless="true">0.3</span> leaves at step <span class="num" data-count="true"><span data-calc="exitAt(4.1)" data-not-model-cell="exit1"></span></span>, and at <span class="num" data-unitless="true">r = 4.01</span> at step <span class="num" data-count="true"><span data-calc="exitAt(4.01)" data-not-model-cell="exit2"></span></span>. Second, the map is not a description of real animal populations, although it is often drawn as one. The biologist Robert May used it in a paper of <span class="num" data-unitless="true">1976</span> in <em>Nature</em>, “Simple mathematical models with very complicated dynamics”, to show what a simple rule can do, not what any particular population does. Real populations have ages, delays, weather and chance.</p>
+
+        <p>The credit goes to May for the demonstration (<span class="num" data-unitless="true">1976</span>), Li and Yorke for “period three implies chaos” (<span class="num" data-unitless="true">1975</span>), and Feigenbaum for the constant (<span class="num" data-unitless="true">1978</span>).</p>
+
+        <p>One dial, and a rule simple enough to write on a line. Up to <span class="num" data-unitless="true">r = 3</span> it settles; then cycles of twice the period take over, at values that pile up at about <span class="num" data-unitless="true"><span data-calc="pileUp()" data-calc-digits="7"></span></span>; past that, chaos, with windows of order, a predictable share of time in each part of the range, and a forecast that no finer measurement makes long. From here the path leaves single rules behind. Module 13 (game theory) takes up several agents at once, each with a rule that depends on the others: payoffs, best responses and Nash equilibria. Module 14 (networks &amp; power laws) asks how many parts connect, and what shape their connections take: hubs, growth and scale-free structure.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: adding up the gaps</summary>
+          <div class="deeper-body">
+            <p>If each gap were exactly <span class="num" data-unitless="true">δ</span> times the next, the total of all the gaps after a doubling value would be a geometric series: gap <span class="num" data-unitless="true">× (1 + 1 ÷ δ + 1 ÷ δ² + …) = gap × δ ÷ (δ − 1)</span>, so gap <span class="num" data-unitless="true">÷ (δ − 1)</span> beyond the last doubling value. The ratios are not exact, so this is an estimate, better the later the gap. From the last two doubling values, <span class="num" data-unitless="true"><span data-calc="doubling(5)" data-calc-digits="7"></span></span> and <span class="num" data-unitless="true"><span data-calc="doubling(6)" data-calc-digits="7"></span></span>, with the last measured ratio <span class="num" data-unitless="true"><span data-calc="gapRatio(4)" data-calc-digits="5"></span></span>, it gives <span class="num" data-unitless="true"><span data-calc="doubling(6) + (doubling(6) - doubling(5)) / (gapRatio(4) - 1)" data-calc-digits="7"></span></span>, the table's pile-up point. From the two before, with the ratio <span class="num" data-unitless="true"><span data-calc="gapRatio(3)" data-calc-digits="5"></span></span>, it gives <span class="num" data-unitless="true"><span data-calc="doubling(5) + (doubling(5) - doubling(4)) / (gapRatio(3) - 1)" data-calc-digits="7"></span></span>: the same to six decimals. From the second and third doubling values, with the ratio <span class="num" data-unitless="true"><span data-calc="gapRatio(1)" data-calc-digits="5"></span></span>, still far from the limit, it would give <span class="num" data-unitless="true"><span data-calc="doubling(3) + (doubling(3) - doubling(2)) / (gapRatio(1) - 1)" data-calc-digits="7"></span></span>, which is why the estimate is made from the last gap and not the first.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: where the share <span class="num" data-unitless="true">(2 ÷ π) arcsin √x</span> comes from</summary>
+          <div class="deeper-body">
+            <p>Put <span class="num" data-unitless="true">x = sin²(πu)</span>. Then <span class="num" data-unitless="true">4x(1 − x) = 4 sin²(πu) cos²(πu) = sin²(2πu)</span>, so in the variable <span class="num" data-unitless="true">u</span> the hump at <span class="num" data-unitless="true">r = 4</span> is the doubling map <span class="num" data-unitless="true">u ← 2u mod 1</span>, which shifts binary digits. An orbit with the usual run of digits spends equal time at every level of <span class="num" data-unitless="true">u</span>, and <span class="num" data-unitless="true">u</span> below a level corresponds to <span class="num" data-unitless="true">x</span> below <span class="num" data-unitless="true">sin²(πu)</span>: hence the share <span class="num" data-unitless="true">2u = (2 ÷ π) arcsin √x</span> once the two halves of the swing are counted. The same substitution is why the exponent at <span class="num" data-unitless="true">r = 4</span> is exactly <span class="num" data-unitless="true">ln 2</span>, the doubling map's own.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>A lab for the logistic map</h2>
+        <span class="secwhy">One dial, the cascade, the exponent, order against chance, a computer’s orbit</span>
+      </div>
+
+      <div class="prose">
+        <p>Switch between the five panels to see every claim above play out live: turn the dial and watch the cycle change; draw the bifurcation diagram and change how many steps it discards; read the exponent at any dial value, with exactly zero and minus infinity where they belong; count where a chaotic orbit spends its time; and watch two orbits part company while a computer’s doubling map runs out of digits.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="dial" aria-pressed="true">One dial, one orbit</button>
+            <button type="button" data-lab="cascade" aria-pressed="false">The cascade</button>
+            <button type="button" data-lab="exponent" aria-pressed="false">The exponent</button>
+            <button type="button" data-lab="pattern" aria-pressed="false">Not random</button>
+            <button type="button" data-lab="fake" aria-pressed="false">A computer’s orbit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: one dial, one orbit -->
+      <div class="stage-wrap" data-lab-stage="dial">
+        <div class="stage">
+          <canvas id="lab-dial-series" aria-label="The values the hump produces from a chosen start at a chosen dial value, step by step. A dashed line marks the fixed point."></canvas>
+          <p class="stage-caption">Top: the values the hump produces from the start you choose, for the first sixty steps. The dashed line marks the fixed point. Past a doubling value the values settle onto a cycle of twice the period; past the pile-up point they may never repeat. Here x is a share of a ceiling, a pure number.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-dial-web" aria-label="The same orbit as a cobweb: the hump and the diagonal, with the orbit bouncing between them."></canvas>
+          <p class="stage-caption">Bottom: the same orbit as a cobweb. Dark is the rule and the dashed diagonal; orange is the orbit, going across to the rule and over to the diagonal, again and again. Where the rule crosses the diagonal is the fixed point; whether the orbit closes in on it is read off the slope there.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the dial, <span class="num" data-unitless="true">r</span></span><span class="num" data-unitless="true"><span id="lab-dial-rval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the start</span><span class="num" data-unitless="true"><span id="lab-dial-startval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">fixed point besides zero, <span class="num" data-unitless="true">x*</span></span><span class="num" data-unitless="true"><span id="lab-dial-fixed"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the slope there</span><span class="num" data-unitless="true"><span id="lab-dial-slope"></span></span></div>
+          <div class="mix-read"><span class="mix-k">what this dial value means</span><span class="num" data-unitless="true"><span id="lab-dial-band"></span></span></div>
+          <div class="mix-read"><span class="mix-k">period the orbit settles onto, from this start</span><span class="num" data-count="true"><span id="lab-dial-period"></span> <span id="lab-dial-period-unit">steps per cycle</span></span></div>
+          <div class="mix-read"><span class="mix-k">steps thrown away before the period is read</span><span class="num" data-count="true"><span id="lab-dial-discarded"></span> <span id="lab-dial-discarded-unit">steps</span></span></div>
+          <div class="mix-read" id="lab-dial-exitrow"><span class="mix-k">first step with a value outside the range zero to one</span><span class="num" data-count="true"><span id="lab-dial-exit"></span> <span id="lab-dial-exit-unit">steps</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Dial controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-dial-r">Dial <span class="num" data-unitless="true">r</span>: <span id="lab-dial-r-val" class="num" data-unitless="true">3.2</span></label>
+            <input type="range" id="lab-dial-r" min="2" max="4.2" step="0.005" value="3.2">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-dial-start">Start: <span id="lab-dial-start-val" class="num" data-unitless="true">0.3</span></label>
+            <input type="range" id="lab-dial-start" min="0.05" max="0.95" step="0.05" value="0.3">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-dial-stops-label">Jump the dial to</span>
+            <div class="opseg" id="lab-dial-stops"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: the cascade -->
+      <div class="stage-wrap" data-lab-stage="cascade" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-cascade" aria-label="The bifurcation diagram: for each dial value, the values an orbit takes after the first steps are thrown away."></canvas>
+          <p class="stage-caption">The bifurcation diagram. Each column is one dial value: an orbit is run from <span class="num" data-unitless="true">0.3</span>, the first steps are thrown away, and the values that follow are drawn. Only what attracts appears. Thin lines mark the doubling values. Change how many steps are thrown away and watch the columns near <span class="num" data-unitless="true">r = 3</span> narrow without ever becoming the single point that is the truth.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the stretch of dial drawn</span><span class="num" data-unitless="true"><span id="lab-cascade-range"></span></span></div>
+          <div class="mix-read"><span class="mix-k">steps thrown away in each column</span><span class="num" data-count="true"><span id="lab-cascade-skipval"></span> <span id="lab-cascade-skipval-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">values kept in each column</span><span class="num" data-count="true"><span id="lab-cascade-kept"></span> <span id="lab-cascade-kept-unit">values</span></span></div>
+          <div class="mix-read"><span class="mix-k">columns drawn</span><span class="num" data-count="true"><span id="lab-cascade-cols"></span> <span id="lab-cascade-cols-unit">columns</span></span></div>
+          <div class="mix-read"><span class="mix-k">at <span class="num" data-unitless="true">r = 3</span>, two successive values this far apart after the discarded steps</span><span class="num" data-unitless="true"><span id="lab-cascade-test"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Cascade controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-cascade-range-label">Stretch of dial</span>
+            <div class="opseg" role="group" aria-labelledby="lab-cascade-range-label">
+              <button type="button" data-cascade-range="0" aria-pressed="true"><span class="num" data-unitless="true">2.5 to 4</span></button>
+              <button type="button" data-cascade-range="1" aria-pressed="false"><span class="num" data-unitless="true">2.9 to 3.6</span></button>
+              <button type="button" data-cascade-range="2" aria-pressed="false"><span class="num" data-unitless="true">3.4 to 3.575</span></button>
+              <button type="button" data-cascade-range="3" aria-pressed="false"><span class="num" data-unitless="true">3.54 to 3.5705</span></button>
+              <button type="button" data-cascade-range="4" aria-pressed="false"><span class="num" data-unitless="true">3.82 to 3.86</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-cascade-skip">Steps thrown away: <span id="lab-cascade-skip-val" class="num" data-count="true">100 steps</span></label>
+            <input type="range" id="lab-cascade-skip" min="0" max="6" step="1" value="2">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: the exponent -->
+      <div class="stage-wrap" data-lab-stage="exponent" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-exp" aria-label="The Lyapunov exponent of the hump against the dial, from 2 to 4. It is negative on cycles, touches zero at each doubling value and is positive where the orbit is chaotic."></canvas>
+          <p class="stage-caption">The Lyapunov exponent against the dial. It is the exact average around a cycle wherever the orbit settles, and a reading from a long run where it does not. Dots mark the doubling values, where it is exactly <span class="num" data-unitless="true">0</span>. Where a cycle passes through the top of the hump the exponent is minus infinity; the curve runs off the bottom there, and the reading below prints <span class="num" data-unitless="true">−∞</span>, not a large negative number. The dashed line is the dial value chosen.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the dial, <span class="num" data-unitless="true">r</span></span><span class="num" data-unitless="true"><span id="lab-exp-rval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the orbit there</span><span class="num" data-unitless="true"><span id="lab-exp-kind"></span></span></div>
+          <div class="mix-read"><span class="mix-k">Lyapunov exponent <span class="num" data-unitless="true">λ</span></span><span class="num"><span id="lab-exp-lambda"></span> <span id="lab-exp-lambda-unit">per step</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Exponent controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-exp-r">Dial <span class="num" data-unitless="true">r</span>: <span id="lab-exp-r-val" class="num" data-unitless="true">3.6</span></label>
+            <input type="range" id="lab-exp-r" min="2" max="4" step="0.001" value="3.6">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-exp-stops-label">Jump the dial to</span>
+            <div class="opseg" id="lab-exp-stops"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: chaotic is not random -->
+      <div class="stage-wrap" data-lab-stage="pattern" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-pattern" aria-label="A histogram of where one chaotic orbit spends its time, in twenty bins, with the predicted share drawn as a line."></canvas>
+          <p class="stage-caption">Where one orbit spends its time: twenty bins, each a twentieth of the range, with the share of steps that fall in it. At <span class="num" data-unitless="true">r = 4</span> the dark line is the share predicted for each bin: what <span class="num" data-unitless="true">(2 ÷ π) arcsin √x</span>, the share of time spent below <span class="num" data-unitless="true">x</span>, gains from the bin’s left edge to its right. At <span class="num" data-unitless="true">r = 3.6</span> the orbit is chaotic and leaves a gap that it never enters.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">the dial, <span class="num" data-unitless="true">r</span></span><span class="num" data-unitless="true"><span id="lab-pattern-rval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">time spent below <span class="num" data-unitless="true">0.1</span> or above <span class="num" data-unitless="true">0.9</span>, counted</span><span class="num"><span id="lab-pattern-outside"></span> <span id="lab-pattern-outside-unit">%</span></span></div>
+          <div class="mix-read" id="lab-pattern-modelrow"><span class="mix-k">the same share by the formula <span class="num" data-unitless="true">(2 ÷ π) arcsin √x</span></span><span class="num"><span id="lab-pattern-model"></span> <span id="lab-pattern-model-unit">%</span></span></div>
+          <div class="mix-read" id="lab-pattern-bandsrow"><span class="mix-k">a gap the orbit never enters, from</span><span class="num" data-unitless="true"><span id="lab-pattern-bands"></span></span></div>
+          <div class="mix-read"><span class="mix-k">the same start run twice</span><span class="num" data-unitless="true"><span id="lab-pattern-twice"></span></span></div>
+          <div class="mix-read"><span class="mix-k">two starts <span class="num" data-unitless="true">10⁻⁹</span> apart are more than <span class="num" data-unitless="true">0.01</span> apart after</span><span class="num" data-count="true"><span id="lab-pattern-apart"></span> <span id="lab-pattern-apart-unit">steps</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Pattern controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-pattern-r-label">Dial value</span>
+            <div class="opseg" role="group" aria-labelledby="lab-pattern-r-label">
+              <button type="button" data-pattern-r="4" aria-pressed="true"><span class="num" data-unitless="true">r = 4</span></button>
+              <button type="button" data-pattern-r="3.9" aria-pressed="false"><span class="num" data-unitless="true">r = 3.9</span></button>
+              <button type="button" data-pattern-r="3.6" aria-pressed="false"><span class="num" data-unitless="true">r = 3.6</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: a computer's orbit -->
+      <div class="stage-wrap" data-lab-stage="fake" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-fake-gap" aria-label="The gap between two orbits of the hump at r = 4 that start a tiny distance apart, on a logarithmic scale, over sixty steps."></canvas>
+          <p class="stage-caption">Top: the gap between two orbits at <span class="num" data-unitless="true">r = 4</span>, one from <span class="num" data-unitless="true">0.3</span> and one from a start a tiny distance away, on a logarithmic scale. The gap climbs in a straight line, doubling on average at every step, until it is as wide as the whole range. A start recorded ten times more exactly climbs from ten times lower, and buys only a few more steps.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-fake-double" aria-label="The doubling map from a start written with one decimal: the computer's orbit in double precision, and the true orbit of that decimal."></canvas>
+          <p class="stage-caption">Bottom: the doubling map <span class="num" data-unitless="true">x ← 2x mod 1</span> from a start written with one decimal. Orange is the computer’s orbit, in double precision; it lands on exactly <span class="num" data-unitless="true">0</span> and stays there. Dark is the true orbit of that decimal, a four-cycle that never reaches zero. No value of a chaotic orbit past about <span class="num" data-unitless="true">30 steps</span> is quoted anywhere on this page as the orbit’s value.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">starting gap between the two orbits</span><span class="num" data-unitless="true"><span id="lab-fake-gapval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">first step with the gap past <span class="num" data-unitless="true">0.1</span></span><span class="num" data-count="true"><span id="lab-fake-pass"></span> <span id="lab-fake-pass-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">steps a gap takes to grow ten times larger, on average</span><span class="num" data-count="true"><span id="lab-fake-ten"></span> <span id="lab-fake-ten-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">the start of the doubling map</span><span class="num" data-unitless="true"><span id="lab-fake-startval"></span></span></div>
+          <div class="mix-read"><span class="mix-k">step at which the computer’s value is exactly <span class="num" data-unitless="true">0</span></span><span class="num" data-count="true"><span id="lab-fake-zero"></span> <span id="lab-fake-zero-unit">steps</span></span></div>
+          <div class="mix-read"><span class="mix-k">the true orbit of that decimal: four values, repeating</span><span class="num" data-unitless="true"><span id="lab-fake-four"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Computer orbit controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-fake-gap-label">Starting gap</span>
+            <div class="opseg" role="group" aria-labelledby="lab-fake-gap-label">
+              <button type="button" data-fake-gap="0.001" aria-pressed="false"><span class="num" data-unitless="true">10⁻³</span></button>
+              <button type="button" data-fake-gap="0.000001" aria-pressed="false"><span class="num" data-unitless="true">10⁻⁶</span></button>
+              <button type="button" data-fake-gap="0.000000001" aria-pressed="true"><span class="num" data-unitless="true">10⁻⁹</span></button>
+              <button type="button" data-fake-gap="0.000000000001" aria-pressed="false"><span class="num" data-unitless="true">10⁻¹²</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-fake-start-label">Start of the doubling map, written with one decimal</span>
+            <div class="opseg" role="group" aria-labelledby="lab-fake-start-label">
+              <button type="button" data-fake-start="1" aria-pressed="false"><span class="num" data-unitless="true">0.1</span></button>
+              <button type="button" data-fake-start="2" aria-pressed="false"><span class="num" data-unitless="true">0.2</span></button>
+              <button type="button" data-fake-start="3" aria-pressed="true"><span class="num" data-unitless="true">0.3</span></button>
+              <button type="button" data-fake-start="4" aria-pressed="false"><span class="num" data-unitless="true">0.4</span></button>
+              <button type="button" data-fake-start="6" aria-pressed="false"><span class="num" data-unitless="true">0.6</span></button>
+              <button type="button" data-fake-start="7" aria-pressed="false"><span class="num" data-unitless="true">0.7</span></button>
+              <button type="button" data-fake-start="8" aria-pressed="false"><span class="num" data-unitless="true">0.8</span></button>
+              <button type="button" data-fake-start="9" aria-pressed="false"><span class="num" data-unitless="true">0.9</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num" data-unitless="true">ln(2)</span>, <span class="num" data-unitless="true">0.1 ÷ 0.4961</span>, <span class="num" data-unitless="true">(3.544090 − 3.449490) ÷ 3.6687</span>. Give a quantity with its units in mind and a pure number as a plain number, and answer the word problems with a short phrase such as <em>period <span class="num" data-unitless="true">2</span></em>, <em>negative</em> or <em>it is chaotic</em>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

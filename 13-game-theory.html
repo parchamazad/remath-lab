@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Game theory: payoff tables, best responses, the prisoner's dilemma, Nash equilibria, populations, repeated games and tournaments. With three interactive panels and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Game theory | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/13-game-theory">
+  <meta property="og:title" content="Game theory | Remath Lab">
+  <meta property="og:description" content="Game theory: payoff tables, best responses, the prisoner's dilemma, Nash equilibria, populations, repeated games and tournaments. With three interactive panels and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/13-game-theory">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m13.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you can average with weights, find where two lines cross, multiply independent chances and repeat a rule twice, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Choosing when others choose too</h2>
+        <span class="secwhy">About twenty minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">In module 07 (probability &amp; expected value) the dice did not care what you did. Here the other side does. A <strong>game</strong> is any situation where what you get depends on what others choose as well as on your own choice: prices, penalty kicks, who washes up. This module gives you one table to write such a situation down, one test for when nobody wants to move, and three ways to see what happens when the choices are made again and again.</p>
+
+        <h3>A game is a table</h3>
+
+        <p>Two players are enough to start. <strong>Row</strong> picks a row of the table and <strong>Column</strong> picks a column, at the same time and without talking. Each cell then holds two <strong>payoffs</strong>: Row’s first, Column’s second. More is always better, and points stand for whatever each player cares about.</p>
+
+        <p>Read the table one player at a time. Fix the other player’s choice, and ask which of your own pays more against it. That is your <strong>best response</strong> to that choice. The other player’s payoffs do not come into it.</p>
+
+        <div class="example" data-game="dilemma">
+          <p class="example-title">Example: the prisoner’s dilemma</p>
+          <p>Two players each cooperate or defect. Here is what each earns.</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head gt-small" data-game-table="dilemma">
+              <thead><tr><th scope="col">Row’s points, Column’s points</th><th scope="col">cooperate</th><th scope="col">defect</th></tr></thead>
+              <tbody><tr><th scope="row">cooperate</th><td><span class="num" data-unitless="true">3, 3</span></td><td><span class="num" data-unitless="true">0, 5</span></td></tr><tr><th scope="row">defect</th><td><span class="num" data-unitless="true">5, 0</span></td><td><span class="num" data-unitless="true">1, 1</span></td></tr></tbody>
+            </table>
+          </div>
+          <p>Take Row’s side. If Column cooperates, defecting pays Row <span class="num">5 points</span> against <span class="num">3 points</span>. If Column defects, defecting pays <span class="num">1 point</span> against <span class="num">0 points</span>. Defecting is better either way, and the table looks the same from Column’s side. So both defect and earn <span class="num">1 point</span> each, although both would have earned <span class="num">3 points</span> by cooperating.</p>
+        </div>
+
+        <p>A strategy that pays strictly more than another whatever the other player does is said to be <strong>strictly dominant</strong> over it. In the dilemma that settles everything. It also shows the sting of the whole subject: each player does the best thing for themselves, nobody makes a mistake, and both end up worse off. Merrill Flood and Melvin Dresher tried the game out in <span class="num" data-unitless="true">1950</span>; Albert Tucker gave it the story of the two prisoners.</p>
+
+        <h3>Where nobody wants to move</h3>
+
+        <p>Most games have no dominant strategy: what is best for you turns on what the other does. Then look for a cell where <em>both</em> players are already playing a best response. Neither gains by switching alone, so nothing pushes the pair away from it. That is a <strong>Nash equilibrium</strong>.</p>
+
+        <div class="example" data-game="stag">
+          <p class="example-title">Example: the stag hunt</p>
+          <p>Two hunters can go after a stag, which takes both of them, or a hare, which either can catch alone.</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head gt-small" data-game-table="stag">
+              <thead><tr><th scope="col">Row’s points, Column’s points</th><th scope="col">stag</th><th scope="col">hare</th></tr></thead>
+              <tbody><tr><th scope="row">stag</th><td><span class="num" data-unitless="true">4, 4</span></td><td><span class="num" data-unitless="true">0, 3</span></td></tr><tr><th scope="row">hare</th><td><span class="num" data-unitless="true">3, 0</span></td><td><span class="num" data-unitless="true">3, 3</span></td></tr></tbody>
+            </table>
+          </div>
+          <p>Against stag the best response is stag: <span class="num">4 points</span> beat <span class="num">3 points</span>. Against hare it is hare: <span class="num">3 points</span> beat <span class="num">0 points</span>. So both <em>stag, stag</em> and <em>hare, hare</em> are equilibria. The first pays both players more. The second is safer: a hare hunter never goes home with nothing.</p>
+        </div>
+
+        <p>Three things follow, and each is easy to get wrong. A game may have more than one equilibrium. An equilibrium need not be good for anyone: the dilemma’s only one is the cell that both would leave together, if they could. And the test is about moving <em>alone</em>; it says nothing about how two players find the same cell.</p>
+
+        <h3>When any fixed choice can be exploited</h3>
+
+        <p>In <strong>matching pennies</strong> each player shows heads or tails. Row wins a point from Column if they match, and Column wins a point from Row if they do not. In every cell the loser would rather have switched, so no cell is an equilibrium. Whatever you always do, the other can use.</p>
+
+        <p>The way out is to be unpredictable on purpose: a <strong>mixed strategy</strong> plays each choice with a set probability. Against a mix, a choice is worth its expected value from module 07 (probability &amp; expected value), its long-run average payoff. If your opponent’s two choices were worth different amounts, they would drop the worse one. So in a mixed equilibrium <strong>your mix makes the other player indifferent</strong>, and theirs does the same to you.</p>
+
+        <div class="example" data-game="pennies">
+          <p class="example-title">Example: raise the prize, and the wrong player changes</p>
+          <p>Make one match pay Row more: <span class="num">3 points</span> for a match on heads instead of <span class="num">1 point</span>. Column’s payoffs stay as they were.</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head gt-small" data-game-table="pennies">
+              <thead><tr><th scope="col">Row’s points, Column’s points</th><th scope="col">heads</th><th scope="col">tails</th></tr></thead>
+              <tbody><tr><th scope="row">heads</th><td><span class="num" data-unitless="true">3, −1</span></td><td><span class="num" data-unitless="true">−1, 1</span></td></tr><tr><th scope="row">tails</th><td><span class="num" data-unitless="true">−1, 1</span></td><td><span class="num" data-unitless="true">1, −1</span></td></tr></tbody>
+            </table>
+          </div>
+          <p>Let Column play heads with probability <span class="num" data-unitless="true">q</span>. Heads then pays Row <span class="num" data-unitless="true">3q − (1 − q)</span> and tails pays <span class="num" data-unitless="true">−q + (1 − q)</span>. These are equal at <span class="num" data-unitless="true">q = 1 ÷ 3</span>, about <span class="num" data-count="true"><span data-calc="gtMixCol(3, -1, -1, 1)" data-calc-digits="4"></span></span>; with the old prize it was <span class="num" data-count="true"><span data-calc="gtMixCol(1, -1, -1, 1)" data-calc-digits="4"></span></span>. Row’s own mix comes from Column’s payoffs, which did not change, so Row still plays heads with probability <span class="num" data-count="true"><span data-calc="gtMixRow(-1, 1, 1, -1)" data-calc-digits="4"></span></span>.</p>
+          <p>The bigger prize goes to Row, yet it is Column who plays differently, showing heads less often. Row does gain: from <span class="num"><span data-calc="1*1/2 - 1*1/2" data-calc-digits="4"></span> points</span> a round on average to <span class="num"><span data-calc="3*1/3 - 1*2/3" data-calc-digits="4"></span> points</span>.</p>
+        </div>
+
+        <p>In <span class="num" data-unitless="true">1950</span> John Nash proved that this always works. <strong>Every game with finitely many players and choices has at least one equilibrium, once mixing is allowed.</strong> It may be a single cell, several, a mix, or some of each.</p>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: ties, and equilibria that fill a range</summary>
+          <div class="deeper-body">
+            <p>The recipe “make the other player indifferent” assumes that no two payoffs tie where it matters. With a tie, a player may be content with any mix at all over a whole range of the other’s mixes, and the equilibria then form a line of points rather than a few separate ones. The finder in the playground therefore does not use the recipe. It works out where each choice is a best response, and keeps every pair of mixes in which both players are content.</p>
+            <p>Without ties, a two-by-two game has either one equilibrium or three. With three, two are cells and one is a mix, as in the stag hunt: stag with probability <span class="num" data-count="true"><span data-calc="gtMixRow(4, 3, 0, 3)" data-calc-digits="4"></span></span> for each hunter.</p>
+          </div>
+        </details>
+
+        <h3>Many players, adjusting</h3>
+
+        <p>So far every game was played once, by two players. Now let a crowd play, over and over. Picture a large population in which everyone plays one strategy and meets others at random. A strategy that earns more than average spreads, because its players are copied or have more offspring; one that earns less shrinks. The rule is one line:</p>
+
+        <p><span class="num" data-unitless="true">next share = share × its payoff ÷ the average payoff</span></p>
+
+        <p>That is a rule repeated again and again, as in module 05 (sequences &amp; iteration), and the questions are the same: where does it stop, and does it come back after a nudge? It stops wherever everyone present earns the same.</p>
+
+        <div class="example" data-share-table="true">
+          <p class="example-title">Example: the stag hunt, played by a crowd</p>
+          <p>Say a share <span class="num" data-unitless="true">x</span> hunts stag. A stag hunter averages <span class="num" data-unitless="true">4x</span> points and a hare hunter <span class="num">3 points</span>, so they earn the same at <span class="num" data-unitless="true">x = 3 ÷ 4</span>, which is <span class="num"><span data-calc="100*gtEven(4, 0, 3, 3)" data-calc-digits="4"></span>%</span>. Start a little below that and a little above it; the shares are rounded to four digits:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head">
+              <thead><tr><th>Share hunting stag</th><th class="r">Starting below</th><th class="r">Starting above</th></tr></thead>
+              <tbody>
+                <tr><td>at the start</td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.7, 0)" data-calc-digits="4"></span>%</span></td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.8, 0)" data-calc-digits="4"></span>%</span></td></tr>
+                <tr><td>after one generation</td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.7, 1)" data-calc-digits="4"></span>%</span></td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.8, 1)" data-calc-digits="4"></span>%</span></td></tr>
+                <tr><td>after five generations</td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.7, 5)" data-calc-digits="4"></span>%</span></td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.8, 5)" data-calc-digits="4"></span>%</span></td></tr>
+                <tr><td>after ten generations</td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.7, 10)" data-calc-digits="4"></span>%</span></td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.8, 10)" data-calc-digits="4"></span>%</span></td></tr>
+                <tr><td>after twenty generations</td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.7, 20)" data-calc-digits="4"></span>%</span></td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.8, 20)" data-calc-digits="4"></span>%</span></td></tr>
+                <tr><td>after forty generations</td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.7, 40)" data-calc-digits="4"></span>%</span></td><td class="r"><span class="num"><span data-calc="100*gtShare(4, 0, 3, 3, 0.8, 40)" data-calc-digits="4"></span>%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The balance point is there in both runs, and neither goes to it. It is a <strong>tipping point</strong>: a small push decides which way the whole crowd goes.</p>
+        </div>
+
+        <p>The opposite happens when it pays to be rare. In the <strong>hawk–dove game</strong> two animals meet over food: hawks fight for it, doves share it or give way. Among doves a hawk does splendidly; among hawks it is mostly injured. While hawks are scarcer than a certain share they earn more and grow; past that share the doves do. So the crowd moves to a mix from either side and returns after a nudge. In that mix neither type is better, only equally good.</p>
+
+        <h3>The same game, again tomorrow</h3>
+
+        <p>One round of the dilemma is bleak. Repetition changes it, because today’s defection can be answered tomorrow. Suppose that after every round there is another with probability <span class="num" data-unitless="true">w</span>, and that both players use <strong>grim trigger</strong>: cooperate until the other defects, then defect for ever. Write <span class="num" data-unitless="true">T</span> for the points of a lone defector, <span class="num" data-unitless="true">R</span> for two cooperators, <span class="num" data-unitless="true">P</span> for two defectors and <span class="num" data-unitless="true">S</span> for a lone cooperator: here <span class="num" data-unitless="true">5, 3, 1, 0</span>.</p>
+
+        <p>Staying loyal is worth <span class="num" data-unitless="true">R + wR + w²R + …</span>, which adds up to <span class="num" data-unitless="true">R ÷ (1 − w)</span>. Defecting wins <span class="num" data-unitless="true">T</span> once and <span class="num" data-unitless="true">P</span> from then on. Loyalty is at least as good when</p>
+
+        <p><span class="num" data-unitless="true">w ≥ (T − R) ÷ (T − P)</span></p>
+
+        <p>With these points that is <span class="num" data-count="true"><span data-calc="gtGrim(5, 3, 1)" data-calc-digits="4"></span></span>: another round must be at least as likely as not. <strong>Tit for tat</strong>, which cooperates first and then copies the other’s last move, is more forgiving, so it needs more: another round with probability at least <span class="num" data-unitless="true">2 ÷ 3</span>, about <span class="num" data-count="true"><span data-calc="gtTit(5, 3, 1, 0)" data-calc-digits="4"></span></span>. Below that it pays to defect and make up by turns.</p>
+
+        <p>Cooperation is then <em>an</em> equilibrium, not the only one. Two players who always defect are also in equilibrium, however likely another round is. And the unknown end matters. If both know which round is the last, defecting is best in it; then nothing done in the round before can be rewarded, so defecting is best there too, and so on back to the first.</p>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why tit for tat needs a longer future</summary>
+          <div class="deeper-body">
+            <p>There are two ways to exploit a partner who plays tit for tat. Defecting for ever fails when <span class="num" data-unitless="true">w ≥ (T − R) ÷ (T − P)</span>, as with grim trigger. Defecting and cooperating by turns earns <span class="num" data-unitless="true">T, S, T, S, …</span>, and fails when <span class="num" data-unitless="true">T + wS ≤ R + wR</span>, that is when <span class="num" data-unitless="true">w ≥ (T − R) ÷ (R − S)</span>. Tit for tat needs both. Grim trigger never forgives, so the second plan does not work against it.</p>
+            <p>The repeated dilemma also needs <span class="num" data-unitless="true">2R &gt; T + S</span>. Otherwise two players would do better by taking turns to exploit each other than by cooperating every time. Here <span class="num" data-unitless="true">2 × 3 = 6</span>, which is more than <span class="num" data-unitless="true">5 + 0 = 5</span>.</p>
+          </div>
+        </details>
+
+        <h3>A tournament, and why its winner is no champion</h3>
+
+        <p>Around <span class="num" data-unitless="true">1980</span> the political scientist Robert Axelrod invited experts to send in programs for the repeated dilemma. In all, <span class="num" data-count="true">14</span> entries and a random program met in matches of <span class="num">200 rounds</span>. The winner was the simplest rule sent in, tit for tat, from Anatol Rapoport. Axelrod published the result and asked again. This time <span class="num" data-count="true">62</span> entries came, and tit for tat won again.</p>
+
+        <p>That is a remarkable result, and it is often retold as “tit for tat is the best strategy”. It is not. Tit for tat never scores more than its partner in a match without slips: it can only draw or lose by a little. It wins tournaments by getting on well with many others, so its place depends on who the others are.</p>
+
+        <div class="example" data-tournament-table="true">
+          <p class="example-title">Example: eight programs, three tournaments</p>
+          <p>Each program meets every program, a copy of itself included. The table gives its average points a round. In the last column one move in a hundred slips and comes out as its opposite.</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head">
+              <thead><tr><th>Program</th><th>What it does</th><th class="r"><span class="num">5 rounds</span></th><th class="r"><span class="num">200 rounds</span></th><th class="r"><span class="num">200 rounds</span>, with slips</th></tr></thead>
+              <tbody>
+                <tr><td>always cooperate</td><td class="wrap">cooperates in every round</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(1, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(1, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(1, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>always defect</td><td class="wrap">defects in every round</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(2, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(2, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(2, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>tit for tat</td><td class="wrap">cooperates first, then copies the other’s last move</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(3, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(3, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(3, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>grim trigger</td><td class="wrap">cooperates until the other defects once, then defects for ever</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(4, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(4, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(4, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>tit for two tats</td><td class="wrap">defects only after two defections in a row</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(5, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(5, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(5, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>generous tit for tat</td><td class="wrap">like tit for tat, but forgives a defection one time in three</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(6, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(6, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(6, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>win-stay, lose-shift</td><td class="wrap">repeats its move after a good result (<span class="num" data-unitless="true">5</span> or <span class="num" data-unitless="true">3</span> points) and changes it after a bad one (<span class="num" data-unitless="true">1</span> or <span class="num" data-unitless="true">0</span>)</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(7, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(7, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(7, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+                <tr><td>coin flip</td><td class="wrap">cooperates half the time, at random</td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(8, 255, 5, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(8, 255, 200, 0)" data-calc-digits="4"></span></span></td><td class="r"><span class="num" data-count="true"><span data-calc="gtAverage(8, 255, 200, 0.01)" data-calc-digits="4"></span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The same eight programs give three different winners: <strong><span data-calc="gtWinner(255, 5, 0)"></span></strong> in short matches, <strong><span data-calc="gtWinner(255, 200, 0)"></span></strong> in long ones, and <strong><span data-calc="gtWinner(255, 200, 0.01)"></span></strong> once moves slip. Leave out grim trigger and the coin flip, and the winner of the long matches is <strong><span data-calc="gtWinner(119, 200, 0)"></span></strong>.</p>
+        </div>
+
+        <p>Slips are what hurt. Take matches of <span class="num">200 rounds</span> again. Two players using tit for tat, with no slips, earn <span class="num"><span data-calc="gtMatch(3, 3, 200, 0)" data-calc-digits="4"></span> points per round</span> each. With one move in a hundred slipping they earn <span class="num"><span data-calc="gtMatch(3, 3, 200, 0.01)" data-calc-digits="4"></span> points per round</span>, because a single slip echoes back and forth between them. Two grim triggers fall to <span class="num"><span data-calc="gtMatch(4, 4, 200, 0.01)" data-calc-digits="4"></span> points per round</span>: one slip, and it is over. The programs that forgive hardly notice: two playing generous tit for tat still earn <span class="num"><span data-calc="gtMatch(6, 6, 200, 0.01)" data-calc-digits="4"></span> points per round</span> each.</p>
+
+        <p>These programs do not count rounds, so none of them can use the argument about a known last round. That is a limit on the programs, not a refutation of the argument.</p>
+
+        <h3>What to carry forward</h3>
+
+        <p>Mark the best responses, and look for the place where both players are content. Expect it to exist, perhaps as a mix; do not expect it to be unique, fair or good. When play repeats, the future can hold up what one round cannot. In every game here, anyone could meet anyone. Real players meet their neighbours, and some have far more neighbours than others: module 14 (networks &amp; power laws) is about that structure, its hubs and its growth.</p>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The game arena</h2>
+        <span class="secwhy">One table, a crowd, a tournament</span>
+      </div>
+
+      <div class="prose">
+        <p>Three panels, one for each question. Type any payoffs and see every equilibrium of the game. Let a crowd follow its payoffs and find the tipping points. Then choose which programs enter a tournament, how long the matches last and how often a move slips, and watch the winner change.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="table" aria-pressed="true">One table</button>
+            <button type="button" data-lab="crowd" aria-pressed="false">A crowd</button>
+            <button type="button" data-lab="arena" aria-pressed="false">A tournament</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: an editable two-by-two game -->
+      <div class="stage-wrap" data-lab-stage="table">
+        <div class="controls" style="margin-bottom: var(--gap-sm);">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-table-games-label">Start from a known game</span>
+            <div class="opseg" role="group" aria-labelledby="lab-table-games-label">
+              <button type="button" data-table-game="dilemma" aria-pressed="false">Prisoner’s dilemma</button>
+              <button type="button" data-table-game="stag" aria-pressed="false">Stag hunt</button>
+              <button type="button" data-table-game="hawk" aria-pressed="false">Hawk–dove</button>
+              <button type="button" data-table-game="pennies" aria-pressed="false">Matching pennies</button>
+              <button type="button" data-table-game="tie" aria-pressed="false">A game with a tie</button>
+            </div>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl gt-arena">
+            <caption class="stage-caption">In each cell, Row’s points come first and Column’s second. Type whole numbers from <span class="num" data-unitless="true">−20</span> to <span class="num" data-unitless="true">20</span>. “Best” marks a best response; a cell with both marks is an equilibrium.</caption>
+            <thead><tr><td></td><th scope="col">Column: Left</th><th scope="col">Column: Right</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Row: Top</th><td id="lab-table-cell-00">
+                    <span class="gt-pair">
+                      <span class="gt-side"><input type="number" id="lab-table-a00" min="-20" max="20" step="1" value="4" aria-label="Row’s points at Top, Left"><span class="gt-mark" id="lab-table-ma00"></span></span>
+                      <span class="gt-side"><input type="number" id="lab-table-b00" min="-20" max="20" step="1" value="4" aria-label="Column’s points at Top, Left"><span class="gt-mark" id="lab-table-mb00"></span></span>
+                    </span>
+                    <span class="gt-note" id="lab-table-note-00"></span>
+                  </td><td id="lab-table-cell-01">
+                    <span class="gt-pair">
+                      <span class="gt-side"><input type="number" id="lab-table-a01" min="-20" max="20" step="1" value="0" aria-label="Row’s points at Top, Right"><span class="gt-mark" id="lab-table-ma01"></span></span>
+                      <span class="gt-side"><input type="number" id="lab-table-b01" min="-20" max="20" step="1" value="3" aria-label="Column’s points at Top, Right"><span class="gt-mark" id="lab-table-mb01"></span></span>
+                    </span>
+                    <span class="gt-note" id="lab-table-note-01"></span>
+                  </td></tr>
+              <tr><th scope="row">Row: Bottom</th><td id="lab-table-cell-10">
+                    <span class="gt-pair">
+                      <span class="gt-side"><input type="number" id="lab-table-a10" min="-20" max="20" step="1" value="3" aria-label="Row’s points at Bottom, Left"><span class="gt-mark" id="lab-table-ma10"></span></span>
+                      <span class="gt-side"><input type="number" id="lab-table-b10" min="-20" max="20" step="1" value="0" aria-label="Column’s points at Bottom, Left"><span class="gt-mark" id="lab-table-mb10"></span></span>
+                    </span>
+                    <span class="gt-note" id="lab-table-note-10"></span>
+                  </td><td id="lab-table-cell-11">
+                    <span class="gt-pair">
+                      <span class="gt-side"><input type="number" id="lab-table-a11" min="-20" max="20" step="1" value="3" aria-label="Row’s points at Bottom, Right"><span class="gt-mark" id="lab-table-ma11"></span></span>
+                      <span class="gt-side"><input type="number" id="lab-table-b11" min="-20" max="20" step="1" value="3" aria-label="Column’s points at Bottom, Right"><span class="gt-mark" id="lab-table-mb11"></span></span>
+                    </span>
+                    <span class="gt-note" id="lab-table-note-11"></span>
+                  </td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-table-map" aria-label="Each player’s best response to every mix of the other. Equilibria are where the two lines meet."></canvas>
+          <p class="stage-caption">Across: how often Column plays Left. Up: how often Row plays Top. The dark line is Row’s best response to each mix of Column; the dashed orange line is Column’s best response to each mix of Row. Where the lines meet, both are content: every meeting point is an equilibrium, and the corners are the four cells.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">equilibria without mixing</span><span class="num" data-unitless="true"><span id="lab-table-pure"></span></span></div>
+          <div class="mix-read"><span class="mix-k">mixed equilibrium</span><span class="num" data-unitless="true"><span id="lab-table-mixed"></span></span></div>
+          <div class="mix-read"><span class="mix-k">Row’s expected payoff in the mix</span><span class="num"><span id="lab-table-va"></span> <span id="lab-table-va-unit">points</span></span></div>
+          <div class="mix-read"><span class="mix-k">Column’s expected payoff in the mix</span><span class="num"><span id="lab-table-vb"></span> <span id="lab-table-vb-unit">points</span></span></div>
+          <div class="mix-read"><span class="mix-k">strictly dominant strategies</span><span class="num" data-unitless="true"><span id="lab-table-dominant"></span></span></div>
+          <div class="mix-read"><span class="mix-k">taking turns to reply, so far</span><span class="num" data-unitless="true"><span id="lab-table-path"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Taking turns">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-table-turns-label">Take turns to play a best response</span>
+            <div class="opseg" role="group" aria-labelledby="lab-table-turns-label">
+              <button type="button" id="lab-table-next">Next move</button>
+              <button type="button" id="lab-table-reset">Start again</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-table-start-label">Start from the cell</span>
+            <div class="opseg" role="group" aria-labelledby="lab-table-start-label">
+              <button type="button" data-table-start="00" aria-pressed="false">Top–Left</button>
+              <button type="button" data-table-start="01" aria-pressed="true">Top–Right</button>
+              <button type="button" data-table-start="10" aria-pressed="false">Bottom–Left</button>
+              <button type="button" data-table-start="11" aria-pressed="false">Bottom–Right</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: a population that follows its payoffs -->
+      <div class="stage-wrap" data-lab-stage="crowd" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-crowd-run" aria-label="The share of the crowd playing strategy A, generation by generation."></canvas>
+          <p class="stage-caption">Top: the share of the crowd playing A over forty generations. The orange line starts where you set it; the pale lines start elsewhere, for comparison. The dashed line, when there is one, is the share at which A and B earn the same.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-crowd-pay" aria-label="What A and B each earn on average, for every share of A in the crowd."></canvas>
+          <p class="stage-caption">Bottom: what each strategy earns on average, for every share of A. Dark is A and dashed orange is B. Where A’s line is higher, A grows. Where the lines cross, both earn the same.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">share of A at the start</span><span class="num"><span id="lab-crowd-now"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">share of A after one generation</span><span class="num"><span id="lab-crowd-one"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">share of A after forty generations</span><span class="num"><span id="lab-crowd-end"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">share at which A and B earn the same</span><span class="num"><span id="lab-crowd-even"></span><span id="lab-crowd-even-unit">%</span></span></div>
+          <div class="mix-read"><span class="mix-k">what this game does to a crowd</span><span class="num" data-unitless="true"><span id="lab-crowd-kind"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Crowd controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-crowd-games-label">Start from a known game</span>
+            <div class="opseg" role="group" aria-labelledby="lab-crowd-games-label">
+              <button type="button" data-crowd-game="stag" aria-pressed="true">Stag hunt (A hunts stag)</button>
+              <button type="button" data-crowd-game="hawk" aria-pressed="false">Hawk–dove (A is the hawk)</button>
+              <button type="button" data-crowd-game="dilemma" aria-pressed="false">Prisoner’s dilemma (A cooperates)</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-crowd-start">A’s share at the start: <span class="num"><span id="lab-crowd-start-val">70</span>%</span></label>
+            <input type="range" id="lab-crowd-start" min="1" max="99" step="1" value="70">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-crowd-aa">Points to A, meeting A: <span class="num" data-unitless="true"><span id="lab-crowd-aa-val">4</span></span></label>
+            <input type="range" id="lab-crowd-aa" min="0" max="10" step="1" value="4">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-crowd-ab">Points to A, meeting B: <span class="num" data-unitless="true"><span id="lab-crowd-ab-val">0</span></span></label>
+            <input type="range" id="lab-crowd-ab" min="0" max="10" step="1" value="0">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-crowd-ba">Points to B, meeting A: <span class="num" data-unitless="true"><span id="lab-crowd-ba-val">3</span></span></label>
+            <input type="range" id="lab-crowd-ba" min="0" max="10" step="1" value="3">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-crowd-bb">Points to B, meeting B: <span class="num" data-unitless="true"><span id="lab-crowd-bb-val">3</span></span></label>
+            <input type="range" id="lab-crowd-bb" min="0" max="10" step="1" value="3">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: the tournament -->
+      <div class="stage-wrap" data-lab-stage="arena" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-arena-table" aria-label="The standings: each program’s average points per round, best first."></canvas>
+          <p class="stage-caption">Top: the standings. Each bar is a program’s average points per round, over matches with every program entered and with a copy of itself. The averages are worked out exactly, not sampled.</p>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-arena-grid" aria-label="Average points per round of each program against each other program."></canvas>
+          <p class="stage-caption">Bottom: who earns what against whom. Each row is a program, numbered in the order of the standings; each column is its opponent, numbered the same way. The darker the square, the more the program at the left earns.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">first place</span><span class="num" data-unitless="true"><span id="lab-arena-winner"></span></span></div>
+          <div class="mix-read"><span class="mix-k">its average</span><span class="num"><span id="lab-arena-top"></span> points per round</span></div>
+          <div class="mix-read"><span class="mix-k">last place</span><span class="num" data-unitless="true"><span id="lab-arena-last"></span></span></div>
+          <div class="mix-read"><span class="mix-k">its average</span><span class="num"><span id="lab-arena-low"></span> points per round</span></div>
+          <div class="mix-read"><span class="mix-k">place of tit for tat</span><span class="num" data-unitless="true"><span id="lab-arena-tit"></span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Tournament controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-arena-runs-label">The three tournaments of the table above</span>
+            <div class="opseg" role="group" aria-labelledby="lab-arena-runs-label">
+              <button type="button" data-arena-run="short" aria-pressed="false">Short matches</button>
+              <button type="button" data-arena-run="long" aria-pressed="true">Long matches</button>
+              <button type="button" data-arena-run="slips" aria-pressed="false">Long matches, with slips</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-arena-field-label">Programs entered, at least two</span>
+            <div class="opseg" role="group" aria-labelledby="lab-arena-field-label">
+              <button type="button" data-arena-program="0" aria-pressed="true">Always cooperate</button>
+              <button type="button" data-arena-program="1" aria-pressed="true">Always defect</button>
+              <button type="button" data-arena-program="2" aria-pressed="true">Tit for tat</button>
+              <button type="button" data-arena-program="3" aria-pressed="true">Grim trigger</button>
+              <button type="button" data-arena-program="4" aria-pressed="true">Tit for two tats</button>
+              <button type="button" data-arena-program="5" aria-pressed="true">Generous tit for tat</button>
+              <button type="button" data-arena-program="6" aria-pressed="true">Win-stay, lose-shift</button>
+              <button type="button" data-arena-program="7" aria-pressed="true">Coin flip</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-arena-rounds">Rounds in a match: <span class="num" data-unitless="true"><span id="lab-arena-rounds-val">200</span></span></label>
+            <input type="range" id="lab-arena-rounds" min="1" max="200" step="1" value="200">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-arena-slip">Chance that a move slips: <span class="num"><span id="lab-arena-slip-val">0</span>%</span></label>
+            <input type="range" id="lab-arena-slip" min="0" max="20" step="1" value="0">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num" data-unitless="true">2/7</span>, <span class="num" data-unitless="true">0.3 × 4 + 0.7 × 9</span>, <span class="num" data-unitless="true">5 + 12 × 1</span>. A probability may be a fraction or a decimal. Answer the word problems with a short phrase such as <em>top left</em>, <em>it depends</em> or <em>red takes over</em>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

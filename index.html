@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fourteen interactive maths modules, from arithmetic to chaos theory, game theory and networks. Works offline, and your browser computes every answer.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Remath Lab: from counting to chaos</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/">
+  <meta property="og:title" content="Remath Lab: from counting to chaos">
+  <meta property="og:description" content="Fourteen interactive maths modules, from arithmetic to chaos theory, game theory and networks. Works offline, and your browser computes every answer.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>From counting to chaos, one step at a time.</h1>
+        <p class="deck">Fourteen short modules to refresh the maths you once knew and take it further. Each one has something to play with and problems to solve.</p>
+      </div>
+      <div class="why">
+        <h2>Why I made this</h2>
+        <p>I got too comfortable letting AI do my calculations. I stopped checking them, and after a while I found myself far from maths. I made this to keep my mind active.</p>
+        <p>I’m a curious researcher, not a mathematician. I built it with the help of several AI models and a lot of auditing, and I’m sharing it for anyone with the same interest.</p>
+        <p>No mathematician has reviewed it yet. If you find a mistake, please write to <a href="mailto:contact@parchamazad.com">contact@parchamazad.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="path" aria-label="The module path">
+      <div id="path-mount" style="position: relative;"></div>
+      <p class="path-note">Hover over a module to see what it builds on. Your progress is kept in this browser only.</p>
+    </section>
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take the path.</p></noscript>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      MPUI.chrome({});
+      MPUI.map(document.getElementById('path-mount'));
+    });
+  </script>
+</body>
+</html>

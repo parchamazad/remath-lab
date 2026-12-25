@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exponentials and logarithms: constant multiplicative growth, doubling time and half-life, the rule of 70, and the logarithm as the inverse of the exponential. With an interactive growth race and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Exponentials &amp; logarithms | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/04-exponentials">
+  <meta property="og:title" content="Exponentials &amp; logarithms | Remath Lab">
+  <meta property="og:description" content="Exponentials and logarithms: constant multiplicative growth, doubling time and half-life, the rule of 70, and the logarithm as the inverse of the exponential. With an interactive growth race and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/04-exponentials">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m04.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you already know doubling times and logarithms, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Multiplying at every step</h2>
+        <span class="secwhy">About six minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 02 compounded percentages, and module 03 drew rules as lines. This module applies the same multiplier again and again, once every period. That is <strong>exponential</strong> growth if the multiplier is above one, and decay if it is below. Interest, populations and epidemics all follow this pattern for a while.</p>
+
+        <p>A linear rule <em>adds</em> the same amount every step (module 03's slope); an exponential <em>multiplies</em> by the same factor every step. Start both at <span class="num">100</span>: the line adds <span class="num">100</span> a round, and the exponential multiplies by <span class="num">1.5</span>. The line leads at first, and then the exponential overtakes it.</p>
+
+        <div class="example">
+          <p class="example-title">Example: the race, with a crossover</p>
+          <p>After <span class="num">3</span> rounds the line is ahead: <span class="num">100 + 100 × 3 = <span data-calc="100 + 100*3"></span></span> against <span class="num">100 × 1.5<sup>3</sup> = <span data-calc="100 * 1.5^3"></span></span>. At round <span class="num">4</span> the exponential passes it: <span class="num"><span data-calc="100 + 100*4"></span></span> for the line against <span class="num"><span data-calc="100 * 1.5^4"></span></span>. From there the gap only grows. The useful question about an exponential is how many periods it takes to double.</p>
+        </div>
+
+        <p>Multiplying by <span class="num">1/2</span> every period gives a <strong>half-life</strong>. Negative exponents go back in time, <span class="num">2<sup>−3</sup> = <span data-calc="2^-3"></span></span>, and fractional exponents fill in the curve between the doublings: <span class="num">2<sup>0.5</sup> = <span data-calc="2^0.5" data-calc-digits="4"></span></span>.</p>
+
+        <p>A shortcut for planning: the doubling time is about <span class="num">70</span> divided by the percent growth per period. At <span class="num">7%</span> a year that is <span class="num">70 ÷ 7 = <span data-calc="70 / 7"></span></span> periods, and the exact count is <span data-calc="ln(2)/ln(1.07)" data-calc-digits="3"></span>.</p>
+
+        <p>The inverse of the exponential is the <strong>logarithm</strong>. <span class="num">log2(8) = <span data-calc="log(8, 2)"></span></span> tells you how many twos to multiply together to make eight. It counts doublings. A billion is <span data-calc="log(1000000000, 2)" data-calc-digits="3"></span> doublings up from one, or about thirty. Every "how many times must it multiply?" question is answered by a logarithm, and module 14's power laws use the same counting.</p>
+
+        <p>Two rules make logarithms useful. Multiplication becomes addition: <span class="num">log(a·b) = log a + log b</span>, because the doublings of a product are the doublings of its parts, added up: <span class="num">log2(8 · 32) = <span data-calc="log(8*32, 2)"></span> = <span data-calc="log(8, 2)"></span> + <span data-calc="log(32, 2)"></span></span>. And exponents come down: <span class="num">log2(2<sup>20</sup>) = <span data-calc="log(2^20, 2)"></span></span>, twenty doublings, read straight off the exponent. These two rules are why a power law becomes a straight line on log-log axes (module 14).</p>
+
+        <p>Plot the race on a log scale, where equal steps mean equal <em>multipliers</em>, and the exponential becomes a straight line. Its slope is the logarithm of the growth factor. That matches the growth rate itself only when the rate is small, because then <span class="num">ln(1 + r) ≈ r</span>, the approximation behind the rule of seventy. The playground has a button that switches the scale.</p>
+
+        <p>Real growth does not stay exponential for ever, because it runs out of room. A better model multiplies the growth by the room left. Start at a tenth of the room with growth rate <span class="num">1.9</span> per period: <span class="num">x<sub>1</sub> = <span data-calc="1.9*0.1*(1-0.1)" data-calc-digits="3"></span></span>, then <span class="num">x<sub>2</sub> = <span data-calc="1.9*0.171*(1-0.171)" data-calc-digits="3"></span></span>, <span class="num">x<sub>3</sub> = <span data-calc="1.9*0.269*(1-0.269)" data-calc-digits="3"></span></span>. The values take off, then flatten as the room runs out. That is an S-curve, and it settles at <span data-calc="1 - 1/1.9" data-calc-digits="3"></span>. The rule behind it is the logistic map, <span class="num">r·x(1 − x)</span>, with its dial at <span class="num">r = 1.9</span>. Turn the dial past <span class="num">3</span> and the values oscillate instead of settling; past about <span class="num">3.57</span> chaos begins. Module 12 turns that dial. Module 10 (feedback and epidemics) meets the same S-shape, with susceptible people as the room.</p>
+
+        <p>The playground races a line against an exponential, on a linear or a log scale. After that, module 05 repeats rules of every kind.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the number e</summary>
+          <div class="deeper-body">
+            <p>Split a <span class="num">100%</span> annual raise into <span class="num">n</span> equal parts and compound each: <span class="num">(1 + 1/n)<sup>n</sup></span>. At <span class="num">n = 10</span>: <span data-calc="(1 + 1/10)^10" data-calc-digits="3"></span>; at <span class="num">n = 100</span>: <span data-calc="(1 + 1/100)^100" data-calc-digits="3"></span>; at <span class="num">n = 10000</span>: <span data-calc="(1 + 1/10000)^10000" data-calc-digits="3"></span>. The values approach <span class="num">e = <span data-calc="exp(1)" data-calc-digits="4"></span></span>. Growth that compounds continuously is written with e, as in module 09 (rates of change).</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the rule of seventy and its limits</summary>
+          <div class="deeper-body">
+            <p>The <span class="num">70</span> comes from two facts. One is <span class="num">ln(2) ≈ 0.693 ≈ 70/100</span>. The other is <span class="num">ln(1 + r) ≈ r</span> when r is small. Together they give <span class="num">ln(2) ÷ ln(1 + r) ≈ ln(2)/r ≈ 0.70/r</span>. Here r is a fraction, <span class="num">0.07</span> for <span class="num">7%</span>; written as a percentage it is a hundred times larger, and <span class="num">0.70</span> becomes <span class="num">70</span>. The exact doubling time at <span class="num">r = 7%</span> is <span data-calc="ln(2)/ln(1.07)" data-calc-digits="4"></span>, against the shortcut's <span data-calc="70 / 7"></span>. That is close enough for a plan, but not for the accounts.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: two powers of ten that disagree</summary>
+          <div class="deeper-body">
+            <p>A programmer's thousand is <span class="num">2<sup>10</sup> = <span data-calc="2^10"></span></span>, which is <span data-calc="(2^10 - 10^3) / 10^3 * 100" data-calc-digits="2"></span>% more than <span class="num">10<sup>3</sup></span>. At <span class="num">2<sup>20</sup> = <span data-calc="2^20"></span></span> against <span class="num">10<sup>6</sup></span> the gap is wider, because it compounds too. If you remember <span class="num">2^10 ≈ 10^3</span>, you can turn powers of two into powers of ten in your head.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The growth race</h2>
+        <span class="secwhy">Adding against multiplying, on linear and log scales</span>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage">
+          <canvas id="gr-canvas" aria-label="Growth race: a linear rule and an exponential multiplier over twenty periods, togglable between linear and log scales."></canvas>
+          <p class="stage-caption">The grey line adds the same amount every period; the orange curve multiplies by the same factor. Toggle the log scale and the curve straightens: there, a constant multiplier draws a straight line whose slope is the logarithm of that multiplier. The dashed mark shows the first doubling.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">linear, final</span><span class="num" id="rd-lin"></span></div>
+          <div class="mix-read"><span class="mix-k">exponential, final</span><span class="num" id="rd-exp"></span></div>
+          <div class="mix-read"><span class="mix-k">doublings over the race</span><span class="num" id="rd-dbl"></span></div>
+          <div class="mix-read"><span class="mix-k">first doubling</span><span class="num" id="rd-cross"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Race controls">
+          <div class="ctl">
+            <label class="ctl-label" for="gr-m">Multiplier per period: <span id="gr-m-val" class="num">1.5</span></label>
+            <input type="range" id="gr-m" min="1.05" max="2" step="0.05" value="1.5">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="gr-s">Linear growth per period: <span id="gr-s-val" class="num">100</span></label>
+            <input type="range" id="gr-s" min="0" max="300" step="25" value="100">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="gr-scale-label">Scale</span>
+            <button type="button" class="btn btn--ghost" id="gr-log" aria-pressed="false">Toggle log scale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Nine practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answers can be expressions (<span class="num">2^10</span>, <span class="num">log(8, 2)</span>) or decimals. A <em>non-terminating</em> decimal must be rounded correctly: <span class="num">0.67</span> for two-thirds passes, <span class="num">0.6</span> does not. A decimal that ends must be exact: <span class="num">0.125</span>, not <span class="num">0.13</span>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

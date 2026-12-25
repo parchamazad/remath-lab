@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Networks and power laws: nodes, links and paths, random networks, small worlds, hubs, the friendship paradox, and what happens when nodes fail. With three interactive panels and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Networks &amp; power laws | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/14-networks">
+  <meta property="og:title" content="Networks &amp; power laws | Remath Lab">
+  <meta property="og:description" content="Networks and power laws: nodes, links and paths, random networks, small worlds, hubs, the friendship paradox, and what happens when nodes fail. With three interactive panels and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/14-networks">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m14.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you can count pairs, multiply independent chances, average from a table, follow a Pareto tail and answer “how many times must it multiply?”, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Who is joined to whom</h2>
+        <span class="secwhy">About twenty minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 13 (game theory) let anyone meet anyone. Real people, airports, web pages and proteins are choosier: each is joined to some others, and to most not at all. A <strong>network</strong> keeps only that, who is joined to whom. This last module asks what such a pattern looks like when simple rules build it, where hubs come from, and what happens when pieces of it fail.</p>
+
+        <h3>Dots and lines</h3>
+
+        <p>The dots are <strong>nodes</strong> and the lines are <strong>links</strong>. The number of links at a node is its <strong>degree</strong>. A <strong>path</strong> goes from node to node along links, and its length is its number of steps. A <strong>piece</strong> is a set of nodes that can all reach each other, together with nobody else.</p>
+
+        <div class="example" data-small-network="true">
+          <p class="example-title">Example: six nodes</p>
+          <svg class="net-fig" viewBox="0 0 370 180" role="img" aria-label="Six nodes, A to F. A is linked to B, C, D and E; B is also linked to C, and E to F."><line x1="150" y1="75" x2="70" y2="30"/><line x1="150" y1="75" x2="55" y2="115"/><line x1="150" y1="75" x2="165" y2="150"/><line x1="150" y1="75" x2="240" y2="60"/><line x1="70" y1="30" x2="55" y2="115"/><line x1="240" y1="60" x2="320" y2="95"/><circle cx="150" cy="75" r="15"/><text x="150" y="80">A</text><circle cx="70" cy="30" r="15"/><text x="70" y="35">B</text><circle cx="55" cy="115" r="15"/><text x="55" y="120">C</text><circle cx="165" cy="150" r="15"/><text x="165" y="155">D</text><circle cx="240" cy="60" r="15"/><text x="240" y="65">E</text><circle cx="320" cy="95" r="15"/><text x="320" y="100">F</text></svg>
+          <p>The links are A–B, A–C, A–D, A–E, B–C and E–F. A has <span class="num">4 links</span>; B, C and E have <span class="num">2 links</span> each; D and F have <span class="num">1 link</span> each. Those add up to <span class="num">4 + 3 × 2 + 2 × 1 = 12</span> links, which is twice the <span class="num">6 links</span> in the picture, because every link has two ends. Shared among <span class="num">6 nodes</span>, the average is <span class="num">12 ÷ 6 = 2</span> links.</p>
+          <p>The shortest path from D to F is D–A–E–F, <span class="num">3 steps</span>. Take A away and three pieces are left: B with C, E with F, and D alone.</p>
+        </div>
+
+        <p>So the average number of links per node is always <span class="num" data-unitless="true">2L ÷ n</span>, for <span class="num" data-unitless="true">L</span> links among <span class="num" data-unitless="true">n</span> nodes. The average hides a lot. What matters most in this module is how unequally the links are spread.</p>
+
+        <h3>Joined by chance</h3>
+
+        <p>Start with the simplest rule there is. Take <span class="num" data-unitless="true">n</span> nodes and toss the same biased coin for every pair: joined with probability <span class="num" data-unitless="true">p</span>, not joined otherwise. There are <span class="num" data-unitless="true">n(n − 1) ÷ 2</span> pairs, so <span class="num" data-unitless="true">p</span> times that many links are expected, and a node has <span class="num" data-unitless="true">c = p(n − 1)</span> links on average. The number at any one node is a count of independent successes, so it follows the binomial law of module 07 (probability &amp; expected value). Counts like that crowd around their average. With an average of <span class="num">4 links</span>, only <span class="num"><span data-calc="100 * netTail(1, 2, 10)" data-calc-digits="3"></span>%</span> of the nodes have <span class="num">10 links</span> or more. A network joined by chance has no hubs.</p>
+
+        <p>It has something else, though. Paul Erdős and Alfréd Rényi showed in <span class="num" data-unitless="true">1960</span> what happens as links are added. Below an average of <span class="num">1 link</span> per node there are only small pieces. Just above it, one <strong>giant piece</strong> holds a definite share of all the nodes, however large the network is.</p>
+
+        <div class="example">
+          <p class="example-title">Example: the giant piece appears</p>
+          <p>The share of nodes in the giant piece of a very large network joined by chance:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head net-table" data-giant-table="true">
+              <thead><tr><th>Links per node, on average</th><th class="r">In the giant piece</th></tr></thead>
+              <tbody>
+                <tr><td><span class="num" data-unitless="true">0.5</span></td><td class="r"><span class="num"><span data-calc="100 * netGiant(0.5)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num" data-unitless="true">1</span></td><td class="r"><span class="num"><span data-calc="100 * netGiant(1)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num" data-unitless="true">1.5</span></td><td class="r"><span class="num"><span data-calc="100 * netGiant(1.5)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num" data-unitless="true">2</span></td><td class="r"><span class="num"><span data-calc="100 * netGiant(2)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num" data-unitless="true">3</span></td><td class="r"><span class="num"><span data-calc="100 * netGiant(3)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num" data-unitless="true">4</span></td><td class="r"><span class="num"><span data-calc="100 * netGiant(4)" data-calc-digits="3"></span>%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>From <span class="num">1 link</span> to <span class="num">1.5 links</span> per node, the share goes from nothing to more than half.</p>
+        </div>
+
+        <p>Nobody decides that a giant piece should form. Each coin knows about two nodes only. It is a sudden change in the whole, made by small steps in the parts: the same surprise as in module 06 (cellular automata &amp; emergence), and the reason to think twice about any network that sits just below its threshold.</p>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: where the giant piece comes from, and an old friend</summary>
+          <div class="deeper-body">
+            <p>Let <span class="num" data-unitless="true">S</span> be the share of nodes in the giant piece. A node is outside it when none of its links leads there. Links fall by chance, <span class="num" data-unitless="true">c</span> per node, of which <span class="num" data-unitless="true">cS</span> on average lead into the giant piece, so none does with probability <span class="num" data-unitless="true">e<sup>−cS</sup></span>. Hence <span class="num" data-unitless="true">S = 1 − e<sup>−cS</sup></span>.</p>
+            <p><span class="num" data-unitless="true">S = 0</span> always solves it. A second solution appears exactly when <span class="num" data-unitless="true">c</span> passes <span class="num" data-unitless="true">1</span>. It is the equation for the final size of an epidemic in module 10 (feedback &amp; epidemics), with <span class="num" data-unitless="true">c</span> in the place of <span class="num" data-unitless="true">R₀</span>. That is no accident: an epidemic spreads along links, and takes off when each case makes more than one other.</p>
+          </div>
+        </details>
+
+        <h3>Short ways round</h3>
+
+        <p>People do not make friends by coin toss. Your friends mostly know each other, and mostly live nearby. That sounds like a recipe for a large world. Take a ring of <span class="num">500 nodes</span> in which each is linked to its <span class="num">2 neighbours</span> on either side. Many of your neighbours are linked to each other, but an average trip takes <span class="num"><span data-calc="netRing(500, 2)" data-calc-digits="3"></span> steps</span>.</p>
+
+        <p>Now swing a few links loose: let each keep one end and, with some small probability, move the other to a node chosen at random. Duncan Watts and Steven Strogatz tried this in <span class="num" data-unitless="true">1998</span>.</p>
+
+        <div class="example">
+          <p class="example-title">Example: a few shortcuts</p>
+          <p>Average steps between two nodes, over five simulated rings of <span class="num">500 nodes</span> for each row:</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head net-table" data-ring-table="true">
+              <thead><tr><th>Links swung to a random node</th><th class="r">Average steps</th></tr></thead>
+              <tbody>
+                <tr><td><span class="num">0%</span></td><td class="r"><span class="num"><span data-calc="netShort(0)" data-calc-digits="3"></span> steps</span></td></tr>
+                <tr><td><span class="num">1%</span></td><td class="r"><span class="num"><span data-calc="netShort(0.01)" data-calc-digits="3"></span> steps</span></td></tr>
+                <tr><td><span class="num">5%</span></td><td class="r"><span class="num"><span data-calc="netShort(0.05)" data-calc-digits="3"></span> steps</span></td></tr>
+                <tr><td><span class="num">10%</span></td><td class="r"><span class="num"><span data-calc="netShort(0.1)" data-calc-digits="3"></span> steps</span></td></tr>
+                <tr><td><span class="num">100%</span></td><td class="r"><span class="num"><span data-calc="netShort(1)" data-calc-digits="3"></span> steps</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>One link in a hundred is enough to cut the trip to about a third.</p>
+        </div>
+
+        <p>The reason is a logarithm (module 04, exponentials &amp; logarithms). If everyone has <span class="num" data-unitless="true">c</span> links that lead to new people, then <span class="num" data-unitless="true">c</span> people are one step away, about <span class="num" data-unitless="true">c²</span> are two steps away, and all <span class="num" data-unitless="true">n</span> are reached after about <span class="num" data-unitless="true">ln n ÷ ln c</span> steps. Suppose all eight billion of us had <span class="num">100 links</span> each, placed at random. Then it would take about <span class="num"><span data-calc="ln(8000000000) / ln(100)" data-calc-digits="2"></span> steps</span>. Real acquaintance is clustered, so this is a sketch and not a measurement. The best-known experiment is modest too: Jeffrey Travers and Stanley Milgram asked <span class="num">296 people</span> to pass a letter toward one target through acquaintances. <span class="num" data-unitless="true">64</span> of the letters arrived, through <span class="num" data-unitless="true">5.2</span> people in between on average; the others were never finished, and nobody can say how long those chains would have been.</p>
+
+        <h3>Grown, not drawn</h3>
+
+        <p>So far all the nodes were there from the start. Most networks grow: a new page links to pages that exist, a new airline route starts from an airport that exists. Albert-László Barabási and Réka Albert put two rules together in <span class="num" data-unitless="true">1999</span>.</p>
+
+        <ol>
+          <li><strong>Growth.</strong> Nodes arrive one at a time, and each brings <span class="num" data-unitless="true">m</span> links.</li>
+          <li><strong>Preference.</strong> A newcomer picks its partners with a chance proportional to the links they already have.</li>
+        </ol>
+
+        <p>This is the rich-get-richer rule of module 08 (normal &amp; heavy-tailed distributions), now with something to see. A node with twice the links gains new ones twice as fast. In a very large network grown this way, the share of nodes with at least <span class="num" data-unitless="true">k</span> links is</p>
+
+        <p><span class="num" data-unitless="true">m(m + 1) ÷ (k(k + 1))</span></p>
+
+        <p>For large <span class="num" data-unitless="true">k</span> that is close to a constant divided by <span class="num" data-unitless="true">k²</span>: a <strong>power tail</strong>, with the tail exponent <span class="num" data-unitless="true">α = 2</span> in the sense of module 08. Doubling <span class="num" data-unitless="true">k</span> divides the share by about <span class="num" data-unitless="true">4</span>, whether <span class="num" data-unitless="true">k</span> is ten or ten thousand. There is no typical size at which hubs stop, and that is what <strong>scale-free</strong> means.</p>
+
+        <div class="example">
+          <p class="example-title">Example: three rules, the same average</p>
+          <p>Three very large networks, each with <span class="num">4 links</span> per node on average. In the two that grow, a newcomer brings <span class="num">2 links</span>. The table gives the share of nodes with at least so many links.</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head net-table" data-tail-table="true">
+              <thead><tr><th>At least</th><th class="r">Joined by chance</th><th class="r">Grown, choosing at random</th><th class="r">Grown, preferring the well linked</th></tr></thead>
+              <tbody>
+                <tr><td><span class="num">5 links</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(1, 2, 5)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(2, 2, 5)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(3, 2, 5)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num">10 links</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(1, 2, 10)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(2, 2, 10)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(3, 2, 10)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num">20 links</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(1, 2, 20)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(2, 2, 20)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(3, 2, 20)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num">40 links</span></td><td class="r"><span class="num">under 0.000001%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(2, 2, 40)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netTail(3, 2, 40)" data-calc-digits="3"></span>%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>At <span class="num">5 links</span> the three differ by less than a factor of two. At <span class="num">40 links</span> the last still has more than one node in <span class="num" data-unitless="true">300</span>, and neither of the others has one in a million. In a finite network the hubs do end somewhere: with a thousand nodes, over twenty simulated networks of each kind, the best-linked node has <span class="num"><span data-calc="netMost(1)" data-calc-digits="3"></span> links</span> on average when joined by chance, <span class="num"><span data-calc="netMost(2)" data-calc-digits="3"></span> links</span> when grown at random, and <span class="num"><span data-calc="netMost(3)" data-calc-digits="3"></span> links</span> when grown with preference.</p>
+        </div>
+
+        <p>The middle column matters. Growth alone favours the old, but without preference its tail is exponential: every further link divides the share by the same factor, <span class="num" data-unitless="true">(m + 1) ÷ m</span>. It takes both rules to make large hubs.</p>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why the exponent is two</summary>
+          <div class="deeper-body">
+            <p>Say <span class="num" data-unitless="true">t</span> nodes have arrived. They carry about <span class="num" data-unitless="true">mt</span> links, so <span class="num" data-unitless="true">2mt</span> ends. A node with <span class="num" data-unitless="true">k</span> links receives each new link with probability <span class="num" data-unitless="true">k ÷ 2mt</span>, and <span class="num" data-unitless="true">m</span> arrive with every newcomer, so its rate of growth is <span class="num" data-unitless="true">k ÷ 2t</span>. The node that arrived as number <span class="num" data-unitless="true">i</span> started with <span class="num" data-unitless="true">m</span> links, and the solution is <span class="num" data-unitless="true">k = m√(t ÷ i)</span>: growth like a square root.</p>
+            <p>Turn it round. A node has at least <span class="num" data-unitless="true">k</span> links when it arrived before number <span class="num" data-unitless="true">t(m ÷ k)²</span>, and that is a share <span class="num" data-unitless="true">(m ÷ k)²</span> of all nodes. This ignores chance, so the constant is a little off, but the exponent is right.</p>
+            <p>Be careful when you read elsewhere: many authors quote the exponent for having <em>exactly</em> <span class="num" data-unitless="true">k</span> links, which is one larger. Their <span class="num" data-unitless="true">3</span> and our <span class="num" data-unitless="true">2</span> describe the same network.</p>
+          </div>
+        </details>
+
+        <h3>A straight line is not a proof</h3>
+
+        <p>On log–log paper a power tail is a straight line, and for a while straight lines were found nearly everywhere. Module 08 gave the warning: over a short range many curves look straight. Anna Broido and Aaron Clauset tested nearly a thousand networks from biology, technology and society in <span class="num" data-unitless="true">2019</span>. Strong evidence of a power tail was rare, and for most of the networks a log-normal tail fitted as well or better.</p>
+
+        <p>So keep two claims apart. Many real networks have <strong>hubs</strong>: a few nodes with far more links than the average. That is plain to see. That their tail is a <strong>power law</strong> is a much stronger claim and needs a test. And even a true power tail does not show that preference made it, since other rules can end in the same curve.</p>
+
+        <h3>Your friends have more friends than you</h3>
+
+        <p>Pick a person at random, and then pick a link at random and look at who is at its end. The second way finds well-linked people more often, because they sit at more ends: a node with <span class="num" data-unitless="true">k</span> links is found <span class="num" data-unitless="true">k</span> times as often as a node with one. On average, then, the node at the end of a link has <span class="num" data-unitless="true">(sum of k²) ÷ (sum of k)</span> links, and that is more than the plain average unless all nodes have equally many.</p>
+
+        <p>In the small network above, the plain average is <span class="num">2 links</span>, and the average at the end of a link is <span class="num">(4² + 3 × 2² + 2 × 1²) ÷ 12 = 2.5</span> links. Scott Feld described this in <span class="num" data-unitless="true">1991</span> as the reason why most people have fewer friends than their friends have. It has a practical side. To reach a hub in a network nobody has mapped, ask people at random to name a friend.</p>
+
+        <h3>Losing a node</h3>
+
+        <p>Things break. Suppose nodes fail, and their links go with them. How much still hangs together? That depends on <em>which</em> nodes.</p>
+
+        <div class="example">
+          <p class="example-title">Example: at random, or hubs first</p>
+          <p>Networks of <span class="num">1000 nodes</span> with about <span class="num">4 links</span> per node, joined by chance or grown with preference. Nodes are lost at random (“any”), or in order of the links they had at the start (“hubs first”). The table gives the largest piece left, as a share of the original <span class="num">1000 nodes</span>, averaged over twenty simulated networks of each kind.</p>
+          <div class="tbl-wrap">
+            <table class="tbl wrap-head net-table" data-loss-table="true">
+              <thead><tr><th>Nodes lost</th><th class="r">Preference, any</th><th class="r">Preference, hubs first</th><th class="r">Chance, any</th><th class="r">Chance, hubs first</th></tr></thead>
+              <tbody>
+                <tr><td><span class="num">5%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 0, 0.05)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 1, 0.05)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 0, 0.05)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 1, 0.05)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num">10%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 0, 0.1)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 1, 0.1)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 0, 0.1)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 1, 0.1)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num">20%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 0, 0.2)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 1, 0.2)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 0, 0.2)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 1, 0.2)" data-calc-digits="3"></span>%</span></td></tr>
+                <tr><td><span class="num">30%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 0, 0.3)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(3, 1, 0.3)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 0, 0.3)" data-calc-digits="3"></span>%</span></td><td class="r"><span class="num"><span data-calc="100 * netLoss(1, 1, 0.3)" data-calc-digits="3"></span>%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Losing nodes at random costs either network little more than the lost nodes themselves. Losing the hubs first takes the network with hubs apart long before the other one.</p>
+        </div>
+
+        <p>That is the trade at the heart of hubs. Most nodes are not hubs, so a random failure rarely hits one. The same few nodes that hold everything together are the ones to protect, to vaccinate, or to attack. Réka Albert, Hawoong Jeong and Albert-László Barabási pointed this out in <span class="num" data-unitless="true">2000</span>. The table shows networks built by these rules and nothing else. A real one, such as a power grid, also carries loads, has spare routes and gets repaired, and a map of its links says nothing about that.</p>
+
+        <p>With a single link per newcomer the grown network is a tree: no loops, hence no second way round. Then random losses cut it up as well. Spare links are what make a network sturdy, and hubs alone do not.</p>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: how much random loss is too much</summary>
+          <div class="deeper-body">
+            <p>Follow a link to a node. If it leads on to more than one further node on average, the giant piece survives. A node at the end of a link has <span class="num" data-unitless="true">κ = (sum of k²) ÷ (sum of k)</span> links on average, one of which is the one you came by, so <span class="num" data-unitless="true">κ − 1</span> lead on. When a share <span class="num" data-unitless="true">f</span> of the nodes is gone at random, only <span class="num" data-unitless="true">(1 − f)(κ − 1)</span> still do.</p>
+            <p>The giant piece therefore breaks when <span class="num" data-unitless="true">f = 1 − 1 ÷ (κ − 1)</span>. Joined by chance, <span class="num" data-unitless="true">κ − 1</span> is just <span class="num" data-unitless="true">c</span>, so with <span class="num">4 links</span> per node it takes a loss of <span class="num"><span data-calc="100 * (1 - 1 / 4)" data-calc-digits="3"></span>%</span>. With a power tail of exponent <span class="num" data-unitless="true">2</span> or less, <span class="num" data-unitless="true">κ</span> keeps growing with the size of the network, since the variance of module 08 has no limit there. So the larger the network, the closer the breaking point comes to losing everything. This holds for random losses only.</p>
+          </div>
+        </details>
+
+        <h3>What to carry forward</h3>
+
+        <p>Three simple rules made three different worlds. Coins gave a giant piece at a threshold, a few loose links gave short ways round, and growth with preference gave hubs with a power tail. None of the rules mentions what it produces. When you meet a real network, ask how its links are spread before you trust its average, ask what test a claimed power law has passed, and ask which nodes it cannot afford to lose.</p>
+
+        <p>That is also where the whole path has been going. A rule applied again and again (module 05, sequences &amp; iteration) can make patterns nobody put in (module 06, cellular automata &amp; emergence). Chance has shapes, and some have heavy tails (module 08, normal &amp; heavy-tailed distributions). A simple rule can be impossible to forecast (module 12, the logistic map &amp; chaos), and sensible choices can add up to something nobody wants (module 13, game theory). Simple parts, simple rules, and a whole that has to be studied for itself: that is what people mean by <strong>complexity</strong>. You now have the arithmetic to check it. The <a href="index.html">path</a> stays open for another round.</p>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The network lab</h2>
+        <span class="secwhy">Build one, compare the tails, take one apart</span>
+      </div>
+
+      <div class="prose">
+        <p>Three panels. Build a small network by one of four rules and watch it grow. Compare the tails that the rules leave in networks of up to ten thousand nodes. Then take a network apart, at random or hubs first, and see how long it holds.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Panel</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="build" aria-pressed="true">Build one</button>
+            <button type="button" data-lab="tails" aria-pressed="false">Compare tails</button>
+            <button type="button" data-lab="apart" aria-pressed="false">Take it apart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: a small network, drawn -->
+      <div class="stage-wrap" data-lab-stage="build">
+        <div class="controls" style="margin-bottom: var(--gap-sm);">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-build-rule-label">Rule</span>
+            <div class="opseg" role="group" aria-labelledby="lab-build-rule-label">
+              <button type="button" data-build-rule="grown" aria-pressed="true">Grown with preference</button>
+              <button type="button" data-build-rule="flat" aria-pressed="false">Grown at random</button>
+              <button type="button" data-build-rule="chance" aria-pressed="false">Joined by chance</button>
+              <button type="button" data-build-rule="ring" aria-pressed="false">Ring with shortcuts</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="lab-build-map" aria-label="The network: nodes as dots, links as lines."></canvas>
+          <p class="stage-caption">Top: the network. Linked nodes are pulled together and all nodes push each other apart; where a dot ends up has no other meaning. Bottom: how many nodes have each number of links.</p>
+          <canvas id="lab-build-bars" aria-label="How many nodes have each number of links."></canvas>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">links in all</span><span class="num"><span id="lab-build-links"></span> <span id="lab-build-links-unit">links</span></span></div>
+          <div class="mix-read"><span class="mix-k">average per node</span><span class="num"><span id="lab-build-average"></span> links</span></div>
+          <div class="mix-read"><span class="mix-k">most on one node</span><span class="num"><span id="lab-build-most"></span> <span id="lab-build-most-unit">links</span></span></div>
+          <div class="mix-read"><span class="mix-k">average at the end of a link</span><span class="num"><span id="lab-build-next"></span> <span id="lab-build-next-unit">links</span></span></div>
+          <div class="mix-read"><span class="mix-k">largest piece</span><span class="num"><span id="lab-build-piece"></span> <span id="lab-build-piece-unit">nodes</span></span></div>
+          <div class="mix-read"><span class="mix-k">average trip inside it</span><span class="num"><span id="lab-build-steps"></span> <span id="lab-build-steps-unit">steps</span></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Network controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-build-count">Nodes: <span class="num" data-unitless="true"><span id="lab-build-count-val">60</span></span></label>
+            <input type="range" id="lab-build-count" min="10" max="100" step="1" value="60">
+          </div>
+          <div class="ctl" id="lab-build-m-ctl">
+            <label class="ctl-label" for="lab-build-m">Links each newcomer brings: <span class="num" data-unitless="true"><span id="lab-build-m-val">1</span></span></label>
+            <input type="range" id="lab-build-m" min="1" max="4" step="1" value="1">
+          </div>
+          <div class="ctl" id="lab-build-mean-ctl" style="display: none;">
+            <label class="ctl-label" for="lab-build-mean">Links per node to expect: <span class="num" data-unitless="true"><span id="lab-build-mean-val">2</span></span></label>
+            <input type="range" id="lab-build-mean" min="0" max="6" step="0.1" value="2">
+          </div>
+          <div class="ctl" id="lab-build-swing-ctl" style="display: none;">
+            <label class="ctl-label" for="lab-build-swing">Links swung to a random node: <span class="num"><span id="lab-build-swing-val">5</span>%</span></label>
+            <input type="range" id="lab-build-swing" min="0" max="100" step="1" value="5">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-build-again-label">Same rule, new chances</span>
+            <div class="opseg" role="group" aria-labelledby="lab-build-again-label">
+              <button type="button" id="lab-build-again">Another network</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: the tails of three rules -->
+      <div class="stage-wrap" data-lab-stage="tails" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-tails-plot" aria-label="The share of nodes with at least so many links, for three building rules."></canvas>
+          <p class="stage-caption">Across: a number of links. Up: the share of nodes with at least that many. Lines are the laws for a very large network, dots are one simulated network of each kind. The grey upright line marks the number you choose. On log–log paper a power tail is straight; with only the shares on a log scale, an exponential tail is straight.</p>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top: var(--gap-md);">
+          <table class="tbl wrap-head net-table">
+            <thead><tr><th>Rule</th><th class="r">Share with at least that many</th><th class="r">Counted in one network</th><th class="r">Most on one node</th></tr></thead>
+            <tbody>
+              <tr><td>Joined by chance</td><td class="r"><span class="num"><span id="lab-tails-chance-exact"></span>%</span></td><td class="r"><span class="num"><span id="lab-tails-chance-count"></span></span></td><td class="r"><span class="num"><span id="lab-tails-chance-most"></span> links</span></td></tr>
+              <tr><td>Grown at random</td><td class="r"><span class="num"><span id="lab-tails-flat-exact"></span>%</span></td><td class="r"><span class="num"><span id="lab-tails-flat-count"></span></span></td><td class="r"><span class="num"><span id="lab-tails-flat-most"></span> links</span></td></tr>
+              <tr><td>Grown with preference</td><td class="r"><span class="num"><span id="lab-tails-grown-exact"></span>%</span></td><td class="r"><span class="num"><span id="lab-tails-grown-count"></span></span></td><td class="r"><span class="num"><span id="lab-tails-grown-most"></span> links</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="controls" role="group" aria-label="Tail controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-tails-at">At least so many links: <span class="num" data-unitless="true"><span id="lab-tails-at-val">20</span></span></label>
+            <input type="range" id="lab-tails-at" min="1" max="100" step="1" value="20">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-tails-m">Links each newcomer brings, half the average: <span class="num" data-unitless="true"><span id="lab-tails-m-val">2</span></span></label>
+            <input type="range" id="lab-tails-m" min="1" max="5" step="1" value="2">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-tails-count-label">Nodes in the simulated networks</span>
+            <div class="opseg" role="group" aria-labelledby="lab-tails-count-label">
+              <button type="button" data-tails-count="100" aria-pressed="false"><span class="num">100 nodes</span></button>
+              <button type="button" data-tails-count="1000" aria-pressed="true"><span class="num">1000 nodes</span></button>
+              <button type="button" data-tails-count="10000" aria-pressed="false"><span class="num">10,000 nodes</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-tails-paper-label">Paper</span>
+            <div class="opseg" role="group" aria-labelledby="lab-tails-paper-label">
+              <button type="button" data-tails-paper="both" aria-pressed="true">Log–log</button>
+              <button type="button" data-tails-paper="shares" aria-pressed="false">Log for the shares only</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-tails-again-label">Same rules, new chances</span>
+            <div class="opseg" role="group" aria-labelledby="lab-tails-again-label">
+              <button type="button" id="lab-tails-again">Other networks</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: losing nodes -->
+      <div class="stage-wrap" data-lab-stage="apart" style="display: none;">
+        <div class="controls" style="margin-bottom: var(--gap-sm);">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-apart-rule-label">Rule that built it</span>
+            <div class="opseg" role="group" aria-labelledby="lab-apart-rule-label">
+              <button type="button" data-apart-rule="grown" aria-pressed="true">Grown with preference</button>
+              <button type="button" data-apart-rule="flat" aria-pressed="false">Grown at random</button>
+              <button type="button" data-apart-rule="chance" aria-pressed="false">Joined by chance</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="lab-apart-plot" aria-label="The largest piece left as nodes are lost, at random and hubs first."></canvas>
+          <p class="stage-caption">One network of <span class="num">1000 nodes</span>. Across: the share of its nodes lost. Up: the largest piece left, as a share of the original network. Hubs are ranked once, by the links they had before anything was lost.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">largest piece, lost at random</span><span class="num"><span id="lab-apart-any"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">largest piece, hubs lost first</span><span class="num"><span id="lab-apart-hubs"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">random loss that leaves under a twentieth</span><span class="num"><span id="lab-apart-any-end"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">hub loss that leaves under a twentieth</span><span class="num"><span id="lab-apart-hubs-end"></span>%</span></div>
+          <div class="mix-read"><span class="mix-k">links of the first hub to go</span><span class="num"><span id="lab-apart-top"></span> links</span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Loss controls">
+          <div class="ctl">
+            <label class="ctl-label" for="lab-apart-lost">Nodes lost: <span class="num"><span id="lab-apart-lost-val">10</span>%</span></label>
+            <input type="range" id="lab-apart-lost" min="0" max="100" step="1" value="10">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-apart-m">Links per node, about: <span class="num" data-unitless="true"><span id="lab-apart-m-val">4</span></span></label>
+            <input type="range" id="lab-apart-m" min="2" max="8" step="2" value="4">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-apart-again-label">Same rule, new chances</span>
+            <div class="opseg" role="group" aria-labelledby="lab-apart-again-label">
+              <button type="button" id="lab-apart-again">Another network</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Twelve practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answer boxes accept expressions: <span class="num" data-unitless="true">2 × 90 ÷ 40</span>, <span class="num" data-unitless="true">0.95^19</span>, <span class="num" data-unitless="true">100 × (1 − 1/3)</span>. A probability may be a fraction or a decimal. Answer the word problems with a short phrase such as <em>one giant piece</em> or <em>a power tail</em>.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

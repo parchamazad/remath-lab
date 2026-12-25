@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Probability and expected value: counting chances, the law of large numbers, the gambler's fallacy, the birthday problem, medical tests, Monty Hall and expected value. With an interactive probability lab and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Probability &amp; expected value | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/07-probability">
+  <meta property="og:title" content="Probability &amp; expected value | Remath Lab">
+  <meta property="og:description" content="Probability and expected value: counting chances, the law of large numbers, the gambler's fallacy, the birthday problem, medical tests, Monty Hall and expected value. With an interactive probability lab and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/07-probability">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m07.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">If you know that independent chances multiply, and that the chance something does not happen is one minus the chance it does, these five questions will confirm it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Counting chances</h2>
+        <span class="secwhy">About nine minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Module 06 (cellular automata) showed a completely deterministic rule whose output looks random. This module starts from the other side. When you cannot see what decides the outcome (a coin in the air, a die under a cup, a test result on a page), what can you still say about it?</p>
+
+        <p>A <strong>probability</strong> is a share. List every way an experiment could go, check that those ways are equally likely, and the probability of an event is the fraction of them that favour it. It tells you about the long run: of a thousand fair coin flips, very roughly half come up heads. It cannot tell you what the next flip will be.</p>
+
+        <div class="example">
+          <p class="example-title">Example: count the ways</p>
+          <p>One die has <span class="num">6</span> faces, so the chance of rolling a <span class="num">5</span> is <span data-calc="frac(1,6)"></span>. Two dice make <span data-calc="6*6"></span> equally likely pairs, of which <span data-calc="min(7-1, 13-7)"></span> add up to <span class="num">7</span>, a chance of <span data-calc="frac(6,36)"></span>. Three coin flips make <span data-calc="2^3"></span> equally likely sequences, of which <span data-calc="ncr(3,2)"></span> show exactly two heads: <span data-calc="frac(3,8)"></span>.</p>
+        </div>
+
+        <p>Two rules do most of the work. <strong>Or</strong> means add, for outcomes that cannot happen together. <strong>And</strong> means multiply, for things that do not influence each other, which are called <em>independent</em>. One more rule goes with them: the chance something does <em>not</em> happen is <span class="num">1</span> minus the chance it does.</p>
+
+        <div class="example">
+          <p class="example-title">Example: or adds, and multiplies</p>
+          <p>A die shows <span class="num">5</span> or <span class="num">6</span>: both cannot come up at once, so <span class="num">1/6 + 1/6</span> is <span data-calc="frac(2,6)"></span>. A die shows an even number <em>and</em> a coin lands heads: neither affects the other, so <span class="num">3/6 × 1/2</span> is <span data-calc="frac(3,12)"></span>. Two cards dealt from a shuffled deck are both aces: here the second draw <em>does</em> depend on the first, so it is <span class="num">4/52 × 3/51</span>, not <span class="num">4/52 × 4/52</span>.</p>
+        </div>
+
+        <p>The bridge from probability to the world is the <strong>law of large numbers</strong>: as an experiment is repeated many times, the share of times an event happens settles toward its probability, though not steadily. The law is about the <em>share</em>, not the count. After <span class="num">10 000</span> coin flips the share of heads is typically within about half a percentage point of one half. Yet in a typical run one side is ahead of the other by roughly <span data-calc="sqrt(2*10000/pi)" data-calc-digits="3" data-gap-typical="10000"></span> flips, and that lead keeps growing, about with the square root of the flip count.</p>
+
+        <p>A coin has <strong>no memory</strong>. Nothing that has already happened changes what the next flip will do, so nothing corrects a run of heads; the lead carries forward. Expecting tails to be <em>more likely</em> because heads has turned up several times is the <strong>gambler's fallacy</strong>. The share settles because the number of flips grows faster than the lead does, not because the lead goes away.</p>
+
+        <div class="example" data-birthday="23">
+          <p class="example-title">Example: the birthday surprise</p>
+          <p>How many people must be in a room before two of them probably share a birthday? Far fewer than the <span class="num">365</span> days suggest. Count the opposite: with <span class="num">23</span> people, the chance that no two share is a product of <span class="num">23</span> shrinking fractions, <span data-calc="1-birthday(23)" data-calc-digits="4"></span>, so the chance of some shared birthday is <span data-calc="birthday(23)" data-calc-digits="3"></span>, or about <span data-calc="100*birthday(23)" data-calc-digits="3"></span>%. <em>Assumption:</em> birthdays fall on <span class="num">365</span> equally likely days and there is no leap day. Real birthdays are not quite uniform, which only pushes the chance higher.</p>
+        </div>
+
+        <div class="example" data-base-rates="worked" data-prevalence="1000" data-sensitivity="99" data-specificity="95" data-population="100000">
+          <p class="example-title">Example: a positive test is not a diagnosis</p>
+          <p>A disease affects <span class="num">1</span> in <span class="num">1000</span> people. A test detects it in <span class="num">99</span>% of sick people and correctly clears <span class="num">95</span>% of healthy people. You test positive: how worried should you be? Count it out per <span class="num">100000</span> people. <span data-calc="100000/1000"></span> are sick and <span data-calc="100000 - 100000/1000"></span> are healthy. Of the sick, <span data-calc="(100000/1000)*99/100"></span> test positive and <span data-calc="(100000/1000)*(100-99)/100"></span> is missed. Of the healthy, <span data-calc="(100000 - 100000/1000)*(100-95)/100"></span> test positive anyway, while <span data-calc="(100000 - 100000/1000)*95/100"></span> are correctly cleared. That makes <span data-calc="(100000/1000)*99/100 + (100000 - 100000/1000)*(100-95)/100"></span> positive results, of which <span data-calc="(100000/1000)*99/100"></span> are genuine: <span data-calc="((100000/1000)*99/100) / ((100000/1000)*99/100 + (100000 - 100000/1000)*(100-95)/100) * 100" data-calc-digits="3"></span>%. The test is excellent; the disease is rare; so most people who test positive are healthy.</p>
+        </div>
+
+        <div class="example" data-monty-block="worked">
+          <p class="example-title">Example: the Monty Hall problem</p>
+          <p>Three doors hide one car and two goats. You pick a door. The host, who <strong>knows where the car is</strong>, opens one of the other two and <strong>always opens a door with a goat behind it</strong>, then offers a swap. You should take it. Your first pick was right with probability <span data-calc="frac(1,3)"></span>, so the car is behind one of the other two with probability <span data-calc="frac(2,3)"></span>, and the host has just shown you which of those two it is not. Switching wins whenever the first pick was wrong: <span data-calc="frac(2,3)"></span> of the time, against <span data-calc="frac(1,3)"></span> for staying. This depends on what the host knows and does. A host who does not know where the car is, and happens to uncover a goat, leaves you an even choice: <span data-calc="frac(1,2)"></span>. The lab below runs both.</p>
+        </div>
+
+        <p><strong>Expected value</strong> is what an uncertain payoff comes to per go, in the long run. Multiply each outcome by its probability and add. A raffle ticket wins <span class="num">$100</span> once in <span class="num">100</span> tickets and costs <span class="num">$2</span>, so its expected value is <span data-calc="100/100 - 2"></span> dollars, a loss of one dollar per ticket, averaged over many tickets. It is a long-run average, not a prediction: no single ticket loses exactly that, and a player who buys a handful may see nothing of the sort. A game is <strong>fair</strong> when its expected value is zero. A casino prices its games so its own expected value is just above zero, and lets the law of large numbers do the rest: it can lose to most of its customers and still come out ahead.</p>
+
+        <p>Later modules use all of this. The bell shape in module 08 (distributions) is multiplied chances piling up, as the Galton board below shows. A strategy in module 13 (game theory) is chosen for its expected value, its long-run average payoff against each reply. And the random graphs of module 14 (networks) start from a single probability: the chance that any two given nodes are joined.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: the birthday table, and why the chance rises so fast</summary>
+          <div class="deeper-body">
+            <p>With <span class="num">23</span> people there are <span data-calc="ncr(23,2)"></span> pairs, and each pair has about a <span class="num">1 in 365</span> chance of matching. If those matches could not overlap, the chance of at least one would be near <span data-calc="ncr(23,2)/365" data-calc-digits="2"></span>, which is too high, because one person can be the match for several others at once. The exact product is lower, but already above one half. Each extra person is compared with everyone present, so the number of pairs grows roughly with the square of the group:</p>
+            <div class="mix-reads">
+              <div class="mix-read"><span class="mix-k"><span class="num">10</span> people</span><span data-calc="100*birthday(10)" data-calc-digits="3"></span>%</div>
+              <div class="mix-read"><span class="mix-k"><span class="num">20</span> people</span><span data-calc="100*birthday(20)" data-calc-digits="3"></span>%</div>
+              <div class="mix-read"><span class="mix-k"><span class="num">23</span> people</span><span data-calc="100*birthday(23)" data-calc-digits="3"></span>%</div>
+              <div class="mix-read"><span class="mix-k"><span class="num">30</span> people</span><span data-calc="100*birthday(30)" data-calc-digits="3"></span>%</div>
+              <div class="mix-read"><span class="mix-k"><span class="num">50</span> people</span><span data-calc="100*birthday(50)" data-calc-digits="3"></span>%</div>
+              <div class="mix-read"><span class="mix-k"><span class="num">70</span> people</span><span data-calc="100*birthday(70)" data-calc-digits="3"></span>%</div>
+            </div>
+            <p>Change the assumption and the numbers move: allow for a leap day and every chance slips a little; count only the day and month that people actually have, with some dates more common than others, and every chance rises.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: base rates, or Bayes in counts</summary>
+          <div class="deeper-body">
+            <p>The update behind the medical test is <strong>Bayes' theorem</strong>, but you rarely need its formula: imagine a crowd and count. The chance of being sick <em>given</em> a positive result is true positives divided by all positives. How common the disease is to begin with is its <strong>base rate</strong>, and leaving it out is the <strong>base-rate fallacy</strong>: an excellent test for a rare disease still leaves most positives healthy. The same mistake turns up in screening programmes, spam filters and courtroom statistics. To avoid it, ask how common the thing was before the evidence arrived.</p>
+            <p>Out in the world, whether an outbreak dies out or takes off begins the same way, with the chance that each encounter passes an infection on; module 10 (epidemics) runs the consequences.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: when the host is guessing</summary>
+          <div class="deeper-body">
+            <p>Suppose the host does not know where the car is and opens one of the other two doors at random. One game in three now uncovers the car, and the game collapses. Look only at the games where a goat appears: switching wins one half of them. A hostile host, who offers the swap only when your first pick was right, can make switching lose every time. The two thirds comes from the host's behaviour, so the problem has to say what the host knows and does.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why the lead grows</summary>
+          <div class="deeper-body">
+            <p>Call the running total of heads minus tails the <em>lead</em>. Each flip moves it up or down by one, so after <span class="num">n</span> flips it has taken <span class="num">n</span> random steps. Such a walk does not hover near zero: its average distance from zero after <span class="num">n</span> steps is about <span data-calc="sqrt(2*10000/pi)" data-calc-digits="3" data-gap-typical="10000"></span> at <span class="num">10 000</span> steps and grows like a square root. The lead in <em>heads</em> grows, while the lead as a <em>share</em> of all flips shrinks, because a square root grows far slower than the count it is taken of. The shrinking share is the law of large numbers; the growing lead is how a random walk behaves. Neither one says that anything pulls the walk back to zero.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The probability lab</h2>
+        <span class="secwhy">Five experiments, simulated as you watch</span>
+      </div>
+
+      <div class="prose">
+        <p>Each panel runs an experiment you can repeat as often as you like. Drop a ball through <span class="num">10</span> rows of pegs, each deflecting it left or right with equal chance, and it lands according to how many right turns it took. The middle bin can be reached in <span data-calc="ncr(10,5)"></span> ways out of <span data-calc="2^10"></span>, so the chance of landing dead center is <span data-calc="frac(ncr(10,5), 2^10)"></span>, about <span data-calc="ncr(10,5)/2^10" data-calc-digits="3"></span>. With enough rows the landing places form a bell, the shape module 08 (distributions) studies.</p>
+      </div>
+
+      <div class="controls" style="margin-bottom: var(--gap-md);">
+        <div class="ctl">
+          <span class="ctl-label" id="lab-tabs-label">Experiment</span>
+          <div class="opseg" role="group" aria-labelledby="lab-tabs-label">
+            <button type="button" data-lab="coin" aria-pressed="true">Coin</button>
+            <button type="button" data-lab="dice" aria-pressed="false">Dice</button>
+            <button type="button" data-lab="galton" aria-pressed="false">Galton board</button>
+            <button type="button" data-lab="payoff" aria-pressed="false">Long-run average</button>
+            <button type="button" data-lab="monty" aria-pressed="false">Monty Hall</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrap" data-lab-stage="coin">
+        <div class="stage">
+          <canvas id="lab-coin-p" aria-label="Line chart of the share of heads against the number of flips, closing in on one half."></canvas>
+        </div>
+        <div class="stage" style="margin-top: var(--gap-sm);">
+          <canvas id="lab-coin-g" aria-label="Line chart of the absolute difference between heads and tails against the number of flips, growing on average along a dotted curve."></canvas>
+          <p class="stage-caption">Top: the share of heads closes in on one half. Bottom: the gap between heads and tails wanders, but its typical size grows along the dotted curve. Reset and the share will wander elsewhere before settling again: the coin has no memory, and the share settles because the count of flips outruns the gap.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">flips</span><span class="num" id="lab-coin-n"></span></div>
+          <div class="mix-read"><span class="mix-k">heads so far</span><span class="num" id="lab-coin-h"></span></div>
+          <div class="mix-read"><span class="mix-k">share of heads</span><span class="num" id="lab-coin-share"></span></div>
+          <div class="mix-read"><span class="mix-k">heads − tails</span><span class="num" id="lab-coin-gap"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Coin flip controls">
+          <div class="ctl">
+            <span class="ctl-label">Flip more</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-coin="10">Flip <span class="num">10</span></button>
+              <button type="button" class="btn" data-coin="100">Flip <span class="num">100</span></button>
+              <button type="button" class="btn btn--accent" data-coin="1000">Flip <span class="num">1000</span></button>
+              <button type="button" class="btn btn--ghost" id="lab-coin-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrap" data-lab-stage="dice" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-dice" aria-label="Bar chart of how often each of the six die faces has come up, with a dashed line at the expected count."></canvas>
+          <p class="stage-caption">Six bars, one per face. Early on one leads by a wide margin; as rolls pile up each face’s share of them closes in on one sixth, although the gaps between the counts need not shrink. Reset and a different face may lead for hundreds of rolls.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">rolls</span><span class="num" id="lab-dice-n"></span></div>
+          <div class="mix-read"><span class="mix-k">leading face</span><span class="num" id="lab-dice-lead"></span></div>
+          <div class="mix-read"><span class="mix-k">its share</span><span class="num" id="lab-dice-share"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Dice controls">
+          <div class="ctl">
+            <span class="ctl-label">Roll more</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-dice="10">Roll <span class="num">10</span></button>
+              <button type="button" class="btn" data-dice="100">Roll <span class="num">100</span></button>
+              <button type="button" class="btn btn--accent" data-dice="1000">Roll <span class="num">1000</span></button>
+              <button type="button" class="btn btn--ghost" id="lab-dice-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrap" data-lab-stage="galton" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-galton" aria-label="Galton board: pegs in a triangle above bars showing how many balls landed in each bin, with a short orange mark at each bin's long-run height."></canvas>
+          <p class="stage-caption">Balls bounce left or right at every peg. The bars show where they landed; the orange marks show where each bin ends up in the long run. Raise the number of rows and the bell occupies less of the board's width. Adding up more and more dice gives the same shape.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">balls dropped</span><span class="num" id="lab-galton-balls"></span></div>
+          <div class="mix-read"><span class="mix-k">rows of pegs</span><span class="num" id="lab-galton-rowcount"></span></div>
+          <div class="mix-read"><span class="mix-k">fullest bin</span><span class="num" id="lab-galton-peak"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Galton board controls">
+          <div class="ctl">
+            <span class="ctl-label">Drop balls</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-galton="10">Drop <span class="num">10</span></button>
+              <button type="button" class="btn" data-galton="100">Drop <span class="num">100</span></button>
+              <button type="button" class="btn btn--accent" data-galton="1000">Drop <span class="num">1000</span></button>
+              <button type="button" class="btn btn--ghost" id="lab-galton-reset">Reset</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-galton-rows">Rows: <span id="lab-galton-rows-val" class="num">10</span></label>
+            <input type="range" id="lab-galton-rows" min="3" max="14" step="1" value="10">
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrap" data-lab-stage="payoff" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-payoff" aria-label="Line chart of the average payoff per play over many plays, converging on a dashed line at the expected value."></canvas>
+          <p class="stage-caption">The dark line is the average payoff per play so far; the dashed line is the expected value, a long-run average. The average swings wildly at first, then settles onto it, although every single play still wins or loses.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">expected value (long-run average)</span><span class="num" id="lab-payoff-ev"></span></div>
+          <div class="mix-read"><span class="mix-k">average payoff so far</span><span class="num" id="lab-payoff-avg"></span></div>
+          <div class="mix-read"><span class="mix-k">plays</span><span class="num" id="lab-payoff-n"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Long-run average controls">
+          <div class="ctl">
+            <span class="ctl-label">Play more</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-pay="10">Play <span class="num">10</span></button>
+              <button type="button" class="btn" data-pay="100">Play <span class="num">100</span></button>
+              <button type="button" class="btn btn--accent" data-pay="1000">Play <span class="num">1000</span></button>
+              <button type="button" class="btn btn--ghost" id="lab-payoff-reset">Reset</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="lab-onein-label">The game pays off once in</span>
+            <div class="opseg" role="group" aria-labelledby="lab-onein-label">
+              <button type="button" data-onein="2" aria-pressed="false"><span class="num">2</span></button>
+              <button type="button" data-onein="8" aria-pressed="true"><span class="num">8</span></button>
+              <button type="button" data-onein="50" aria-pressed="false"><span class="num">50</span></button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-payoff-prize">Prize: $<span id="lab-payoff-prize-val" class="num">30</span></label>
+            <input type="range" id="lab-payoff-prize" min="10" max="300" step="5" value="30">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="lab-payoff-cost">Ticket: $<span id="lab-payoff-cost-val" class="num">5</span></label>
+            <input type="range" id="lab-payoff-cost" min="0" max="40" step="1" value="5">
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrap" data-lab-stage="monty" style="display: none;">
+        <div class="stage">
+          <canvas id="lab-monty" aria-label="The most recent Monty Hall game: three doors, showing your pick, the door the host opened and what was behind each."></canvas>
+          <p class="stage-caption">Every game is played both ways: the same first pick is kept once and swapped once. With a host who knows where the car is, switching wins about two thirds of the games. Switch to a guessing host: the car is uncovered in one game in three, set aside, and among the rest switching wins one half.</p>
+        </div>
+
+        <div class="mix-reads" style="margin-top: var(--gap-md);">
+          <div class="mix-read"><span class="mix-k">games counted</span><span class="num" id="lab-monty-games"></span></div>
+          <div class="mix-read"><span class="mix-k">switching wins</span><span class="num" id="lab-monty-switch"></span></div>
+          <div class="mix-read"><span class="mix-k">staying wins</span><span class="num" id="lab-monty-stay"></span></div>
+          <div class="mix-read"><span class="mix-k">car shown by the host</span><span class="num" id="lab-monty-cars"></span></div>
+        </div>
+
+        <div class="controls" role="group" aria-label="Monty Hall controls">
+          <div class="ctl">
+            <span class="ctl-label" id="lab-host-label">The host</span>
+            <div class="opseg" role="group" aria-labelledby="lab-host-label">
+              <button type="button" data-host="knows" aria-pressed="true">knows where the car is</button>
+              <button type="button" data-host="guesses" aria-pressed="false">is guessing</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <span class="ctl-label">Play more</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn" data-monty="100"><span class="num">100</span> games</button>
+              <button type="button" class="btn btn--accent" data-monty="1000"><span class="num">1000</span> games</button>
+              <button type="button" class="btn btn--ghost" id="lab-monty-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Ten practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">Answers can be expressions: <span class="num">2^10</span>, <span class="num">ncr(6,3)</span>. A probability may be typed as a fraction, a decimal or a percentage: for a chance of <span class="num">1/6</span>, both <span class="num">0.1667</span> and <span class="num">0.17</span> pass, as do <span class="num">16.67%</span> and <span class="num">17%</span>, while <span class="num">1/7</span>, <span class="num">0.16</span> and <span class="num">0.2</span> do not.</p>
+      <p class="colophon" style="max-width: var(--measure);">When a question asks for a percentage, a bare number is read as one. An expected value is a long-run average, never a prediction about a single play.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fractions, ratios and percentages: equivalent fractions, common denominators, multiplying and dividing fractions, scaling a ratio, and why percentages compound. With a ratio mixer and practice problems.">
+  <meta name="theme-color" content="#fbf5ea">
+  <title>Fractions, ratios &amp; percentages | Remath Lab</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mahdi Parcham Azad">
+  <meta property="og:url" content="https://parchamazad.com/remath-lab/02-fractions">
+  <meta property="og:title" content="Fractions, ratios &amp; percentages | Remath Lab">
+  <meta property="og:description" content="Fractions, ratios and percentages: equivalent fractions, common denominators, multiplying and dividing fractions, scaling a ratio, and why percentages compound. With a ratio mixer and practice problems.">
+  <meta property="og:image" content="https://parchamazad.com/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mahdi Parcham Azad, board advisor in cosmetics and personal care">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://parchamazad.com/remath-lab/02-fractions">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/m02.js" defer></script>
+</head>
+<body>
+  <header id="site-top" class="topbar"></header>
+
+  <main class="wrap">
+
+    <section class="section" id="placement">
+      <div class="section-head">
+        <h2>Do you already know this?</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">Most of this module rests on one rule. Five questions tell you whether you already know it.</p>
+      </div>
+      <div id="placement-mount" style="margin-top: var(--gap-lg);"></div>
+    </section>
+
+    <section class="section" id="read">
+      <div class="section-head">
+        <h2>Parts of a whole, written three ways</h2>
+        <span class="secwhy">About six minutes to read</span>
+      </div>
+
+      <div class="prose">
+        <p class="lead">Fractions are the numbers between the integers on module 01's line. Ratios and percentages are other ways to write them, the ones used in recipes, odds and statistics.</p>
+
+        <p>Almost everything here follows from one rule: multiplying by <span class="num">k/k</span>, which is one, changes how a fraction is written and leaves its value alone. Take <span class="num">3/4</span>. Multiply top and bottom by two: <span class="num">6/8</span>. By three: <span class="num">9/12</span>. Reduce either of those and you get the same fraction back:</p>
+
+        <div class="example">
+          <p class="example-title">Example: the one rule</p>
+          <p><span class="num">frac(6, 8) = <span data-calc="frac(6, 8)"></span></span> &nbsp;and&nbsp;
+             <span class="num">frac(9, 12) = <span data-calc="frac(9, 12)"></span></span>. To reduce a fraction, divide the top and the bottom by the largest number that goes into both. For <span class="num">12</span> and <span class="num">18</span> that number is <span class="num">gcd(12, 18) = <span data-calc="gcd(12, 18)"></span></span>.</p>
+        </div>
+
+        <p>Adding needs a <em>common denominator</em> because you can only count pieces of the same size. Adding thirds to quarters directly is like adding metres to feet. Quarters and sixths both fit into twelfths, so their sum comes out in twelfths:</p>
+
+        <div class="example">
+          <p class="example-title">Example: same size pieces first</p>
+          <p><span class="num">3/4 + 5/6 = <span data-calc="fracAdd(3, 4, 5, 6)"></span></span>. Both denominators go into twelve, so count twelfths: nine of them and ten more make nineteen. The answer is an <em>improper</em> fraction, with the top larger than the bottom. That is allowed, and it equals one and seven twelfths.</p>
+        </div>
+
+        <p>Multiplying is the <strong>"of" operation</strong>. A fifth of <span class="num">45</span> is <span data-calc="45 / 5"></span>, so three fifths of it is <span data-calc="45 * 3 / 5"></span>: find one part, then take three. Multiplying by a fraction below one makes a number smaller; <span class="num">× 1/2</span> is module 01's <span class="num">× 0.5</span>. Dividing by a fraction is multiplying by it upside down. <span class="num">3 ÷ 1/2</span> asks how many halves there are in three, and the answer is <span data-calc="3 / (1/2)"></span>.</p>
+
+        <p>A ratio compares parts. Cordial to water at <span class="num">3 : 2</span> means three parts of one for every two of the other. Scale the batch and the ratio holds, <span class="num">3 : 2 = 6 : 4 = 9 : 6</span>, exactly as with equivalent fractions. As a share of the whole glass, the cordial is <span class="num">3/5</span> of it. The playground below computes all of these as you slide.</p>
+
+        <p>A percentage is a fraction with denominator <span class="num">100</span>; "per cent" means per hundred: <span class="num">60% = 60/100 = <span data-calc="frac(60, 100)"></span></span>. To take a percent <em>of</em> something, multiply: <span class="num">15% of 240 = <span data-calc="15% of 240"></span></span>. The answer boxes on this site accept that phrase as it stands, including the word "of".</p>
+
+        <p>Percentages <strong>compound by multiplying</strong>, not by adding. A rise of <span class="num">50%</span> followed by a fall of <span class="num">50%</span> does not bring you back to the start: <span class="num">100 × 1.5 = <span data-calc="100 * (1 + 50/100)"></span></span>, then <span class="num">150 × 0.5 = <span data-calc="150 * (1 - 50/100)"></span></span>. You finish at <span data-calc="100 * (1 + 50/100) * (1 - 50/100)"></span>, so a quarter of your money is gone: <span class="num">frac(25, 100) = <span data-calc="frac(25, 100)"></span></span>. Every percentage change is a multiplier (<span class="num">× 1.5</span>, <span class="num">× 0.75</span>, <span class="num">× 2</span>), and a chain of changes multiplies them together. Module 04 (exponential growth), module 08 (multiplicative growth and lognormal distributions) and module 10 (feedback loops) all build on this.</p>
+
+        <p>Ratios also tell you how much there is <em>per one</em>. <span class="num">45</span> pages in <span class="num">3</span> minutes is <span data-calc="45 / 3"></span> pages per minute: divide the total by the number of units. Prices, speeds, wages and heart rates are all unit rates. Module 09 takes the idea one step further, to the rate at a single instant.</p>
+
+        <p>Reducing, finding a common denominator and scaling a ratio are the same step: multiply or divide both numbers by <span class="num">k</span>. In the mixer below you can change the size of the batch and see that the ratio keeps its value.</p>
+      </div>
+
+      <div class="prose" style="margin-top: var(--gap-lg);">
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: why you can't just add straight across</summary>
+          <div class="deeper-body">
+            <p>Try it on <span class="num">1/2 + 1/3</span>: add the tops, add the bottoms, and you get <span class="num">2/5</span>. That is <span class="num">frac(2, 5) = <span data-calc="frac(2, 5)"></span></span>, but the true sum is <span class="num">fracAdd(1, 2, 1, 3) = <span data-calc="fracAdd(1, 2, 1, 3)"></span></span>. You can catch the mistake without computing anything: half plus a third must be <em>more</em> than a half, and <span class="num">2/5</span> is less. The pieces have different sizes, so they cannot be counted together.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: fractions never run out</summary>
+          <div class="deeper-body">
+            <p>Between <span class="num">1/2</span> and <span class="num">3/4</span> sits their average: <span class="num">fracAdd(1, 2, 3, 4) = <span data-calc="fracAdd(1, 2, 3, 4)"></span></span>, halved, which is <span class="num">fracMul(5, 4, 1, 2) = <span data-calc="fracMul(5, 4, 1, 2)"></span></span>. Between <span class="num">1/2</span> and <span class="num">5/8</span> sits another, and so on without end: the fractions are <em>dense</em>. They still leave gaps. The diagonal of a unit square has length <span class="num">√2</span>, and no fraction equals that. The numbers in the gaps are the irrational numbers, and together with the fractions they make the real line. Later modules need all of it, when probability moves from counting outcomes to measuring ranges.</p>
+          </div>
+        </details>
+
+        <details class="deeper">
+          <summary><span class="chev" aria-hidden="true">›</span> Go deeper: percentage points are not percents</summary>
+          <div class="deeper-body">
+            <p>Move from <span class="num">40%</span> to <span class="num">50%</span> and you have gained ten percentage <em>points</em>, but a relative rise of <span class="num">frac(10, 40) = <span data-calc="frac(10, 40)"></span></span>, a quarter of where you started. Headlines often mix up the two. When you read that a percentage went up, check which one is meant.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="section-head">
+        <h2>The ratio mixer</h2>
+        <span class="secwhy">Slide, scale, and watch the value hold</span>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage">
+          <div class="mixer">
+            <div class="mix-row">
+              <span class="mix-name">cordial</span>
+              <div class="mix-bar"><div class="mix-fill mix-fill--a" id="mx-bar-a"></div></div>
+              <span class="mix-count num" id="mx-count-a"></span>
+            </div>
+            <div class="mix-row">
+              <span class="mix-name">water</span>
+              <div class="mix-bar"><div class="mix-fill mix-fill--b" id="mx-bar-b"></div></div>
+              <span class="mix-count num" id="mx-count-b"></span>
+            </div>
+            <div class="mix-reads">
+              <div class="mix-read"><span class="mix-k">ratio (reduced)</span><span class="num" id="mx-ratio"></span></div>
+              <div class="mix-read"><span class="mix-k">cordial share</span><span class="num" id="mx-frac"></span></div>
+              <div class="mix-read"><span class="mix-k">decimal</span><span class="num" id="mx-dec"></span></div>
+              <div class="mix-read"><span class="mix-k">percent</span><span class="num" id="mx-pct"></span></div>
+              <div class="mix-read"><span class="mix-k">equivalent ratios</span><span class="num" id="mx-equiv"></span></div>
+            </div>
+          </div>
+          <p class="stage-caption">Slide the parts to set a ratio, then scale the batch. The bars keep their proportions, because scaling multiplies both parts by the same number. The reduced fraction, decimal and percent of the whole are computed as you go.</p>
+        </div>
+
+        <div class="controls" role="group" aria-label="Mixer controls">
+          <div class="ctl">
+            <label class="ctl-label" for="mx-a">Parts cordial: <span id="mx-a-val" class="num">3</span></label>
+            <input type="range" id="mx-a" min="1" max="12" step="1" value="3">
+          </div>
+          <div class="ctl">
+            <label class="ctl-label" for="mx-b">Parts water: <span id="mx-b-val" class="num">2</span></label>
+            <input type="range" id="mx-b" min="1" max="12" step="1" value="2">
+          </div>
+          <div class="ctl">
+            <span class="ctl-label" id="mx-scale-label">Batch scale</span>
+            <div class="opseg" role="group" aria-labelledby="mx-scale-label">
+              <button type="button" data-scale="0.25" aria-pressed="false" aria-label="Scale by a quarter">×¼</button>
+              <button type="button" data-scale="0.5" aria-pressed="false" aria-label="Scale by a half">×½</button>
+              <button type="button" data-scale="1" aria-pressed="true" aria-label="Scale by one"><span class="num">×1</span></button>
+              <button type="button" data-scale="2" aria-pressed="false" aria-label="Scale by two"><span class="num">×2</span></button>
+              <button type="button" data-scale="3" aria-pressed="false" aria-label="Scale by three"><span class="num">×3</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-head">
+        <h2>Nine practice problems</h2>
+        <span class="secwhy">From easy to hard, with worked solutions</span>
+      </div>
+      <div id="practice-mount"></div>
+      <p class="colophon" style="max-width: var(--measure);">You can answer with a fraction (<span class="num">3/4</span>), a mixed number (<span class="num">1 3/4</span>) or a short sum such as <span class="num">15% of 240</span>. When a question asks you to reduce, give lowest terms: <span class="num">2/4</span> is the same number as <span class="num">1/2</span> but does not count.</p>
+    </section>
+
+  </main>
+
+  <footer id="site-foot" class="pagefoot"></footer>
+
+  <noscript><p style="max-width:66ch;margin:2rem auto;font-family:Georgia,serif;">Remath Lab computes every answer in JavaScript as you read. Enable JavaScript to take this module.</p></noscript>
+</body>
+</html>
